@@ -33,6 +33,10 @@ window.HUB_INDEX = {
       "title": "daily use"
     },
     {
+      "id": "lessons",
+      "title": "lessons"
+    },
+    {
       "id": "test",
       "title": "test"
     }
@@ -95,6 +99,7 @@ window.HUB_INDEX = {
           "Wyjechać czy nie.csv",
           "Aviv.csv",
           "Barak.csv",
+          "Chumi.csv",
           "Shemesh.csv"
         ]
       }
@@ -126,26 +131,35 @@ window.HUB_INDEX = {
       }
     },
     {
+      "topic": "lessons",
+      "folder": "Lessons",
+      "folders": {
+        "he-pl": "Lessons"
+      },
+      "files": {
+        "he-pl": [
+          "Aviv Sentences.csv",
+          "Aviv Words.csv",
+          "Barak Sentences.csv",
+          "Barak Words.csv",
+          "Chumi Sentences.csv",
+          "Chumi Words.csv",
+          "Shemesh Sentences.csv",
+          "Shemesh Words.csv"
+        ]
+      }
+    },
+    {
       "topic": "test",
       "folder": "TEST",
       "folders": {
-        "en-pl": "TEST",
-        "he-pl": "TEST"
+        "en-pl": "TEST"
       },
       "files": {
         "en-pl": [
           "أَسافِر وِلّا لأ.csv",
           "بَسيطة.csv",
           "رِحلِة عَمِيقة.csv"
-        ],
-        "he-pl": [
-          "Aviv Sentences.csv",
-          "Aviv Words.csv",
-          "Barak Sentences.csv",
-          "Barak Words.csv",
-          "Shemesh Sentences.csv",
-          "Shemesh Words.csv",
-          "TEST.csv"
         ]
       }
     }
