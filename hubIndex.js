@@ -7,6 +7,10 @@ window.HUB_INDEX = {
       "title": "Arabic -> Hebrew"
     },
     {
+      "id": "en-pl",
+      "title": "English -> Polish"
+    },
+    {
       "id": "he-en",
       "title": "Hebrew -> English"
     },
@@ -27,6 +31,10 @@ window.HUB_INDEX = {
     {
       "id": "daily use",
       "title": "daily use"
+    },
+    {
+      "id": "test",
+      "title": "test"
     }
   ],
   "entries": [
@@ -57,6 +65,7 @@ window.HUB_INDEX = {
           "Mniej więcej A.csv",
           "Mniej więcej B.csv",
           "Teraz.csv",
+          "TEST.csv",
           "Zrobię.csv",
           "Zrobiłem.csv"
         ]
@@ -111,6 +120,20 @@ window.HUB_INDEX = {
           "Biuro.csv",
           "Podstawy.csv",
           "W drodze.csv"
+        ]
+      }
+    },
+    {
+      "topic": "test",
+      "folder": "TEST",
+      "folders": {
+        "en-pl": "TEST"
+      },
+      "files": {
+        "en-pl": [
+          "أَسافِر وِلّا لأ.csv",
+          "بَسيطة.csv",
+          "رِحلِة عَمِيقة.csv"
         ]
       }
     }
