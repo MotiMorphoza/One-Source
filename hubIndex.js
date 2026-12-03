@@ -139,15 +139,10 @@ window.HUB_INDEX = {
       },
       "files": {
         "he-pl": [
-          "Aviv Sentences.csv",
           "Aviv Words.csv",
-          "Barak Sentences.csv",
           "Barak Words.csv",
-          "Branches Sentences.csv",
           "Branches Words.csv",
-          "Chumi Sentences.csv",
           "Chumi Words.csv",
-          "Shemesh Sentences.csv",
           "Shemesh Words.csv"
         ]
       }
