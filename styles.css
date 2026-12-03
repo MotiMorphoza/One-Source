@@ -317,6 +317,18 @@ select optgroup {
   outline-offset: 2px;
 }
 
+#gameChoicePanel.has-selected-game .choice-card:not(.is-selected) {
+  display: none;
+}
+
+#gameChoicePanel.has-selected-game .choice-grid {
+  grid-template-columns: minmax(13rem, 16rem);
+}
+
+.game-choice-change {
+  margin: 14px auto 0;
+}
+
 .choice-card__title {
   font-size: 1.32rem;
   font-weight: 800;
@@ -413,6 +425,18 @@ select optgroup {
 #topicPanel {
   display: grid;
   justify-items: center;
+  gap: 16px;
+  border-color: var(--amber);
+}
+
+.topic-panel-heading {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.topic-panel-heading h2 {
+  color: var(--amber);
 }
 
 .topic-panel-actions {

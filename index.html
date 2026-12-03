@@ -68,7 +68,7 @@
             <select id="languageSelect"></select>
           </section>
 
-          <section class="panel">
+          <section class="panel" id="gameChoicePanel">
             <div class="section-header">
               <div>
                 <h2>Choose a game</h2>
@@ -88,9 +88,18 @@
                 <span class="choice-card__title">Word Puzzle</span>
               </button>
             </div>
+
+            <button type="button" class="button button-ghost game-choice-change" id="changeGameButton" hidden>
+              Choose another game
+            </button>
           </section>
 
           <section class="panel" id="topicPanel" hidden>
+            <div class="topic-panel-heading">
+              <p class="eyebrow">Next step</p>
+              <h2>Choose a topic</h2>
+              <p class="support-text">Select a topic to start the selected game.</p>
+            </div>
             <div id="topicTree" class="topic-tree"></div>
           </section>
 

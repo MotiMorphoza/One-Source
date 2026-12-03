@@ -169,6 +169,8 @@ class HubManager {
       openAboutTopButton: document.getElementById("openAboutTopButton"),
       languageSelect: document.getElementById("languageSelect"),
       gameButtons: [...document.querySelectorAll("[data-game]")],
+      gameChoicePanel: document.getElementById("gameChoicePanel"),
+      changeGameButton: document.getElementById("changeGameButton"),
       topicPanel: document.getElementById("topicPanel"),
       topicTree: document.getElementById("topicTree"),
       openLibraryButton: document.getElementById("openLibraryButton"),
@@ -229,6 +231,10 @@ class HubManager {
       button.addEventListener("click", () => {
         this.handleGameSelection(button.dataset.game);
       });
+    });
+
+    this.dom.changeGameButton.addEventListener("click", () => {
+      this.resetHomeGameSelection();
     });
 
     this.dom.openHomeTopButton.addEventListener("click", () => {
@@ -481,11 +487,17 @@ class HubManager {
 
   handleLanguageChange(lang) {
     this.selectedLang = lang || null;
+    this.resetHomeGameSelection();
+  }
+
+  resetHomeGameSelection() {
     this.selectedGame = null;
     this.selectedTopic = null;
     this.dom.topicPanel.hidden = true;
     this.setHomeTopicIdleState();
     this.dom.topicTree.innerHTML = "";
+    this.dom.gameChoicePanel.classList.remove("has-selected-game");
+    this.dom.changeGameButton.hidden = true;
 
     this.dom.gameButtons.forEach((button) => {
       button.classList.remove("is-selected");
@@ -503,6 +515,8 @@ class HubManager {
     this.openTopicRoot = "";
     this.forceCollapsedTopicTree = true;
     this.setHomeTopicIdleState();
+    this.dom.gameChoicePanel.classList.add("has-selected-game");
+    this.dom.changeGameButton.hidden = false;
 
     this.dom.gameButtons.forEach((button) => {
       button.classList.toggle("is-selected", button.dataset.game === gameId);
@@ -846,6 +860,8 @@ class HubManager {
         this.dom.gameButtons.forEach((button) => {
           button.classList.toggle("is-selected", button.dataset.game === context.launchGameId);
         });
+        this.dom.gameChoicePanel.classList.add("has-selected-game");
+        this.dom.changeGameButton.hidden = false;
         this.renderTopicTree();
         await this.launchGameWithData(context.launchGameId, topic, topic.rows);
         return;
@@ -1548,6 +1564,8 @@ class HubManager {
     this.dom.gameButtons.forEach((button) => {
       button.classList.toggle("is-selected", button.dataset.game === gameId);
     });
+    this.dom.gameChoicePanel.classList.add("has-selected-game");
+    this.dom.changeGameButton.hidden = false;
     this.renderTopicTree();
 
     try {
@@ -1590,6 +1608,8 @@ class HubManager {
     this.dom.gameButtons.forEach((button) => {
       button.classList.toggle("is-selected", button.dataset.game === this.selectedGame);
     });
+    this.dom.gameChoicePanel.classList.toggle("has-selected-game", Boolean(this.selectedGame));
+    this.dom.changeGameButton.hidden = !this.selectedGame;
 
     if (this.selectedLang && this.selectedGame) {
       this.renderTopicTree();
