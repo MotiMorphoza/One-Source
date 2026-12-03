@@ -93,6 +93,7 @@ window.HUB_INDEX = {
           "Głęboka podróż.csv",
           "Proste.csv",
           "Wyjechać czy nie.csv",
+          "Aviv.csv",
           "Barak.csv"
         ]
       }
@@ -137,6 +138,8 @@ window.HUB_INDEX = {
           "رِحلِة عَمِيقة.csv"
         ],
         "he-pl": [
+          "Aviv Sentences.csv",
+          "Aviv Words.csv",
           "Barak Sentences.csv",
           "Barak Words.csv",
           "TEST.csv"
