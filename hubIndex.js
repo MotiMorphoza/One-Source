@@ -65,7 +65,6 @@ window.HUB_INDEX = {
           "Mniej więcej A.csv",
           "Mniej więcej B.csv",
           "Teraz.csv",
-          "TEST.csv",
           "Zrobię.csv",
           "Zrobiłem.csv"
         ]
@@ -127,13 +126,17 @@ window.HUB_INDEX = {
       "topic": "test",
       "folder": "TEST",
       "folders": {
-        "en-pl": "TEST"
+        "en-pl": "TEST",
+        "he-pl": "TEST"
       },
       "files": {
         "en-pl": [
           "أَسافِر وِلّا لأ.csv",
           "بَسيطة.csv",
           "رِحلِة عَمِيقة.csv"
+        ],
+        "he-pl": [
+          "TEST.csv"
         ]
       }
     }
