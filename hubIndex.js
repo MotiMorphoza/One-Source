@@ -76,7 +76,7 @@ window.HUB_INDEX = {
       "folders": {
         "ar-he": "جُمَل",
         "he-en": "Sentences",
-        "he-pl": "Zdania"
+        "he-pl": "sentences"
       },
       "files": {
         "ar-he": [
@@ -92,7 +92,8 @@ window.HUB_INDEX = {
         "he-pl": [
           "Głęboka podróż.csv",
           "Proste.csv",
-          "Wyjechać czy nie.csv"
+          "Wyjechać czy nie.csv",
+          "Barak.csv"
         ]
       }
     },
@@ -136,6 +137,8 @@ window.HUB_INDEX = {
           "رِحلِة عَمِيقة.csv"
         ],
         "he-pl": [
+          "Barak Sentences.csv",
+          "Barak Words.csv",
           "TEST.csv"
         ]
       }
