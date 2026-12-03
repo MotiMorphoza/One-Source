@@ -99,6 +99,7 @@ window.HUB_INDEX = {
           "Wyjechać czy nie.csv",
           "Aviv.csv",
           "Barak.csv",
+          "Branches.csv",
           "Chumi.csv",
           "Shemesh.csv"
         ]
@@ -142,6 +143,8 @@ window.HUB_INDEX = {
           "Aviv Words.csv",
           "Barak Sentences.csv",
           "Barak Words.csv",
+          "Branches Sentences.csv",
+          "Branches Words.csv",
           "Chumi Sentences.csv",
           "Chumi Words.csv",
           "Shemesh Sentences.csv",
