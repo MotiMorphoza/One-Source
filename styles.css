@@ -45,6 +45,10 @@ body {
   overflow-x: hidden;
 }
 
+html {
+  overflow-y: auto;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -52,8 +56,8 @@ body {
   font-size: 17px;
   line-height: 1.55;
   letter-spacing: 0.3px;
-  overflow-y: auto;
-  overscroll-behavior: none;
+  overflow-y: visible;
+  overscroll-behavior: auto;
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   text-align: center;
 }
@@ -741,13 +745,8 @@ select optgroup {
   #screen-game .game-shell,
   #screen-game .results-shell {
     width: 100%;
-    max-height: calc(100vh - 7.75rem);
-    min-height: 0;
     align-content: start;
-    overflow-y: auto;
     overflow-x: hidden;
-    scrollbar-gutter: stable both-edges;
-    padding-inline-end: 4px;
   }
 
   .game-shell {

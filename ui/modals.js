@@ -142,12 +142,14 @@ function openModal(options = {}) {
   return new Promise((resolve) => {
     const shell = createModalShell(options);
     const previousOverflow = document.body.style.overflow;
+    const previousDocumentOverflow = document.documentElement.style.overflow;
     let settled = false;
 
     const cleanup = () => {
       document.removeEventListener("keydown", handleKeydown, true);
       shell.backdrop.remove();
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousDocumentOverflow;
     };
 
     const settle = (result) => {
@@ -222,6 +224,7 @@ function openModal(options = {}) {
 
     document.body.appendChild(shell.backdrop);
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeydown, true);
     focusInitialTarget(shell);
   });
@@ -231,12 +234,14 @@ function openCustomModal(buildModal) {
   return new Promise((resolve) => {
     const modal = buildModal();
     const previousOverflow = document.body.style.overflow;
+    const previousDocumentOverflow = document.documentElement.style.overflow;
     let settled = false;
 
     const cleanup = () => {
       document.removeEventListener("keydown", handleKeydown, true);
       modal.backdrop.remove();
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousDocumentOverflow;
       modal.cleanup?.();
     };
 
@@ -266,6 +271,7 @@ function openCustomModal(buildModal) {
 
     document.body.appendChild(modal.backdrop);
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeydown, true);
     modal.initialFocusTarget?.focus?.();
   });
