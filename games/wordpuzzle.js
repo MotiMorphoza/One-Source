@@ -8,7 +8,9 @@ export class WordPuzzleGame extends GameInterface {
   constructor() {
     super("wordpuzzle");
     this.sentences = [];
-    this.currentIndex = 0;
+    this.remainingSentences = [];
+    this.skippedSentences = [];
+    this.completedCount = 0;
     this.currentSentence = null;
     this.sourceTokens = [];
     this.bankTokens = [];
@@ -27,6 +29,7 @@ export class WordPuzzleGame extends GameInterface {
     });
 
     this.sentences = [...this.context.data];
+    this.remainingSentences = [...this.sentences];
     this.render();
     this.engine.start();
     this.loadSentence();
@@ -81,7 +84,14 @@ export class WordPuzzleGame extends GameInterface {
     };
 
     this.handleNext = () => {
-      this.currentIndex += 1;
+      if (!this.currentSentence) {
+        return;
+      }
+
+      if (!this.solved) {
+        this.skippedSentences.push(this.currentSentence);
+      }
+
       this.loadSentence();
     };
 
@@ -90,12 +100,17 @@ export class WordPuzzleGame extends GameInterface {
   }
 
   loadSentence() {
-    if (this.currentIndex >= this.sentences.length) {
-      this.finishRound();
-      return;
+    if (this.remainingSentences.length === 0) {
+      if (this.skippedSentences.length > 0) {
+        this.remainingSentences = this.skippedSentences;
+        this.skippedSentences = [];
+      } else {
+        this.finishRound();
+        return;
+      }
     }
 
-    this.currentSentence = this.sentences[this.currentIndex];
+    this.currentSentence = this.remainingSentences.shift();
     this.sourceTokens = tokenizeSentence(this.currentSentence.source);
     this.bankTokens = shuffle(
       this.sourceTokens.map((text, index) => ({
@@ -110,9 +125,9 @@ export class WordPuzzleGame extends GameInterface {
     this.translationValue.textContent = this.currentSentence.target;
     setDirection(this.translationValue, this.currentSentence.target);
 
-    this.progressValue.textContent = `${this.currentIndex + 1} / ${this.sentences.length}`;
+    this.progressValue.textContent = `${this.completedCount} / ${this.sentences.length}`;
     this.speakButton.disabled = true;
-    this.nextButton.disabled = true;
+    this.nextButton.disabled = false;
 
     this.renderTokens();
   }
@@ -182,6 +197,8 @@ export class WordPuzzleGame extends GameInterface {
 
     if (built === target && !this.solved) {
       this.solved = true;
+      this.completedCount += 1;
+      this.progressValue.textContent = `${this.completedCount} / ${this.sentences.length}`;
       this.engine.recordCorrect(this.currentSentence.id);
       return;
     }
