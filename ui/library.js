@@ -172,6 +172,15 @@ export function renderLibraryRows(mount, options = {}) {
 
     values.append(line);
 
+    if (Array.isArray(row.variants) && row.variants.length > 0) {
+      const variants = document.createElement("p");
+      variants.className = "support-text";
+      variants.textContent = `${row.variants.length} accepted alternative${
+        row.variants.length === 1 ? "" : "s"
+      }`;
+      values.append(variants);
+    }
+
     const actions = document.createElement("div");
     actions.className = "library-row-card__actions";
     if (showEdit) {

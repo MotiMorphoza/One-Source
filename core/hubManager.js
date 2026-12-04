@@ -34,6 +34,22 @@ const GAME_REGISTRY = {
 };
 const LOCAL_LISTS_TITLE = "My lists";
 
+function parseAcceptedVariants(value, source = "") {
+  const normalizedSource = normalizeWhitespace(source);
+  return [
+    ...new Set(
+      String(value || "")
+        .split(/[;\r\n]+/)
+        .map((variant) => normalizeWhitespace(variant))
+        .filter((variant) => variant && variant !== normalizedSource),
+    ),
+  ];
+}
+
+function formatAcceptedVariants(row) {
+  return Array.isArray(row?.variants) ? row.variants.join("\n") : "";
+}
+
 function getCategoryForTopic(topicName, record = {}) {
   return HubAdapter.inferCategory(topicName, record);
 }
@@ -1210,24 +1226,36 @@ class HubManager {
 
     const sourceLabel =
       topic.category === "sentences" ? "Source sentence" : "Learning language";
+    const fields = [
+      {
+        id: "source",
+        label: sourceLabel,
+        value: "",
+        placeholder: sourceLabel,
+      },
+      {
+        id: "target",
+        label: "Translation",
+        value: "",
+        placeholder: "Translation",
+      },
+    ];
+    if (topic.category === "sentences") {
+      fields.push({
+        id: "variants",
+        label: "Accepted alternatives",
+        value: "",
+        placeholder: "One alternative per line",
+        multiline: true,
+        rows: 3,
+      });
+    }
+
     const rowValues = await Modal.form({
       title: topic.category === "sentences" ? "Add sentence" : "Add row",
       message: "Add a new source and translation pair.",
       confirmLabel: "Save",
-      fields: [
-        {
-          id: "source",
-          label: sourceLabel,
-          value: "",
-          placeholder: sourceLabel,
-        },
-        {
-          id: "target",
-          label: "Translation",
-          value: "",
-          placeholder: "Translation",
-        },
-      ],
+      fields,
       validate: (values) => (
         !normalizeWhitespace(values.source) || !normalizeWhitespace(values.target)
           ? "Both sides of the row are required."
@@ -1242,6 +1270,7 @@ class HubManager {
     const updated = Storage.addLibraryRow(topic.id, {
       source: rowValues.source,
       target: rowValues.target,
+      variants: parseAcceptedVariants(rowValues.variants, rowValues.source),
     });
 
     if (this.handleStorageFailure("The row could not be saved locally.")) {
@@ -1275,24 +1304,36 @@ class HubManager {
       return;
     }
 
+    const fields = [
+      {
+        id: "source",
+        label: "Source",
+        value: row.source,
+        placeholder: "Source",
+      },
+      {
+        id: "target",
+        label: "Translation",
+        value: row.target,
+        placeholder: "Translation",
+      },
+    ];
+    if (topic.category === "sentences") {
+      fields.push({
+        id: "variants",
+        label: "Accepted alternatives",
+        value: formatAcceptedVariants(row),
+        placeholder: "One alternative per line",
+        multiline: true,
+        rows: 3,
+      });
+    }
+
     const rowValues = await Modal.form({
       title: "Edit row",
       message: "Update the source and translation text.",
       confirmLabel: "Save changes",
-      fields: [
-        {
-          id: "source",
-          label: "Source",
-          value: row.source,
-          placeholder: "Source",
-        },
-        {
-          id: "target",
-          label: "Translation",
-          value: row.target,
-          placeholder: "Translation",
-        },
-      ],
+      fields,
       validate: (values) => (
         !normalizeWhitespace(values.source) || !normalizeWhitespace(values.target)
           ? "Both sides of the row are required."
@@ -1309,6 +1350,7 @@ class HubManager {
     const updated = Storage.updateLibraryRow(topic.id, rowId, {
       source: rowValues.source,
       target: rowValues.target,
+      variants: parseAcceptedVariants(rowValues.variants, rowValues.source),
     });
 
     if (this.handleStorageFailure("The row changes could not be saved locally.")) {
@@ -1688,7 +1730,7 @@ class HubManager {
 
     window.addEventListener("load", () => {
       navigator.serviceWorker
-        .register("./sw.js?v=20261203-1", { updateViaCache: "none" })
+        .register("./sw.js?v=20261205-1", { updateViaCache: "none" })
         .then((registration) => registration.update().catch(() => {}))
         .catch((error) => {
           console.warn("Service worker registration failed", error);

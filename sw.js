@@ -4,7 +4,7 @@ try {
   console.warn("Generated service-worker asset manifest could not be loaded.", error);
 }
 
-const CACHE_NAME = "llh-core-v25";
+const CACHE_NAME = "llh-core-v26";
 const ASSETS = Array.isArray(self.APP_SHELL_ASSETS) && self.APP_SHELL_ASSETS.length > 0
   ? self.APP_SHELL_ASSETS
   : [
@@ -53,7 +53,7 @@ self.addEventListener("fetch", (event) => {
 
   if (isHubMetadataRequest || isHubContentRequest) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: "no-store" })
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();
@@ -68,7 +68,7 @@ self.addEventListener("fetch", (event) => {
 
   if (isAppShellRequest) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: "no-store" })
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();

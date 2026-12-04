@@ -59,6 +59,7 @@ export class WordPuzzleGame extends GameInterface {
           <div class="token-zone token-zone--built" id="puzzleBuilt"></div>
           <div class="token-zone" id="puzzleBank"></div>
           <div class="button-row">
+            <button type="button" class="button button-violet" id="puzzleHint">Hint</button>
             <button type="button" class="button button-secondary" id="puzzleSpeak" disabled>Speak sentence</button>
             <button type="button" class="button button-peach" id="puzzleNext">Next sentence</button>
           </div>
@@ -73,6 +74,7 @@ export class WordPuzzleGame extends GameInterface {
     this.translationValue = this.container.querySelector("#puzzleTranslation");
     this.builtZone = this.container.querySelector("#puzzleBuilt");
     this.bankZone = this.container.querySelector("#puzzleBank");
+    this.hintButton = this.container.querySelector("#puzzleHint");
     this.speakButton = this.container.querySelector("#puzzleSpeak");
     this.nextButton = this.container.querySelector("#puzzleNext");
     this.topicTitle.textContent = this.context.topic.name;
@@ -96,6 +98,36 @@ export class WordPuzzleGame extends GameInterface {
       this.loadSentence();
     };
 
+    this.handleHint = () => {
+      if (this.solved) {
+        return;
+      }
+
+      const built = this.builtTokens.map((token) => token.text).join(" ");
+      const canonicalPrefix = this.sourceTokens
+        .slice(0, this.builtTokens.length)
+        .join(" ");
+      if (built !== canonicalPrefix) {
+        this.builtZone.classList.add("token-zone--error");
+        window.setTimeout(() => {
+          this.builtZone?.classList.remove("token-zone--error");
+        }, 440);
+        return;
+      }
+
+      const nextText = this.sourceTokens[this.builtTokens.length];
+      const tokenIndex = this.bankTokens.findIndex((token) => token.text === nextText);
+      if (tokenIndex < 0) {
+        return;
+      }
+
+      const [token] = this.bankTokens.splice(tokenIndex, 1);
+      this.builtTokens.push(token);
+      AudioEngine.play("click");
+      this.renderTokens();
+    };
+
+    this.hintButton.addEventListener("click", this.handleHint);
     this.speakButton.addEventListener("click", this.handleSpeak);
     this.nextButton.addEventListener("click", this.handleNext);
   }
@@ -131,6 +163,7 @@ export class WordPuzzleGame extends GameInterface {
     setDirection(this.translationValue, this.currentSentence.target);
 
     this.progressValue.textContent = `${this.completedCount} / ${this.sentences.length}`;
+    this.hintButton.disabled = false;
     this.speakButton.disabled = true;
     this.speakButton.classList.remove("button-sky");
     this.speakButton.classList.add("button-secondary");
@@ -201,6 +234,7 @@ export class WordPuzzleGame extends GameInterface {
     const built = this.builtTokens.map((token) => token.text).join(" ");
     const isAccepted = this.acceptedSources.includes(built);
 
+    this.hintButton.disabled = this.solved;
     this.speakButton.disabled = !isAccepted;
 
     if (isAccepted && !this.solved) {
@@ -255,6 +289,7 @@ export class WordPuzzleGame extends GameInterface {
   }
 
   onDestroy() {
+    this.hintButton?.removeEventListener("click", this.handleHint);
     this.speakButton?.removeEventListener("click", this.handleSpeak);
     this.nextButton?.removeEventListener("click", this.handleNext);
     SpeechEngine.stop();

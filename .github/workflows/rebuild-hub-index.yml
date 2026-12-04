@@ -31,6 +31,9 @@ jobs:
       - name: Rebuild hubIndex.js
         run: python scripts/build_hub_index.py
 
+      - name: Validate HUB content
+        run: python scripts/validate_hub.py
+
       - name: Commit updated hubIndex.js
         run: |
           if git diff --quiet -- hubIndex.js; then

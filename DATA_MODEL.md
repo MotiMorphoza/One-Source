@@ -8,7 +8,8 @@ Rows are normalized to:
 {
   id: "string",
   source: "string",
-  target: "string"
+  target: "string",
+  variants: ["string"]
 }
 ```
 
@@ -24,9 +25,9 @@ The parser now:
 - supports quoted values
 - skips blank lines
 - skips known header rows
-- requires exactly two columns
+- accepts two columns, or a third semicolon-separated accepted-variants column
 - rejects malformed non-empty rows
-- throws validation errors for unclosed quotes or missing cells
+- throws validation errors for unclosed quotes, missing cells, or extra columns
 
 ## Bundled HUB Metadata Shape
 

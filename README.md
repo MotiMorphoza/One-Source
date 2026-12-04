@@ -105,7 +105,9 @@ UI meaning:
 - Topic `sentences` is available to Flash Cards, Word Match, and Word Puzzle.
 - All other topics are available to Flash Cards and Word Match.
 - Word Puzzle can use only the `sentences` topic.
-- Rows are normalized to `{ id, source, target }`.
+- Rows are normalized to `{ id, source, target, variants }`.
+- Sentence CSV files may use a third column for accepted alternatives separated by semicolons.
+- The Word Puzzle displays the canonical source sentence and accepts only explicitly listed alternatives.
 - Users can create their own topics from the Library UI.
 - Duplicate list names are blocked within the same language pair and topic.
 - System-template promotion happens only from row-save paths after the original template row is fully replaced by real non-empty content.
@@ -130,6 +132,12 @@ To rebuild the generated service-worker asset manifest locally:
 
 ```bash
 python scripts/build_sw_assets.py
+```
+
+To validate every bundled CSV, index path, and accepted-variant row locally:
+
+```bash
+python scripts/validate_hub.py
 ```
 
 ## GitHub Automation
@@ -167,8 +175,7 @@ git config rebase.autoStash true
 
 - `hubIndex.js` is still the live metadata source
 - there is still no live `index.json`
-- cache name bumps are still required when the shipped shell changes
-- recent Library/HUB flows still need live browser and PWA regression coverage
+- live browser and PWA regression coverage is still recommended for major UI changes
 
 ## PWA Assets
 

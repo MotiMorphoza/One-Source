@@ -43,7 +43,7 @@
 
 Current cache name:
 
-- `llh-core-v8`
+- `llh-core-v26`
 
 ## Good Current Signs
 

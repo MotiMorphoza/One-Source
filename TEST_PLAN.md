@@ -154,6 +154,8 @@
 - import a topic name containing HTML-like text
 - verify topic name does not execute when shown in a game header
 - import malformed CSV rows and verify errors
+- import a sentence CSV with a third accepted-variants column and verify every listed variant is accepted in Word Puzzle
+- edit a sentence row in Library and verify accepted alternatives survive save and export
 
 ## PWA And Deployment
 
@@ -170,6 +172,7 @@
 - verify `sw-assets.js` contains the current shell files after frontend changes
 - verify a new `hub/` file appears after the GitHub Action rebuilds `hubIndex.js`
 - verify a mobile refresh does not briefly reveal a stale shell before the current UI appears
+- verify the service worker uses network-first, no-store requests for shell and HUB metadata
 
 ## Statistics
 
