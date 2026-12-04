@@ -51,7 +51,7 @@ window.HUB_INDEX = {
       "folder": "قَواعِد",
       "folders": {
         "ar-he": "قَواعِد",
-        "de-pt": "Grammer",
+        "de-pt": "Grammar",
         "he-en": "Grammer",
         "he-pl": "Gramatyka"
       },
@@ -69,16 +69,16 @@ window.HUB_INDEX = {
           "هَعمَل.csv"
         ],
         "de-pt": [
-          "Czasownik bierny.csv",
-          "Czasowniki i czynności.csv",
-          "Czasowniki zwrotne.csv",
-          "Dodatkowe czasowniki.csv",
-          "more or less A.csv",
-          "more or less B.csv",
-          "Nazwy czynności.csv",
-          "Teraz.csv",
-          "Zrobię.csv",
-          "Zrobiłem.csv"
+          "Action Nouns.csv",
+          "Additional Verbs.csv",
+          "I Did.csv",
+          "I Will.csv",
+          "More or Less A.csv",
+          "More or Less B.csv",
+          "Now.csv",
+          "Passive Verbs.csv",
+          "Reflexive Verbs.csv",
+          "Verbs and Actions.csv"
         ],
         "he-en": [
           "I did.csv",
@@ -114,16 +114,16 @@ window.HUB_INDEX = {
           "هَعمَل.csv": "قَواعِد"
         },
         "de-pt": {
-          "Czasownik bierny.csv": "Grammer",
-          "Czasowniki i czynności.csv": "Grammer",
-          "Czasowniki zwrotne.csv": "Grammer",
-          "Dodatkowe czasowniki.csv": "Grammer",
-          "more or less A.csv": "Grammer",
-          "more or less B.csv": "Grammer",
-          "Nazwy czynności.csv": "Grammer",
-          "Teraz.csv": "Grammer",
-          "Zrobię.csv": "Grammer",
-          "Zrobiłem.csv": "Grammer"
+          "Action Nouns.csv": "Grammar",
+          "Additional Verbs.csv": "Grammar",
+          "I Did.csv": "Grammar",
+          "I Will.csv": "Grammar",
+          "More or Less A.csv": "Grammar",
+          "More or Less B.csv": "Grammar",
+          "Now.csv": "Grammar",
+          "Passive Verbs.csv": "Grammar",
+          "Reflexive Verbs.csv": "Grammar",
+          "Verbs and Actions.csv": "Grammar"
         },
         "he-en": {
           "I did.csv": "Grammer",
@@ -165,16 +165,16 @@ window.HUB_INDEX = {
           "هَعمَل.csv": "I Will"
         },
         "de-pt": {
-          "Czasownik bierny.csv": "Passive Verbs",
-          "Czasowniki i czynności.csv": "Verbs and Actions",
-          "Czasowniki zwrotne.csv": "Reflexive Verbs",
-          "Dodatkowe czasowniki.csv": "Additional Verbs",
-          "more or less A.csv": "more or less A",
-          "more or less B.csv": "more or less B",
-          "Nazwy czynności.csv": "Action Nouns",
-          "Teraz.csv": "Now",
-          "Zrobię.csv": "I Will",
-          "Zrobiłem.csv": "I Did"
+          "Action Nouns.csv": "Action Nouns",
+          "Additional Verbs.csv": "Additional Verbs",
+          "I Did.csv": "I Did",
+          "I Will.csv": "I Will",
+          "More or Less A.csv": "More or Less A",
+          "More or Less B.csv": "More or Less B",
+          "Now.csv": "Now",
+          "Passive Verbs.csv": "Passive Verbs",
+          "Reflexive Verbs.csv": "Reflexive Verbs",
+          "Verbs and Actions.csv": "Verbs and Actions"
         },
         "he-en": {
           "I did.csv": "I did",
@@ -241,11 +241,11 @@ window.HUB_INDEX = {
           "Danny 1.csv",
           "Danny 2.csv",
           "Fearless Cat.csv",
-          "Proste.csv",
           "Rented Apartment 1.csv",
           "Rented Apartment 2.csv",
           "Shemesh 1.csv",
           "Shemesh 2.csv",
+          "Simple.csv",
           "trip.csv"
         ],
         "he-en": [
@@ -311,11 +311,11 @@ window.HUB_INDEX = {
           "Danny 1.csv": "sentences",
           "Danny 2.csv": "sentences",
           "Fearless Cat.csv": "sentences",
-          "Proste.csv": "sentences",
           "Rented Apartment 1.csv": "sentences",
           "Rented Apartment 2.csv": "sentences",
           "Shemesh 1.csv": "sentences",
           "Shemesh 2.csv": "sentences",
+          "Simple.csv": "sentences",
           "trip.csv": "sentences"
         },
         "he-en": {
@@ -387,11 +387,11 @@ window.HUB_INDEX = {
           "Danny 1.csv": "Danny 1",
           "Danny 2.csv": "Danny 2",
           "Fearless Cat.csv": "Fearless Cat",
-          "Proste.csv": "Simple",
           "Rented Apartment 1.csv": "Rented Apartment 1",
           "Rented Apartment 2.csv": "Rented Apartment 2",
           "Shemesh 1.csv": "Shemesh 1",
           "Shemesh 2.csv": "Shemesh 2",
+          "Simple.csv": "Simple",
           "trip.csv": "trip"
         },
         "he-en": {
