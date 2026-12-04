@@ -386,6 +386,9 @@ export const HubAdapter = {
           return;
         }
 
+        const displayTopicName =
+          entry.topicTitles?.[lang] || normalizedTopicName;
+
         ensureRootTopic(tree, rootTitle, normalizedTopicName);
 
         files.forEach((fileName) => {
@@ -398,11 +401,14 @@ export const HubAdapter = {
 
           tree[rootTitle][normalizedTopicName].push({
             id: path,
-            name: fileName.replace(/\.(csv|txt)$/i, ""),
+            name:
+              entry.fileTitles?.[lang]?.[fileName] ||
+              fileName.replace(/\.(csv|txt)$/i, ""),
             file: fileName,
             path,
             lang,
             topicName: normalizedTopicName,
+            topicLabel: displayTopicName,
             source: "hub",
             category,
             allowedGames,

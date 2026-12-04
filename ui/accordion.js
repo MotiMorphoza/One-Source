@@ -48,7 +48,8 @@ export function renderAccordionTree(tree, options = {}) {
 
       const title = document.createElement("div");
       title.className = "accordion__group-title";
-      title.textContent = groupName;
+      title.textContent =
+        tree[branchName][groupName][0]?.topicLabel || groupName;
       group.appendChild(title);
 
       tree[branchName][groupName].forEach((fileMeta) => {

@@ -17,6 +17,59 @@ LANGUAGE_TITLES = {
     "he-pl": "Hebrew -> Polish",
 }
 
+POLISH_LANGUAGE_IDS = {"he-pl"}
+
+POLISH_TOPIC_TITLES = {
+    "grammer": "Gramatyka",
+    "sentences": "Zdania",
+    "daily use": "Na co dzień",
+    "lessons": "Lessons",
+    "test": "TEST",
+}
+
+TOPIC_TITLES = {
+    "grammer": "Grammar",
+    "sentences": "Sentences",
+    "daily use": "Daily Use",
+    "lessons": "Lessons",
+    "test": "Test",
+}
+
+FILE_TITLES = {
+    "Czasownik bierny": "Passive Verbs",
+    "Czasowniki i czynności": "Verbs and Actions",
+    "Czasowniki zwrotne": "Reflexive Verbs",
+    "Dodatkowe czasowniki": "Additional Verbs",
+    "Mniej więcej A": "More or Less A",
+    "Mniej więcej B": "More or Less B",
+    "Nazwy czynności": "Action Nouns",
+    "Teraz": "Now",
+    "Zrobię": "I Will",
+    "Zrobiłem": "I Did",
+    "Biuro": "Office",
+    "Podstawy": "Basics",
+    "W drodze": "On the Road",
+    "أَفْعَال إِضَافِيَّة": "Additional Verbs",
+    "أَفْعَال اِنْعِكَاسِيَّة": "Reflexive Verbs",
+    "أَفْعَال وَمَصَادِر": "Verbs and Nouns",
+    "أَكْتَر أَو أَقَلّ A": "More or Less A",
+    "أَكْتَر أَو أَقَلّ B": "More or Less B",
+    "اَلْمَبْنِيّ لِلْمَجْهُول": "Passive Voice",
+    "دِلْوَقْتي": "Now",
+    "عَمِلت": "I Did",
+    "مَصَادِر": "Nouns",
+    "هَعمَل": "I Will",
+    "أَساسِيّات": "Basics",
+    "المَكتَب": "Office",
+    "في الطَّريق": "On the Road",
+    "أَسافِر وِلّا لأ": "To Leave or Not",
+    "بَسيطة": "Simple",
+    "رِحلِة عَمِيقة": "Deep Journey",
+    "Głęboka podróż": "Deep Journey",
+    "Proste": "Simple",
+    "Wyjechać czy nie": "To Leave or Not",
+}
+
 PREFERRED_TOPIC_ORDER = [
     "vocabulary",
     "grammer",
@@ -121,14 +174,28 @@ def build_index():
                     "folder": topic_dir.name,
                     "folders": {},
                     "files": {},
+                    "topicTitles": {},
+                    "fileTitles": {},
                 }
 
             entry = entry_map[topic_id]
             entry["folders"][lang_id] = topic_dir.name
             entry["files"].setdefault(lang_id, [])
+            entry["topicTitles"][lang_id] = (
+                POLISH_TOPIC_TITLES.get(topic_id, topic_dir.name)
+                if lang_id in POLISH_LANGUAGE_IDS
+                else TOPIC_TITLES.get(topic_id, topic_id.title())
+            )
+            entry["fileTitles"].setdefault(lang_id, {})
 
             for file_path in csv_files:
                 entry["files"][lang_id].append(file_path.name)
+                stem = file_path.stem
+                entry["fileTitles"][lang_id][file_path.name] = (
+                    stem
+                    if lang_id in POLISH_LANGUAGE_IDS
+                    else FILE_TITLES.get(stem, stem)
+                )
 
         if not language_has_files:
             continue
