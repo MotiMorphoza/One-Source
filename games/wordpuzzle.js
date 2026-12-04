@@ -132,6 +132,8 @@ export class WordPuzzleGame extends GameInterface {
 
     this.progressValue.textContent = `${this.completedCount} / ${this.sentences.length}`;
     this.speakButton.disabled = true;
+    this.speakButton.classList.remove("button-sky");
+    this.speakButton.classList.add("button-secondary");
     this.nextButton.disabled = false;
     this.nextButton.classList.remove("button-success");
     this.nextButton.classList.add("button-peach");
@@ -205,6 +207,8 @@ export class WordPuzzleGame extends GameInterface {
       this.solved = true;
       this.completedCount += 1;
       this.progressValue.textContent = `${this.completedCount} / ${this.sentences.length}`;
+      this.speakButton.classList.remove("button-secondary");
+      this.speakButton.classList.add("button-sky");
       this.nextButton.classList.remove("button-peach");
       this.nextButton.classList.add("button-success");
       this.engine.recordCorrect(this.currentSentence.id);
