@@ -54,6 +54,7 @@ window.HUB_INDEX = {
         "ar-he": [
           "أَكْتَر أَو أَقَلّ A.csv",
           "أَكْتَر أَو أَقَلّ B.csv",
+          "اَلْمَبْنِيّ لِلْمَجْهُول.csv",
           "دِلْوَقْتي.csv",
           "عَمِلت.csv",
           "هَعمَل.csv"
@@ -66,6 +67,7 @@ window.HUB_INDEX = {
           "Now.csv"
         ],
         "he-pl": [
+          "Czasownik bierny.csv",
           "Mniej więcej A.csv",
           "Mniej więcej B.csv",
           "Teraz.csv",
