@@ -97,14 +97,21 @@ window.HUB_INDEX = {
           "Głęboka podróż.csv",
           "Proste.csv",
           "Wyjechać czy nie.csv",
-          "Aviv.csv",
-          "Barak.csv",
+          "Aviv 1.csv",
+          "Aviv 2.csv",
+          "Barak 1.csv",
+          "Barak 2.csv",
           "Branches.csv",
-          "Car Rental.csv",
-          "Chumi.csv",
-          "Danny.csv",
-          "Rented Apartment.csv",
-          "Shemesh.csv"
+          "Car Rental 1.csv",
+          "Car Rental 2.csv",
+          "Chumi 1.csv",
+          "Chumi 2.csv",
+          "Danny 1.csv",
+          "Danny 2.csv",
+          "Rented Apartment 1.csv",
+          "Rented Apartment 2.csv",
+          "Shemesh 1.csv",
+          "Shemesh 2.csv"
         ]
       }
     },
@@ -148,7 +155,6 @@ window.HUB_INDEX = {
           "Car Rental Words.csv",
           "Chumi Words.csv",
           "Danny Words.csv",
-          "Rented Apartment Sentences.csv",
           "Rented Apartment Words.csv",
           "Shemesh Words.csv"
         ]
