@@ -76,7 +76,7 @@ window.HUB_INDEX = {
     },
     {
       "topic": "sentences",
-      "folder": "sentences",
+      "folder": "جُمَل",
       "folders": {
         "ar-he": "جُمَل",
         "he-en": "Sentences",
