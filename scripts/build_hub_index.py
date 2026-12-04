@@ -10,6 +10,7 @@ ROOT_TITLE = "Choose a topic"
 
 LANGUAGE_TITLES = {
     "ar-he": "Arabic -> Hebrew",
+    "de-pt": "German -> Portuguese",
     "en-pl": "English -> Polish",
     "es-he": "Spanish -> Hebrew",
     "he-en": "Hebrew -> English",

@@ -7,6 +7,10 @@ window.HUB_INDEX = {
       "title": "Arabic -> Hebrew"
     },
     {
+      "id": "de-pt",
+      "title": "German -> Portuguese"
+    },
+    {
       "id": "en-pl",
       "title": "English -> Polish"
     },
@@ -47,6 +51,7 @@ window.HUB_INDEX = {
       "folder": "قَواعِد",
       "folders": {
         "ar-he": "قَواعِد",
+        "de-pt": "Gramatyka",
         "he-en": "Grammer",
         "he-pl": "Gramatyka"
       },
@@ -62,6 +67,18 @@ window.HUB_INDEX = {
           "عَمِلت.csv",
           "مَصَادِر.csv",
           "هَعمَل.csv"
+        ],
+        "de-pt": [
+          "Czasownik bierny.csv",
+          "Czasowniki i czynności.csv",
+          "Czasowniki zwrotne.csv",
+          "Dodatkowe czasowniki.csv",
+          "Mniej więcej A.csv",
+          "Mniej więcej B.csv",
+          "Nazwy czynności.csv",
+          "Teraz.csv",
+          "Zrobię.csv",
+          "Zrobiłem.csv"
         ],
         "he-en": [
           "I did.csv",
@@ -89,6 +106,7 @@ window.HUB_INDEX = {
       "folder": "جُمَل",
       "folders": {
         "ar-he": "جُمَل",
+        "de-pt": "sentences",
         "he-en": "Sentences",
         "he-pl": "sentences"
       },
@@ -113,6 +131,27 @@ window.HUB_INDEX = {
           "أَسافِر وِلّا لأ.csv",
           "بَسيطة.csv",
           "رِحلِة عَمِيقة.csv"
+        ],
+        "de-pt": [
+          "Aviv 1.csv",
+          "Aviv 2.csv",
+          "Barak 1.csv",
+          "Barak 2.csv",
+          "Branches.csv",
+          "Car Rental 1.csv",
+          "Car Rental 2.csv",
+          "Chumi 1.csv",
+          "Chumi 2.csv",
+          "Danny 1.csv",
+          "Danny 2.csv",
+          "Fearless Cat.csv",
+          "Głęboka podróż.csv",
+          "Proste.csv",
+          "Rented Apartment 1.csv",
+          "Rented Apartment 2.csv",
+          "Shemesh 1.csv",
+          "Shemesh 2.csv",
+          "Wyjechać czy nie.csv"
         ],
         "he-en": [
           "Deep ride.csv",
@@ -147,6 +186,7 @@ window.HUB_INDEX = {
       "folder": "يَومِيّ",
       "folders": {
         "ar-he": "يَومِيّ",
+        "de-pt": "daily use",
         "he-en": "Daily Use",
         "he-pl": "Na co dzień"
       },
@@ -155,6 +195,11 @@ window.HUB_INDEX = {
           "أَساسِيّات.csv",
           "المَكتَب.csv",
           "في الطَّريق.csv"
+        ],
+        "de-pt": [
+          "Biuro.csv",
+          "Podstawy.csv",
+          "W drodze.csv"
         ],
         "he-en": [
           "Basic.csv",
@@ -173,10 +218,22 @@ window.HUB_INDEX = {
       "folder": "Lessons",
       "folders": {
         "ar-he": "Lessons",
+        "de-pt": "Lessons",
         "he-pl": "Lessons"
       },
       "files": {
         "ar-he": [
+          "Aviv Words.csv",
+          "Barak Words.csv",
+          "Branches Words.csv",
+          "Car Rental Words.csv",
+          "Chumi Words.csv",
+          "Danny Words.csv",
+          "Fearless Cat Words.csv",
+          "Rented Apartment Words.csv",
+          "Shemesh Words.csv"
+        ],
+        "de-pt": [
           "Aviv Words.csv",
           "Barak Words.csv",
           "Branches Words.csv",
