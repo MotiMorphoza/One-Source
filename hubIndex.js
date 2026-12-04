@@ -100,6 +100,51 @@ window.HUB_INDEX = {
           "Zrobiłem.csv"
         ]
       },
+      "fileFolders": {
+        "ar-he": {
+          "أَفْعَال إِضَافِيَّة.csv": "قَواعِد",
+          "أَفْعَال اِنْعِكَاسِيَّة.csv": "قَواعِد",
+          "أَفْعَال وَمَصَادِر.csv": "قَواعِد",
+          "أَكْتَر أَو أَقَلّ A.csv": "قَواعِد",
+          "أَكْتَر أَو أَقَلّ B.csv": "قَواعِد",
+          "اَلْمَبْنِيّ لِلْمَجْهُول.csv": "قَواعِد",
+          "دِلْوَقْتي.csv": "قَواعِد",
+          "عَمِلت.csv": "قَواعِد",
+          "مَصَادِر.csv": "قَواعِد",
+          "هَعمَل.csv": "قَواعِد"
+        },
+        "de-pt": {
+          "Czasownik bierny.csv": "Gramatyka",
+          "Czasowniki i czynności.csv": "Gramatyka",
+          "Czasowniki zwrotne.csv": "Gramatyka",
+          "Dodatkowe czasowniki.csv": "Gramatyka",
+          "Mniej więcej A.csv": "Gramatyka",
+          "Mniej więcej B.csv": "Gramatyka",
+          "Nazwy czynności.csv": "Gramatyka",
+          "Teraz.csv": "Gramatyka",
+          "Zrobię.csv": "Gramatyka",
+          "Zrobiłem.csv": "Gramatyka"
+        },
+        "he-en": {
+          "I did.csv": "Grammer",
+          "I will.csv": "Grammer",
+          "More or less A.csv": "Grammer",
+          "More or less B.csv": "Grammer",
+          "Now.csv": "Grammer"
+        },
+        "he-pl": {
+          "Czasownik bierny.csv": "Gramatyka",
+          "Czasowniki i czynności.csv": "Gramatyka",
+          "Czasowniki zwrotne.csv": "Gramatyka",
+          "Dodatkowe czasowniki.csv": "Gramatyka",
+          "Mniej więcej A.csv": "Gramatyka",
+          "Mniej więcej B.csv": "Gramatyka",
+          "Nazwy czynności.csv": "Gramatyka",
+          "Teraz.csv": "Gramatyka",
+          "Zrobię.csv": "Gramatyka",
+          "Zrobiłem.csv": "Gramatyka"
+        }
+      },
       "topicTitles": {
         "ar-he": "Grammar",
         "de-pt": "Grammar",
@@ -232,6 +277,77 @@ window.HUB_INDEX = {
           "Shemesh 2.csv"
         ]
       },
+      "fileFolders": {
+        "ar-he": {
+          "Aviv 1.csv": "جُمَل",
+          "Aviv 2.csv": "جُمَل",
+          "Barak 1.csv": "جُمَل",
+          "Barak 2.csv": "جُمَل",
+          "Branches.csv": "جُمَل",
+          "Car Rental 1.csv": "جُمَل",
+          "Car Rental 2.csv": "جُمَل",
+          "Chumi 1.csv": "جُمَل",
+          "Chumi 2.csv": "جُمَل",
+          "Danny 1.csv": "جُمَل",
+          "Danny 2.csv": "جُمَل",
+          "Fearless Cat.csv": "جُمَل",
+          "Rented Apartment 1.csv": "جُمَل",
+          "Rented Apartment 2.csv": "جُمَل",
+          "Shemesh 1.csv": "جُمَل",
+          "Shemesh 2.csv": "جُمَل",
+          "أَسافِر وِلّا لأ.csv": "جُمَل",
+          "بَسيطة.csv": "جُمَل",
+          "رِحلِة عَمِيقة.csv": "جُمَل"
+        },
+        "de-pt": {
+          "Aviv 1.csv": "sentences",
+          "Aviv 2.csv": "sentences",
+          "Barak 1.csv": "sentences",
+          "Barak 2.csv": "sentences",
+          "Branches.csv": "sentences",
+          "Car Rental 1.csv": "sentences",
+          "Car Rental 2.csv": "sentences",
+          "Chumi 1.csv": "sentences",
+          "Chumi 2.csv": "sentences",
+          "Danny 1.csv": "sentences",
+          "Danny 2.csv": "sentences",
+          "Fearless Cat.csv": "sentences",
+          "Głęboka podróż.csv": "sentences",
+          "Proste.csv": "sentences",
+          "Rented Apartment 1.csv": "sentences",
+          "Rented Apartment 2.csv": "sentences",
+          "Shemesh 1.csv": "sentences",
+          "Shemesh 2.csv": "sentences",
+          "Wyjechać czy nie.csv": "sentences"
+        },
+        "he-en": {
+          "Deep ride.csv": "Sentences",
+          "Simple.csv": "Sentences",
+          "To leave or not.csv": "Sentences"
+        },
+        "he-pl": {
+          "Alternatywne szyki.csv": "Zdania",
+          "Głęboka podróż.csv": "Zdania",
+          "Proste.csv": "Zdania",
+          "Wyjechać czy nie.csv": "Zdania",
+          "Aviv 1.csv": "sentences",
+          "Aviv 2.csv": "sentences",
+          "Barak 1.csv": "sentences",
+          "Barak 2.csv": "sentences",
+          "Branches.csv": "sentences",
+          "Car Rental 1.csv": "sentences",
+          "Car Rental 2.csv": "sentences",
+          "Chumi 1.csv": "sentences",
+          "Chumi 2.csv": "sentences",
+          "Danny 1.csv": "sentences",
+          "Danny 2.csv": "sentences",
+          "Fearless Cat.csv": "sentences",
+          "Rented Apartment 1.csv": "sentences",
+          "Rented Apartment 2.csv": "sentences",
+          "Shemesh 1.csv": "sentences",
+          "Shemesh 2.csv": "sentences"
+        }
+      },
       "topicTitles": {
         "ar-he": "Sentences",
         "de-pt": "Sentences",
@@ -341,6 +457,28 @@ window.HUB_INDEX = {
           "W drodze.csv"
         ]
       },
+      "fileFolders": {
+        "ar-he": {
+          "أَساسِيّات.csv": "يَومِيّ",
+          "المَكتَب.csv": "يَومِيّ",
+          "في الطَّريق.csv": "يَومِيّ"
+        },
+        "de-pt": {
+          "Biuro.csv": "daily use",
+          "Podstawy.csv": "daily use",
+          "W drodze.csv": "daily use"
+        },
+        "he-en": {
+          "Basic.csv": "Daily Use",
+          "Office.csv": "Daily Use",
+          "On the road.csv": "Daily Use"
+        },
+        "he-pl": {
+          "Biuro.csv": "Na co dzień",
+          "Podstawy.csv": "Na co dzień",
+          "W drodze.csv": "Na co dzień"
+        }
+      },
       "topicTitles": {
         "ar-he": "Daily Use",
         "de-pt": "Daily Use",
@@ -413,6 +551,41 @@ window.HUB_INDEX = {
           "Shemesh Words.csv"
         ]
       },
+      "fileFolders": {
+        "ar-he": {
+          "Aviv Words.csv": "Lessons",
+          "Barak Words.csv": "Lessons",
+          "Branches Words.csv": "Lessons",
+          "Car Rental Words.csv": "Lessons",
+          "Chumi Words.csv": "Lessons",
+          "Danny Words.csv": "Lessons",
+          "Fearless Cat Words.csv": "Lessons",
+          "Rented Apartment Words.csv": "Lessons",
+          "Shemesh Words.csv": "Lessons"
+        },
+        "de-pt": {
+          "Aviv Words.csv": "Lessons",
+          "Barak Words.csv": "Lessons",
+          "Branches Words.csv": "Lessons",
+          "Car Rental Words.csv": "Lessons",
+          "Chumi Words.csv": "Lessons",
+          "Danny Words.csv": "Lessons",
+          "Fearless Cat Words.csv": "Lessons",
+          "Rented Apartment Words.csv": "Lessons",
+          "Shemesh Words.csv": "Lessons"
+        },
+        "he-pl": {
+          "Aviv Words.csv": "Lessons",
+          "Barak Words.csv": "Lessons",
+          "Branches Words.csv": "Lessons",
+          "Car Rental Words.csv": "Lessons",
+          "Chumi Words.csv": "Lessons",
+          "Danny Words.csv": "Lessons",
+          "Fearless Cat Words.csv": "Lessons",
+          "Rented Apartment Words.csv": "Lessons",
+          "Shemesh Words.csv": "Lessons"
+        }
+      },
       "topicTitles": {
         "ar-he": "Lessons",
         "de-pt": "Lessons",
@@ -466,6 +639,13 @@ window.HUB_INDEX = {
           "بَسيطة.csv",
           "رِحلِة عَمِيقة.csv"
         ]
+      },
+      "fileFolders": {
+        "en-pl": {
+          "أَسافِر وِلّا لأ.csv": "TEST",
+          "بَسيطة.csv": "TEST",
+          "رِحلِة عَمِيقة.csv": "TEST"
+        }
       },
       "topicTitles": {
         "en-pl": "Test"

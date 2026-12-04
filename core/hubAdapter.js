@@ -392,7 +392,10 @@ export const HubAdapter = {
         ensureRootTopic(tree, rootTitle, normalizedTopicName);
 
         files.forEach((fileName) => {
-          const folderName = entry.folders?.[lang] || entry.folder;
+          const folderName =
+            entry.fileFolders?.[lang]?.[fileName] ||
+            entry.folders?.[lang] ||
+            entry.folder;
           const path = `hub/${lang}/${folderName}/${fileName}`;
 
           if (preferManagedCopies && Storage.findLibraryTopicByOrigin(path)) {

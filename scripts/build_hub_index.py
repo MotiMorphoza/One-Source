@@ -174,6 +174,7 @@ def build_index():
                     "folder": topic_dir.name,
                     "folders": {},
                     "files": {},
+                    "fileFolders": {},
                     "topicTitles": {},
                     "fileTitles": {},
                 }
@@ -181,6 +182,7 @@ def build_index():
             entry = entry_map[topic_id]
             entry["folders"][lang_id] = topic_dir.name
             entry["files"].setdefault(lang_id, [])
+            entry["fileFolders"].setdefault(lang_id, {})
             entry["topicTitles"][lang_id] = (
                 POLISH_TOPIC_TITLES.get(topic_id, topic_dir.name)
                 if lang_id in POLISH_LANGUAGE_IDS
@@ -190,6 +192,7 @@ def build_index():
 
             for file_path in csv_files:
                 entry["files"][lang_id].append(file_path.name)
+                entry["fileFolders"][lang_id][file_path.name] = topic_dir.name
                 stem = file_path.stem
                 entry["fileTitles"][lang_id][file_path.name] = (
                     stem
