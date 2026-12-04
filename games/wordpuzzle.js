@@ -59,7 +59,7 @@ export class WordPuzzleGame extends GameInterface {
           <div class="token-zone" id="puzzleBank"></div>
           <div class="button-row">
             <button type="button" class="button button-secondary" id="puzzleSpeak" disabled>Speak sentence</button>
-            <button type="button" class="button button-success" id="puzzleNext" disabled>Next sentence</button>
+            <button type="button" class="button button-peach" id="puzzleNext">Next sentence</button>
           </div>
         </div>
       </section>
@@ -128,6 +128,8 @@ export class WordPuzzleGame extends GameInterface {
     this.progressValue.textContent = `${this.completedCount} / ${this.sentences.length}`;
     this.speakButton.disabled = true;
     this.nextButton.disabled = false;
+    this.nextButton.classList.remove("button-success");
+    this.nextButton.classList.add("button-peach");
 
     this.renderTokens();
   }
@@ -192,13 +194,14 @@ export class WordPuzzleGame extends GameInterface {
     const built = this.builtTokens.map((token) => token.text).join(" ");
     const target = this.sourceTokens.join(" ");
 
-    this.nextButton.disabled = built !== target;
     this.speakButton.disabled = built !== target;
 
     if (built === target && !this.solved) {
       this.solved = true;
       this.completedCount += 1;
       this.progressValue.textContent = `${this.completedCount} / ${this.sentences.length}`;
+      this.nextButton.classList.remove("button-peach");
+      this.nextButton.classList.add("button-success");
       this.engine.recordCorrect(this.currentSentence.id);
       return;
     }
