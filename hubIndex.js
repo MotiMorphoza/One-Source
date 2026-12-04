@@ -51,7 +51,7 @@ window.HUB_INDEX = {
       "folder": "قَواعِد",
       "folders": {
         "ar-he": "قَواعِد",
-        "de-pt": "Gramatyka",
+        "de-pt": "Grammer",
         "he-en": "Grammer",
         "he-pl": "Gramatyka"
       },
@@ -73,8 +73,8 @@ window.HUB_INDEX = {
           "Czasowniki i czynności.csv",
           "Czasowniki zwrotne.csv",
           "Dodatkowe czasowniki.csv",
-          "Mniej więcej A.csv",
-          "Mniej więcej B.csv",
+          "more or less A.csv",
+          "more or less B.csv",
           "Nazwy czynności.csv",
           "Teraz.csv",
           "Zrobię.csv",
@@ -114,16 +114,16 @@ window.HUB_INDEX = {
           "هَعمَل.csv": "قَواعِد"
         },
         "de-pt": {
-          "Czasownik bierny.csv": "Gramatyka",
-          "Czasowniki i czynności.csv": "Gramatyka",
-          "Czasowniki zwrotne.csv": "Gramatyka",
-          "Dodatkowe czasowniki.csv": "Gramatyka",
-          "Mniej więcej A.csv": "Gramatyka",
-          "Mniej więcej B.csv": "Gramatyka",
-          "Nazwy czynności.csv": "Gramatyka",
-          "Teraz.csv": "Gramatyka",
-          "Zrobię.csv": "Gramatyka",
-          "Zrobiłem.csv": "Gramatyka"
+          "Czasownik bierny.csv": "Grammer",
+          "Czasowniki i czynności.csv": "Grammer",
+          "Czasowniki zwrotne.csv": "Grammer",
+          "Dodatkowe czasowniki.csv": "Grammer",
+          "more or less A.csv": "Grammer",
+          "more or less B.csv": "Grammer",
+          "Nazwy czynności.csv": "Grammer",
+          "Teraz.csv": "Grammer",
+          "Zrobię.csv": "Grammer",
+          "Zrobiłem.csv": "Grammer"
         },
         "he-en": {
           "I did.csv": "Grammer",
@@ -169,8 +169,8 @@ window.HUB_INDEX = {
           "Czasowniki i czynności.csv": "Verbs and Actions",
           "Czasowniki zwrotne.csv": "Reflexive Verbs",
           "Dodatkowe czasowniki.csv": "Additional Verbs",
-          "Mniej więcej A.csv": "More or Less A",
-          "Mniej więcej B.csv": "More or Less B",
+          "more or less A.csv": "more or less A",
+          "more or less B.csv": "more or less B",
           "Nazwy czynności.csv": "Action Nouns",
           "Teraz.csv": "Now",
           "Zrobię.csv": "I Will",
@@ -241,13 +241,12 @@ window.HUB_INDEX = {
           "Danny 1.csv",
           "Danny 2.csv",
           "Fearless Cat.csv",
-          "Głęboka podróż.csv",
           "Proste.csv",
           "Rented Apartment 1.csv",
           "Rented Apartment 2.csv",
           "Shemesh 1.csv",
           "Shemesh 2.csv",
-          "Wyjechać czy nie.csv"
+          "trip.csv"
         ],
         "he-en": [
           "Deep ride.csv",
@@ -256,9 +255,6 @@ window.HUB_INDEX = {
         ],
         "he-pl": [
           "Alternatywne szyki.csv",
-          "Głęboka podróż.csv",
-          "Proste.csv",
-          "Wyjechać czy nie.csv",
           "Aviv 1.csv",
           "Aviv 2.csv",
           "Barak 1.csv",
@@ -271,10 +267,13 @@ window.HUB_INDEX = {
           "Danny 1.csv",
           "Danny 2.csv",
           "Fearless Cat.csv",
+          "Głęboka podróż.csv",
+          "Proste.csv",
           "Rented Apartment 1.csv",
           "Rented Apartment 2.csv",
           "Shemesh 1.csv",
-          "Shemesh 2.csv"
+          "Shemesh 2.csv",
+          "Wyjechać czy nie.csv"
         ]
       },
       "fileFolders": {
@@ -312,13 +311,12 @@ window.HUB_INDEX = {
           "Danny 1.csv": "sentences",
           "Danny 2.csv": "sentences",
           "Fearless Cat.csv": "sentences",
-          "Głęboka podróż.csv": "sentences",
           "Proste.csv": "sentences",
           "Rented Apartment 1.csv": "sentences",
           "Rented Apartment 2.csv": "sentences",
           "Shemesh 1.csv": "sentences",
           "Shemesh 2.csv": "sentences",
-          "Wyjechać czy nie.csv": "sentences"
+          "trip.csv": "sentences"
         },
         "he-en": {
           "Deep ride.csv": "Sentences",
@@ -326,10 +324,7 @@ window.HUB_INDEX = {
           "To leave or not.csv": "Sentences"
         },
         "he-pl": {
-          "Alternatywne szyki.csv": "Zdania",
-          "Głęboka podróż.csv": "Zdania",
-          "Proste.csv": "Zdania",
-          "Wyjechać czy nie.csv": "Zdania",
+          "Alternatywne szyki.csv": "sentences",
           "Aviv 1.csv": "sentences",
           "Aviv 2.csv": "sentences",
           "Barak 1.csv": "sentences",
@@ -342,10 +337,13 @@ window.HUB_INDEX = {
           "Danny 1.csv": "sentences",
           "Danny 2.csv": "sentences",
           "Fearless Cat.csv": "sentences",
+          "Głęboka podróż.csv": "sentences",
+          "Proste.csv": "sentences",
           "Rented Apartment 1.csv": "sentences",
           "Rented Apartment 2.csv": "sentences",
           "Shemesh 1.csv": "sentences",
-          "Shemesh 2.csv": "sentences"
+          "Shemesh 2.csv": "sentences",
+          "Wyjechać czy nie.csv": "sentences"
         }
       },
       "topicTitles": {
@@ -389,13 +387,12 @@ window.HUB_INDEX = {
           "Danny 1.csv": "Danny 1",
           "Danny 2.csv": "Danny 2",
           "Fearless Cat.csv": "Fearless Cat",
-          "Głęboka podróż.csv": "Deep Journey",
           "Proste.csv": "Simple",
           "Rented Apartment 1.csv": "Rented Apartment 1",
           "Rented Apartment 2.csv": "Rented Apartment 2",
           "Shemesh 1.csv": "Shemesh 1",
           "Shemesh 2.csv": "Shemesh 2",
-          "Wyjechać czy nie.csv": "To Leave or Not"
+          "trip.csv": "trip"
         },
         "he-en": {
           "Deep ride.csv": "Deep ride",
@@ -404,9 +401,6 @@ window.HUB_INDEX = {
         },
         "he-pl": {
           "Alternatywne szyki.csv": "Alternatywne szyki",
-          "Głęboka podróż.csv": "Głęboka podróż",
-          "Proste.csv": "Proste",
-          "Wyjechać czy nie.csv": "Wyjechać czy nie",
           "Aviv 1.csv": "Aviv 1",
           "Aviv 2.csv": "Aviv 2",
           "Barak 1.csv": "Barak 1",
@@ -419,10 +413,13 @@ window.HUB_INDEX = {
           "Danny 1.csv": "Danny 1",
           "Danny 2.csv": "Danny 2",
           "Fearless Cat.csv": "Fearless Cat",
+          "Głęboka podróż.csv": "Głęboka podróż",
+          "Proste.csv": "Proste",
           "Rented Apartment 1.csv": "Rented Apartment 1",
           "Rented Apartment 2.csv": "Rented Apartment 2",
           "Shemesh 1.csv": "Shemesh 1",
-          "Shemesh 2.csv": "Shemesh 2"
+          "Shemesh 2.csv": "Shemesh 2",
+          "Wyjechać czy nie.csv": "Wyjechać czy nie"
         }
       }
     },
@@ -442,9 +439,9 @@ window.HUB_INDEX = {
           "في الطَّريق.csv"
         ],
         "de-pt": [
-          "Biuro.csv",
-          "Podstawy.csv",
-          "W drodze.csv"
+          "basic.csv",
+          "office.csv",
+          "travel.csv"
         ],
         "he-en": [
           "Basic.csv",
@@ -464,9 +461,9 @@ window.HUB_INDEX = {
           "في الطَّريق.csv": "يَومِيّ"
         },
         "de-pt": {
-          "Biuro.csv": "daily use",
-          "Podstawy.csv": "daily use",
-          "W drodze.csv": "daily use"
+          "basic.csv": "daily use",
+          "office.csv": "daily use",
+          "travel.csv": "daily use"
         },
         "he-en": {
           "Basic.csv": "Daily Use",
@@ -492,9 +489,9 @@ window.HUB_INDEX = {
           "في الطَّريق.csv": "On the Road"
         },
         "de-pt": {
-          "Biuro.csv": "Office",
-          "Podstawy.csv": "Basics",
-          "W drodze.csv": "On the Road"
+          "basic.csv": "basic",
+          "office.csv": "office",
+          "travel.csv": "travel"
         },
         "he-en": {
           "Basic.csv": "Basic",
@@ -546,7 +543,6 @@ window.HUB_INDEX = {
           "Car Rental Words.csv",
           "Chumi Words.csv",
           "Danny Words.csv",
-          "Fearless Cat Words.csv",
           "Rented Apartment Words.csv",
           "Shemesh Words.csv"
         ]
@@ -581,7 +577,6 @@ window.HUB_INDEX = {
           "Car Rental Words.csv": "Lessons",
           "Chumi Words.csv": "Lessons",
           "Danny Words.csv": "Lessons",
-          "Fearless Cat Words.csv": "Lessons",
           "Rented Apartment Words.csv": "Lessons",
           "Shemesh Words.csv": "Lessons"
         }
@@ -621,7 +616,6 @@ window.HUB_INDEX = {
           "Car Rental Words.csv": "Car Rental Words",
           "Chumi Words.csv": "Chumi Words",
           "Danny Words.csv": "Danny Words",
-          "Fearless Cat Words.csv": "Fearless Cat Words",
           "Rented Apartment Words.csv": "Rented Apartment Words",
           "Shemesh Words.csv": "Shemesh Words"
         }
