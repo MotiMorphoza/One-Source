@@ -312,6 +312,11 @@ select optgroup {
   color: #2e1065;
 }
 
+.choice-card:nth-child(4) {
+  background: linear-gradient(180deg, var(--green), var(--green-strong));
+  color: #103b24;
+}
+
 .choice-card.is-selected {
   outline: 3px solid var(--amber);
   outline-offset: 2px;
@@ -698,6 +703,56 @@ select optgroup {
   border-radius: var(--radius-md);
   border: 2px solid #9fa8dc;
   background: #1c1c1c;
+}
+
+.word-pick-question {
+  min-height: 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: #181818;
+  border: 1px solid #555555;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.word-pick-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.word-pick-choice {
+  min-height: 58px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--gray-top), var(--gray-bottom));
+  color: #222222;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.24);
+}
+
+.word-pick-choice--rtl {
+  font-size: 1.3rem;
+}
+
+.word-pick-choice.is-correct {
+  background: linear-gradient(180deg, var(--green), var(--green-strong));
+  color: #103b24;
+}
+
+.word-pick-choice.is-wrong {
+  background: linear-gradient(180deg, var(--red), var(--red-strong));
+  color: #330000;
 }
 
 .translation-label {

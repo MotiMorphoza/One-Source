@@ -97,6 +97,9 @@ UI badge semantics:
   - available to `wordmatch`
   - available to `wordpuzzle`
 
+- Topic `word pick` is multiple-choice sentence content:
+  - available to `wordpick`
+
 - Any other topic is standard pair content:
   - available to `flashcards`
   - available to `wordmatch`

@@ -21,6 +21,7 @@ function formatGameLabel(gameId) {
     flashcards: "Flash Cards",
     wordmatch: "Word Match",
     wordpuzzle: "Word Puzzle",
+    wordpick: "Word Pick",
   };
 
   return labels[gameId] || gameId;

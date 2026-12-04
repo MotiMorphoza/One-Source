@@ -5,6 +5,7 @@
 - Flash Cards: `games/flashcards.js`
 - Word Match: `games/wordmatch.js`
 - Word Puzzle: `games/wordpuzzle.js`
+- Word Pick: `games/wordpick.js`
 
 ## Shared Launch Contract
 
@@ -21,6 +22,7 @@ Return-to-home navigation during active screens now comes from the shared shell 
 - `flashcards` -> vocabulary content
 - `wordmatch` -> vocabulary content
 - `wordpuzzle` -> sentence content
+- `wordpick` -> `word pick` content
 
 ## Shared Runtime Pieces
 
@@ -34,3 +36,4 @@ Return-to-home navigation during active screens now comes from the shared shell 
 - Flash Cards is card-based repetition.
 - Word Match is board-based pairing.
 - Word Puzzle is token-order reconstruction with speech playback.
+- Word Pick is multiple-choice completion for sentences with a missing word.

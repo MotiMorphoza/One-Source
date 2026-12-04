@@ -1,10 +1,11 @@
 # ONE SOURCE
 
-ONE SOURCE is a static browser app that unifies three language-learning modes behind one shell:
+ONE SOURCE is a static browser app that unifies four language-learning modes behind one shell:
 
 - Flash Cards
 - Word Match
 - Word Puzzle
+- Word Pick
 
 The repo is plain HTML, CSS, and JavaScript. It is designed to stay GitHub Pages friendly and not depend on a product backend.
 
@@ -17,7 +18,7 @@ The repo is plain HTML, CSS, and JavaScript. It is designed to stay GitHub Pages
 - Shared data loader: `core/hubAdapter.js`
 - Shared storage: `core/storage.js`
 - Shared session logic: `core/engine.js`
-- Games: `games/flashcards.js`, `games/wordmatch.js`, `games/wordpuzzle.js`
+- Games: `games/flashcards.js`, `games/wordmatch.js`, `games/wordpuzzle.js`, `games/wordpick.js`
 - App icons: `assets/icons/`
 - Bundled hub content lives in `hub/`
 - Local user content lives in browser `localStorage`
@@ -105,9 +106,11 @@ UI meaning:
 - Topic `sentences` is available to Flash Cards, Word Match, and Word Puzzle.
 - All other topics are available to Flash Cards and Word Match.
 - Word Puzzle can use only the `sentences` topic.
+- Topic `word pick` is available only to Word Pick.
 - Rows are normalized to `{ id, source, target, variants }`.
 - Sentence CSV files may use a third column for accepted alternatives separated by semicolons.
 - The Word Puzzle displays the canonical source sentence and accepts only explicitly listed alternatives.
+- Word Pick uses the third column as the answer-choice list and the second column as the correct answer.
 - Users can create their own topics from the Library UI.
 - Duplicate list names are blocked within the same language pair and topic.
 - System-template promotion happens only from row-save paths after the original template row is fully replaced by real non-empty content.

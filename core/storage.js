@@ -15,8 +15,10 @@ const HIDDEN_ORIGINS_KEY = `${PREFIX}_${VERSION}_hidden_hub_origins`;
 const HIDDEN_LIBRARY_HUB_ORIGINS_KEY = `${PREFIX}_${VERSION}_hidden_library_hub_origins`;
 const LOCAL_TOPIC_NAME = "grammer";
 const SENTENCE_TOPIC_NAME = "sentences";
+const WORD_PICK_TOPIC_NAME = "word pick";
 const STANDARD_GAMES = ["flashcards", "wordmatch"];
 const SENTENCE_GAMES = ["flashcards", "wordmatch", "wordpuzzle"];
+const WORD_PICK_GAMES = ["wordpick"];
 let lastStorageError = null;
 
 function keyPart(value) {
@@ -287,6 +289,10 @@ function inferCategory(topicName, category, allowedGames = []) {
 }
 
 function inferAllowedGames(category, allowedGames = null) {
+  if (Array.isArray(allowedGames) && allowedGames.includes("wordpick")) {
+    return [...WORD_PICK_GAMES];
+  }
+
   if (Array.isArray(allowedGames) && allowedGames.length > 0) {
     if (category === SENTENCE_TOPIC_NAME) {
       return [...new Set([...allowedGames, ...SENTENCE_GAMES])];

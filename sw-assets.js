@@ -18,6 +18,7 @@ self.APP_SHELL_ASSETS = [
   "./games/flashcards.js",
   "./games/gameInterface.js",
   "./games/wordmatch.js",
+  "./games/wordpick.js",
   "./games/wordpuzzle.js",
   "./index.html",
   "./manifest.json",

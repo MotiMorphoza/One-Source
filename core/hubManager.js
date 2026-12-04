@@ -20,6 +20,7 @@ import {
 import { FlashCardsGame } from "../games/flashcards.js";
 import { WordMatchGame } from "../games/wordmatch.js";
 import { WordPuzzleGame } from "../games/wordpuzzle.js";
+import { WordPickGame } from "../games/wordpick.js";
 import { renderAccordionTree } from "../ui/accordion.js";
 import { renderLibraryRows, renderLibraryTopics } from "../ui/library.js";
 import { Modal } from "../ui/modals.js";
@@ -31,6 +32,7 @@ const GAME_REGISTRY = {
   flashcards: FlashCardsGame,
   wordmatch: WordMatchGame,
   wordpuzzle: WordPuzzleGame,
+  wordpick: WordPickGame,
 };
 const LOCAL_LISTS_TITLE = "My lists";
 
@@ -63,6 +65,7 @@ function getGameLabel(gameId) {
     flashcards: "Flash Cards",
     wordmatch: "Word Match",
     wordpuzzle: "Word Puzzle",
+    wordpick: "Word Pick",
   };
 
   return labels[gameId] || "Session";

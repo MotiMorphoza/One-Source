@@ -5,9 +5,19 @@ import { normalizeWhitespace } from "../utils/text.js";
 const ROOT_TITLE = "Choose a topic";
 const DEFAULT_LOCAL_TOPIC = "grammer";
 const SENTENCE_TOPIC = "sentences";
-const DEFAULT_TOPICS = ["vocabulary", "grammer", "misc", "daily", "kitchen", "sentences"];
+const WORD_PICK_TOPIC = "word pick";
+const DEFAULT_TOPICS = [
+  "vocabulary",
+  "grammer",
+  "misc",
+  "daily",
+  "kitchen",
+  "sentences",
+  "word pick",
+];
 const STANDARD_GAMES = ["flashcards", "wordmatch"];
 const SENTENCE_GAMES = ["flashcards", "wordmatch", "wordpuzzle"];
+const WORD_PICK_GAMES = ["wordpick"];
 
 function formatLanguageTitle(languageId) {
   const [source = "", target = ""] = String(languageId || "").split("-");
@@ -168,6 +178,14 @@ function inferCategory(topicName, record = {}) {
 }
 
 function inferAllowedGames(category, record = {}) {
+  const recordTopic = normalizeTopicName(record.topicName || record.topic || "", "");
+  if (
+    recordTopic === WORD_PICK_TOPIC ||
+    (Array.isArray(record.allowedGames) && record.allowedGames.includes("wordpick"))
+  ) {
+    return [...WORD_PICK_GAMES];
+  }
+
   if (Array.isArray(record.allowedGames) && record.allowedGames.length > 0) {
     if (category === SENTENCE_TOPIC) {
       return [...new Set([...record.allowedGames, ...SENTENCE_GAMES])];
@@ -208,7 +226,10 @@ export const HubAdapter = {
   },
 
   getAllowedGamesForTopic(topicName, record = {}) {
-    return inferAllowedGames(inferCategory(topicName, record), record);
+    return inferAllowedGames(inferCategory(topicName, record), {
+      ...record,
+      topicName: record.topicName || record.topic || topicName,
+    });
   },
 
   getLanguages() {

@@ -105,6 +105,7 @@ Meaning:
 ## Category Rules In Code
 
 - topic `sentences` -> `flashcards`, `wordmatch`, `wordpuzzle`
+- topic `word pick` -> `wordpick`
 - any other topic -> `flashcards`, `wordmatch`
 
 ## Hidden Origin Keys

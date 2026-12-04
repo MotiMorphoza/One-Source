@@ -15,7 +15,9 @@
 - verify the shared top-bar `Home` button stays hidden on Home and appears on non-home screens only
 - verify `Sound` and `Speech` appear only on the game screen
 - verify sentence content appears for Word Puzzle only
+- verify `Word Pick` appears for a `word pick` topic and opens its multiple-choice game
 - verify non-sentence topics appear for Flash Cards and Word Match
+- verify ordinary vocabulary topics do not appear for Word Pick
 - create a custom language pair through `Create list`, then verify it appears in the Home language selector with its label and not its raw stored id
 - verify Home still shows bundled HUB only under `Choose a topic`, while the custom-pair lists appear only under `My lists`
 - verify clicking the visible `Word Puzzle setup` template under `My lists` opens the editor instead of starting a session
@@ -156,6 +158,8 @@
 - import malformed CSV rows and verify errors
 - import a sentence CSV with a third accepted-variants column and verify every listed variant is accepted in Word Puzzle
 - edit a sentence row in Library and verify accepted alternatives survive save and export
+- verify a `word pick` CSV uses the second column as the correct answer and the third column as choices
+- verify Word Pick wrong answers are marked once per question and the question can be retried or skipped
 
 ## PWA And Deployment
 

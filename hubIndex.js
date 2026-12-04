@@ -33,6 +33,10 @@ window.HUB_INDEX = {
       "title": "sentences"
     },
     {
+      "id": "word pick",
+      "title": "word pick"
+    },
+    {
       "id": "daily use",
       "title": "daily use"
     },
@@ -420,6 +424,31 @@ window.HUB_INDEX = {
           "Shemesh 1.csv": "Shemesh 1",
           "Shemesh 2.csv": "Shemesh 2",
           "Wyjechać czy nie.csv": "Wyjechać czy nie"
+        }
+      }
+    },
+    {
+      "topic": "word pick",
+      "folder": "Word Pick",
+      "folders": {
+        "he-pl": "Word Pick"
+      },
+      "files": {
+        "he-pl": [
+          "Cooking.csv"
+        ]
+      },
+      "fileFolders": {
+        "he-pl": {
+          "Cooking.csv": "Word Pick"
+        }
+      },
+      "topicTitles": {
+        "he-pl": "Word Pick"
+      },
+      "fileTitles": {
+        "he-pl": {
+          "Cooking.csv": "Cooking"
         }
       }
     },

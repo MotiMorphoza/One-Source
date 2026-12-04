@@ -33,6 +33,7 @@ TOPIC_TITLES = {
     "daily use": "Daily Use",
     "lessons": "Lessons",
     "test": "Test",
+    "word pick": "Word Pick",
 }
 
 FILE_TITLES = {
@@ -77,6 +78,7 @@ PREFERRED_TOPIC_ORDER = [
     "daily",
     "kitchen",
     "sentences",
+    "word pick",
 ]
 
 TOPIC_ALIASES = {
@@ -94,6 +96,8 @@ TOPIC_ALIASES = {
     "zdania": "sentences",
     "جمل": "sentences",
     "جُمَل": "sentences",
+    "word pick": "word pick",
+    "wordpick": "word pick",
 }
 
 
