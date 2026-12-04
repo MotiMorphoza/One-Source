@@ -701,10 +701,22 @@ class HubManager {
   }
 
   async launchGame(gameId, topicMeta) {
+    const managedHubCopy =
+      topicMeta?.source === "hub" && topicMeta.path
+        ? Storage.getLibraryTopics().find(
+            (topic) =>
+              topic.source === "hub-copy" &&
+              topic.originPath &&
+              (topic.originPath === topicMeta.path ||
+                topic.originPath.replace(/\.csv$/i, ".txt") ===
+                  topicMeta.path.replace(/\.csv$/i, ".txt")),
+          )
+        : null;
     const latestTopic =
-      topicMeta?.source && topicMeta.source !== "hub" && topicMeta.id
+      managedHubCopy ||
+      (topicMeta?.source && topicMeta.source !== "hub" && topicMeta.id
         ? Storage.getLibraryTopic(topicMeta.id) || topicMeta
-        : topicMeta;
+        : topicMeta);
 
     if (isSystemTemplateList(latestTopic)) {
       this.redirectSystemTemplateLaunch(latestTopic);
@@ -1235,6 +1247,10 @@ class HubManager {
     this.renderLibraryTopicList();
     this.renderLibraryEditor();
     this.renderTopicTreeIfReady();
+
+    if (this.selectedTopic?.id === topic.id) {
+      this.selectedTopic = updated;
+    }
   }
 
   async editLibraryRow(rowId) {
@@ -1298,6 +1314,10 @@ class HubManager {
     this.renderLibraryTopicList();
     this.renderLibraryEditor();
     this.renderTopicTreeIfReady();
+
+    if (this.selectedTopic?.id === topic.id) {
+      this.selectedTopic = updated;
+    }
   }
 
   async deleteLibraryRow(rowId) {
@@ -1358,6 +1378,10 @@ class HubManager {
     this.renderLibraryTopicList();
     this.renderLibraryEditor();
     this.renderTopicTreeIfReady();
+
+    if (this.selectedTopic?.id === topic.id) {
+      this.selectedTopic = updatedTopic;
+    }
   }
 
   async renameLibraryTopic() {
