@@ -62,9 +62,10 @@ def validate_csv(path: Path) -> tuple[int, int, list[str]]:
                     errors.append(
                         f"{path}: line {line_number}: Word Pick needs at least two choices"
                     )
-                if target not in variants:
+                correct_answers = [normalize(value) for value in target.split(";")]
+                if any(answer not in variants for answer in correct_answers):
                     errors.append(
-                        f"{path}: line {line_number}: correct answer is missing from choices"
+                        f"{path}: line {line_number}: a correct answer is missing from choices"
                     )
 
             rows += 1

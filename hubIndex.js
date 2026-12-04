@@ -435,11 +435,13 @@ window.HUB_INDEX = {
       },
       "files": {
         "he-pl": [
+          "Closing.csv",
           "Cooking.csv"
         ]
       },
       "fileFolders": {
         "he-pl": {
+          "Closing.csv": "Word Pick",
           "Cooking.csv": "Word Pick"
         }
       },
@@ -448,6 +450,7 @@ window.HUB_INDEX = {
       },
       "fileTitles": {
         "he-pl": {
+          "Closing.csv": "Closing",
           "Cooking.csv": "Cooking"
         }
       }

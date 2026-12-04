@@ -110,7 +110,7 @@ UI meaning:
 - Rows are normalized to `{ id, source, target, variants }`.
 - Sentence CSV files may use a third column for accepted alternatives separated by semicolons.
 - The Word Puzzle displays the canonical source sentence and accepts only explicitly listed alternatives.
-- Word Pick uses the third column as the answer-choice list and the second column as the correct answer.
+- Word Pick uses the third column as the answer-choice list and the second column as the correct answer; multiple correct answers may be separated by semicolons.
 - Users can create their own topics from the Library UI.
 - Duplicate list names are blocked within the same language pair and topic.
 - System-template promotion happens only from row-save paths after the original template row is fully replaced by real non-empty content.

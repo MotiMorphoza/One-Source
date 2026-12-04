@@ -10,6 +10,7 @@ export class WordPickGame extends GameInterface {
     this.remainingQuestions = [];
     this.skippedQuestions = [];
     this.currentQuestion = null;
+    this.correctAnswers = [];
     this.choices = [];
     this.solved = false;
     this.wrongRecorded = false;
@@ -96,8 +97,12 @@ export class WordPickGame extends GameInterface {
     }
 
     this.currentQuestion = this.remainingQuestions.shift();
+    this.correctAnswers = String(this.currentQuestion.target || "")
+      .split(";")
+      .map((answer) => answer.trim())
+      .filter(Boolean);
     this.choices = [
-      this.currentQuestion.target,
+      ...this.correctAnswers,
       ...(this.currentQuestion.variants || []),
     ].filter(Boolean);
     this.choices = [...new Set(this.choices)];
@@ -134,7 +139,7 @@ export class WordPickGame extends GameInterface {
       return;
     }
 
-    if (choice === this.currentQuestion.target) {
+    if (this.correctAnswers.includes(choice)) {
       this.solved = true;
       this.completedCount += 1;
       this.progressValue.textContent = `${this.completedCount} / ${this.questions.length}`;
