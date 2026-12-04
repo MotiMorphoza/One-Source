@@ -57,6 +57,7 @@ window.HUB_INDEX = {
           "اَلْمَبْنِيّ لِلْمَجْهُول.csv",
           "دِلْوَقْتي.csv",
           "عَمِلت.csv",
+          "مَصَادِر.csv",
           "هَعمَل.csv"
         ],
         "he-en": [
@@ -70,6 +71,7 @@ window.HUB_INDEX = {
           "Czasownik bierny.csv",
           "Mniej więcej A.csv",
           "Mniej więcej B.csv",
+          "Nazwy czynności.csv",
           "Teraz.csv",
           "Zrobię.csv",
           "Zrobiłem.csv"
