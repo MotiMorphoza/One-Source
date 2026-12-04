@@ -76,7 +76,7 @@ window.HUB_INDEX = {
     },
     {
       "topic": "sentences",
-      "folder": "جُمَل",
+      "folder": "sentences",
       "folders": {
         "ar-he": "جُمَل",
         "he-en": "Sentences",
@@ -84,6 +84,21 @@ window.HUB_INDEX = {
       },
       "files": {
         "ar-he": [
+          "Aviv 1.csv",
+          "Aviv 2.csv",
+          "Barak 1.csv",
+          "Barak 2.csv",
+          "Branches.csv",
+          "Car Rental 1.csv",
+          "Car Rental 2.csv",
+          "Chumi 1.csv",
+          "Chumi 2.csv",
+          "Danny 1.csv",
+          "Danny 2.csv",
+          "Rented Apartment 1.csv",
+          "Rented Apartment 2.csv",
+          "Shemesh 1.csv",
+          "Shemesh 2.csv",
           "أَسافِر وِلّا لأ.csv",
           "بَسيطة.csv",
           "رِحلِة عَمِيقة.csv"
@@ -145,9 +160,20 @@ window.HUB_INDEX = {
       "topic": "lessons",
       "folder": "Lessons",
       "folders": {
+        "ar-he": "Lessons",
         "he-pl": "Lessons"
       },
       "files": {
+        "ar-he": [
+          "Aviv Words.csv",
+          "Barak Words.csv",
+          "Branches Words.csv",
+          "Car Rental Words.csv",
+          "Chumi Words.csv",
+          "Danny Words.csv",
+          "Rented Apartment Words.csv",
+          "Shemesh Words.csv"
+        ],
         "he-pl": [
           "Aviv Words.csv",
           "Barak Words.csv",
