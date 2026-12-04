@@ -216,7 +216,7 @@ export class WordPuzzleGame extends GameInterface {
       this.builtZone.classList.add("token-zone--error");
       window.setTimeout(() => {
         this.builtZone?.classList.remove("token-zone--error");
-      }, 220);
+      }, 440);
     }
   }
 
