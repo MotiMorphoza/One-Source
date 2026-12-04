@@ -103,6 +103,7 @@ window.HUB_INDEX = {
           "Car Rental.csv",
           "Chumi.csv",
           "Danny.csv",
+          "Rented Apartment.csv",
           "Shemesh.csv"
         ]
       }
@@ -147,6 +148,8 @@ window.HUB_INDEX = {
           "Car Rental Words.csv",
           "Chumi Words.csv",
           "Danny Words.csv",
+          "Rented Apartment Sentences.csv",
+          "Rented Apartment Words.csv",
           "Shemesh Words.csv"
         ]
       }
