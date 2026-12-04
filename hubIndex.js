@@ -147,6 +147,7 @@ window.HUB_INDEX = {
           "Car Rental Sentences.csv",
           "Car Rental Words.csv",
           "Chumi Words.csv",
+          "Danny Sentences.csv",
           "Danny Words.csv",
           "Shemesh Words.csv"
         ]
