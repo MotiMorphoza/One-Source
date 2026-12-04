@@ -1,6 +1,6 @@
 import { GameInterface } from "./gameInterface.js";
 import { formatTime, shuffle } from "../utils/helpers.js";
-import { setDirection, tokenizeSentence } from "../utils/text.js";
+import { normalizeWhitespace, setDirection, tokenizeSentence } from "../utils/text.js";
 import { AudioEngine } from "../core/audio.js";
 import { SpeechEngine } from "../core/speech.js";
 
@@ -12,6 +12,7 @@ export class WordPuzzleGame extends GameInterface {
     this.skippedSentences = [];
     this.completedCount = 0;
     this.currentSentence = null;
+    this.acceptedSources = [];
     this.sourceTokens = [];
     this.bankTokens = [];
     this.builtTokens = [];
@@ -111,6 +112,10 @@ export class WordPuzzleGame extends GameInterface {
     }
 
     this.currentSentence = this.remainingSentences.shift();
+    this.acceptedSources = [
+      this.currentSentence.source,
+      ...(this.currentSentence.variants || []),
+    ].map((sentence) => normalizeWhitespace(sentence));
     this.sourceTokens = tokenizeSentence(this.currentSentence.source);
     this.bankTokens = shuffle(
       this.sourceTokens.map((text, index) => ({
@@ -192,11 +197,11 @@ export class WordPuzzleGame extends GameInterface {
 
   evaluateSentence() {
     const built = this.builtTokens.map((token) => token.text).join(" ");
-    const target = this.sourceTokens.join(" ");
+    const isAccepted = this.acceptedSources.includes(built);
 
-    this.speakButton.disabled = built !== target;
+    this.speakButton.disabled = !isAccepted;
 
-    if (built === target && !this.solved) {
+    if (isAccepted && !this.solved) {
       this.solved = true;
       this.completedCount += 1;
       this.progressValue.textContent = `${this.completedCount} / ${this.sentences.length}`;
@@ -207,7 +212,7 @@ export class WordPuzzleGame extends GameInterface {
     }
 
     if (
-      built !== target &&
+      !isAccepted &&
       this.builtTokens.length === this.sourceTokens.length &&
       this.canCountWrong
     ) {

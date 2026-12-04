@@ -62,8 +62,17 @@ function createDelimitedTextBlob(rows) {
       .replace(/\r?\n/g, " ")
       .replace(/\|/g, "-")
       .trim();
+    const variants = Array.isArray(row.variants)
+      ? row.variants
+          .map((variant) => String(variant || "")
+            .replace(/\r?\n/g, " ")
+            .replace(/\|/g, "-")
+            .replace(/;/g, ",")
+            .trim())
+          .filter(Boolean)
+      : [];
 
-    return `${source}|${target}`;
+    return [source, target, variants.join("; ")].filter((value, index) => index < 2 || value).join("|");
   });
 
   return new Blob(["\uFEFF", lines.join("\n")], { type: "text/plain;charset=utf-8" });

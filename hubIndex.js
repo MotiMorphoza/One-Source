@@ -210,6 +210,7 @@ window.HUB_INDEX = {
           "To leave or not.csv"
         ],
         "he-pl": [
+          "Alternatywne szyki.csv",
           "Głęboka podróż.csv",
           "Proste.csv",
           "Wyjechać czy nie.csv",
@@ -286,6 +287,7 @@ window.HUB_INDEX = {
           "To leave or not.csv": "To leave or not"
         },
         "he-pl": {
+          "Alternatywne szyki.csv": "Alternatywne szyki",
           "Głęboka podróż.csv": "Głęboka podróż",
           "Proste.csv": "Proste",
           "Wyjechać czy nie.csv": "Wyjechać czy nie",

@@ -306,10 +306,17 @@ function sanitizeRow(row = {}, fallbackPrefix = "row") {
     return null;
   }
 
+  const variants = Array.isArray(row.variants)
+    ? row.variants
+        .map((variant) => normalizeWhitespace(variant))
+        .filter((variant) => variant && variant !== source)
+    : [];
+
   return {
     id: row.id || uid(fallbackPrefix),
     source,
     target,
+    variants: [...new Set(variants)],
   };
 }
 

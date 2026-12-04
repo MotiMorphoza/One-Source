@@ -144,8 +144,8 @@ export function parseCsv(text, sourceId = "csv", options = {}) {
         return;
       }
 
-      if (strict && cells.length !== 2) {
-        errors.push(`line ${lineNumber}: expected exactly two columns`);
+      if (strict && (cells.length < 2 || cells.length > 3)) {
+        errors.push(`line ${lineNumber}: expected two or three columns`);
         return;
       }
 
@@ -159,10 +159,16 @@ export function parseCsv(text, sourceId = "csv", options = {}) {
         return;
       }
 
+      const variants = String(cells[2] || "")
+        .split(";")
+        .map((variant) => normalizeWhitespace(variant))
+        .filter((variant) => variant && variant !== source);
+
       rows.push({
         id: uid(`${sourceId}-${index}`),
         source,
         target,
+        variants: [...new Set(variants)],
       });
     });
 
