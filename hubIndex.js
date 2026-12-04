@@ -52,6 +52,7 @@ window.HUB_INDEX = {
       },
       "files": {
         "ar-he": [
+          "أَفْعَال وَمَصَادِر.csv",
           "أَكْتَر أَو أَقَلّ A.csv",
           "أَكْتَر أَو أَقَلّ B.csv",
           "اَلْمَبْنِيّ لِلْمَجْهُول.csv",
@@ -69,6 +70,7 @@ window.HUB_INDEX = {
         ],
         "he-pl": [
           "Czasownik bierny.csv",
+          "Czasowniki i czynności.csv",
           "Mniej więcej A.csv",
           "Mniej więcej B.csv",
           "Nazwy czynności.csv",
