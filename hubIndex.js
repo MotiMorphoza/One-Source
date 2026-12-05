@@ -283,6 +283,7 @@ window.HUB_INDEX = {
           "Fearless Cat.csv",
           "Rented Apartment 1.csv",
           "Rented Apartment 2.csv",
+          "Shemesh 1.csv",
           "Simple.csv",
           "To leave or not.csv"
         ],
@@ -367,6 +368,7 @@ window.HUB_INDEX = {
           "Fearless Cat.csv": "Sentences",
           "Rented Apartment 1.csv": "Sentences",
           "Rented Apartment 2.csv": "Sentences",
+          "Shemesh 1.csv": "Sentences",
           "Simple.csv": "Sentences",
           "To leave or not.csv": "Sentences"
         },
@@ -457,6 +459,7 @@ window.HUB_INDEX = {
           "Fearless Cat.csv": "Fearless Cat",
           "Rented Apartment 1.csv": "Rented Apartment 1",
           "Rented Apartment 2.csv": "Rented Apartment 2",
+          "Shemesh 1.csv": "Shemesh 1",
           "Simple.csv": "Simple",
           "To leave or not.csv": "To leave or not"
         },
