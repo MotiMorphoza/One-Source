@@ -276,6 +276,7 @@ window.HUB_INDEX = {
           "Car Rental 1.csv",
           "Car Rental 2.csv",
           "Chumi 1.csv",
+          "Chumi 2.csv",
           "Deep ride.csv",
           "Simple.csv",
           "To leave or not.csv"
@@ -354,6 +355,7 @@ window.HUB_INDEX = {
           "Car Rental 1.csv": "Sentences",
           "Car Rental 2.csv": "Sentences",
           "Chumi 1.csv": "Sentences",
+          "Chumi 2.csv": "Sentences",
           "Deep ride.csv": "Sentences",
           "Simple.csv": "Sentences",
           "To leave or not.csv": "Sentences"
@@ -438,6 +440,7 @@ window.HUB_INDEX = {
           "Car Rental 1.csv": "Car Rental 1",
           "Car Rental 2.csv": "Car Rental 2",
           "Chumi 1.csv": "Chumi 1",
+          "Chumi 2.csv": "Chumi 2",
           "Deep ride.csv": "Deep ride",
           "Simple.csv": "Simple",
           "To leave or not.csv": "To leave or not"
