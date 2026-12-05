@@ -268,6 +268,7 @@ window.HUB_INDEX = {
           "trip.csv"
         ],
         "he-en": [
+          "Alternative arrangements.csv",
           "Aviv 1.csv",
           "Aviv 2.csv",
           "Barak 1.csv",
@@ -354,6 +355,7 @@ window.HUB_INDEX = {
           "trip.csv": "sentences"
         },
         "he-en": {
+          "Alternative arrangements.csv": "Sentences",
           "Aviv 1.csv": "Sentences",
           "Aviv 2.csv": "Sentences",
           "Barak 1.csv": "Sentences",
@@ -446,6 +448,7 @@ window.HUB_INDEX = {
           "trip.csv": "trip"
         },
         "he-en": {
+          "Alternative arrangements.csv": "Alternative arrangements",
           "Aviv 1.csv": "Aviv 1",
           "Aviv 2.csv": "Aviv 2",
           "Barak 1.csv": "Barak 1",
