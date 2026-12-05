@@ -58,9 +58,9 @@ def validate_csv(path: Path) -> tuple[int, int, list[str]]:
                 errors.append(f"{path}: line {line_number}: source repeated as a variant")
 
             if path.parent.name.lower().replace("_", " ") == "word pick":
-                if len(variants) < 2:
+                if len(variants) < 4:
                     errors.append(
-                        f"{path}: line {line_number}: Word Pick needs at least two choices"
+                        f"{path}: line {line_number}: Word Pick needs four choices"
                     )
                 correct_answers = [normalize(value) for value in target.split(";")]
                 if any(answer not in variants for answer in correct_answers):
