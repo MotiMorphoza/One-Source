@@ -91,6 +91,7 @@ window.HUB_INDEX = {
           "More or less B.csv",
           "Now.csv",
           "Passive Verbs.csv",
+          "Reflexive Verbs.csv",
           "Verbs and Actions.csv"
         ],
         "he-pl": [
@@ -138,6 +139,7 @@ window.HUB_INDEX = {
           "More or less B.csv": "Grammer",
           "Now.csv": "Grammer",
           "Passive Verbs.csv": "Grammer",
+          "Reflexive Verbs.csv": "Grammer",
           "Verbs and Actions.csv": "Grammer"
         },
         "he-pl": {
@@ -191,6 +193,7 @@ window.HUB_INDEX = {
           "More or less B.csv": "More or less B",
           "Now.csv": "Now",
           "Passive Verbs.csv": "Passive Verbs",
+          "Reflexive Verbs.csv": "Reflexive Verbs",
           "Verbs and Actions.csv": "Verbs and Actions"
         },
         "he-pl": {
