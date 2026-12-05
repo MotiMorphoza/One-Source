@@ -549,6 +549,7 @@ window.HUB_INDEX = {
       "folders": {
         "ar-he": "Lessons",
         "de-pt": "Lessons",
+        "he-en": "Lessons",
         "he-pl": "Lessons"
       },
       "files": {
@@ -573,6 +574,9 @@ window.HUB_INDEX = {
           "Fearless Cat Words.csv",
           "Rented Apartment Words.csv",
           "Shemesh Words.csv"
+        ],
+        "he-en": [
+          "Aviv Words.csv"
         ],
         "he-pl": [
           "Aviv Words.csv",
@@ -608,6 +612,9 @@ window.HUB_INDEX = {
           "Rented Apartment Words.csv": "Lessons",
           "Shemesh Words.csv": "Lessons"
         },
+        "he-en": {
+          "Aviv Words.csv": "Lessons"
+        },
         "he-pl": {
           "Aviv Words.csv": "Lessons",
           "Barak Words.csv": "Lessons",
@@ -622,6 +629,7 @@ window.HUB_INDEX = {
       "topicTitles": {
         "ar-he": "Lessons",
         "de-pt": "Lessons",
+        "he-en": "Lessons",
         "he-pl": "Lessons"
       },
       "fileTitles": {
@@ -646,6 +654,9 @@ window.HUB_INDEX = {
           "Fearless Cat Words.csv": "Fearless Cat Words",
           "Rented Apartment Words.csv": "Rented Apartment Words",
           "Shemesh Words.csv": "Shemesh Words"
+        },
+        "he-en": {
+          "Aviv Words.csv": "Aviv Words"
         },
         "he-pl": {
           "Aviv Words.csv": "Aviv Words",
