@@ -148,9 +148,12 @@
                 />
               </div>
 
-              <label class="field-label" for="libraryTopicInput">Topic</label>
-              <input id="libraryTopicInput" type="text" list="libraryTopicOptions" placeholder="Choose or create topic" />
-              <datalist id="libraryTopicOptions"></datalist>
+              <label class="field-label" for="libraryTopicSelect">Topic</label>
+              <select id="libraryTopicSelect"></select>
+              <div id="libraryCustomTopicField" hidden>
+                <label class="field-label" for="libraryTopicInput">New topic name</label>
+                <input id="libraryTopicInput" type="text" />
+              </div>
 
               <label class="field-label" for="libraryTopicNameInput">List name</label>
               <input id="libraryTopicNameInput" type="text" placeholder="" />

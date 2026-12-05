@@ -527,6 +527,7 @@ select optgroup {
 }
 
 #libraryLangSelect,
+#libraryTopicSelect,
 #libraryTopicInput,
 #libraryTopicNameInput,
 #librarySearchInput {
@@ -1753,6 +1754,7 @@ body.app-booting .app-shell {
   .topic-tree,
   #languageSelect,
   #libraryLangSelect,
+  #libraryTopicSelect,
   #libraryTopicInput,
   #libraryTopicNameInput,
   #librarySearchInput,

@@ -207,7 +207,8 @@ class HubManager {
       libraryCustomSourceLabelInput: document.getElementById("libraryCustomSourceLabelInput"),
       libraryCustomTargetLabelInput: document.getElementById("libraryCustomTargetLabelInput"),
       libraryTopicInput: document.getElementById("libraryTopicInput"),
-      libraryTopicOptions: document.getElementById("libraryTopicOptions"),
+      libraryTopicSelect: document.getElementById("libraryTopicSelect"),
+      libraryCustomTopicField: document.getElementById("libraryCustomTopicField"),
       libraryTopicNameInput: document.getElementById("libraryTopicNameInput"),
       createLibraryTopicButton: document.getElementById("createLibraryTopicButton"),
       importLibraryFileButton: document.getElementById("importLibraryFileButton"),
@@ -295,6 +296,10 @@ class HubManager {
 
     this.dom.importLibraryFileButton.addEventListener("click", () => {
       this.triggerLibraryImport();
+    });
+
+    this.dom.libraryTopicSelect.addEventListener("change", () => {
+      this.updateCustomTopicField();
     });
 
     this.dom.backFromLibraryEditorTopButton.addEventListener("click", () => {
@@ -437,24 +442,29 @@ class HubManager {
   }
 
   populateLibraryTopicOptions() {
-    const currentValue = this.dom.libraryTopicInput.value;
-    const suggestions = HubAdapter.getTopicSuggestions();
+    const options = HubAdapter.getTopicSuggestions().map((topicName) => ({
+      id: `topic:${topicName}`,
+      title: topicName,
+    }));
+    options.push({ id: "new", title: "Create new topic" });
+    populateSelectOptions(
+      this.dom.libraryTopicSelect,
+      options,
+      "Choose a topic",
+      this.dom.libraryTopicSelect.value,
+    );
+    this.updateCustomTopicField();
+  }
 
-    this.dom.libraryTopicOptions.innerHTML = "";
-
-    suggestions.forEach((topicName) => {
-      const option = document.createElement("option");
-      option.value = topicName;
-      this.dom.libraryTopicOptions.appendChild(option);
-    });
-
-    if (currentValue) {
-      this.dom.libraryTopicInput.value = HubAdapter.normalizeTopicName(currentValue);
-    }
+  updateCustomTopicField() {
+    this.dom.libraryCustomTopicField.hidden = this.dom.libraryTopicSelect.value !== "new";
   }
 
   getSelectedLibraryTopicName() {
-    const rawTopic = normalizeWhitespace(this.dom.libraryTopicInput.value);
+    const { value } = this.dom.libraryTopicSelect;
+    const rawTopic = value === "new"
+      ? normalizeWhitespace(this.dom.libraryTopicInput.value)
+      : value.slice("topic:".length);
     return rawTopic ? HubAdapter.normalizeTopicName(rawTopic) : "";
   }
 
