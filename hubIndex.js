@@ -90,7 +90,8 @@ window.HUB_INDEX = {
           "More or less A.csv",
           "More or less B.csv",
           "Now.csv",
-          "Passive Verbs.csv"
+          "Passive Verbs.csv",
+          "Verbs and Actions.csv"
         ],
         "he-pl": [
           "Czasownik bierny.csv",
@@ -136,7 +137,8 @@ window.HUB_INDEX = {
           "More or less A.csv": "Grammer",
           "More or less B.csv": "Grammer",
           "Now.csv": "Grammer",
-          "Passive Verbs.csv": "Grammer"
+          "Passive Verbs.csv": "Grammer",
+          "Verbs and Actions.csv": "Grammer"
         },
         "he-pl": {
           "Czasownik bierny.csv": "Gramatyka",
@@ -188,7 +190,8 @@ window.HUB_INDEX = {
           "More or less A.csv": "More or less A",
           "More or less B.csv": "More or less B",
           "Now.csv": "Now",
-          "Passive Verbs.csv": "Passive Verbs"
+          "Passive Verbs.csv": "Passive Verbs",
+          "Verbs and Actions.csv": "Verbs and Actions"
         },
         "he-pl": {
           "Czasownik bierny.csv": "Czasownik bierny",
