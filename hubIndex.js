@@ -272,6 +272,7 @@ window.HUB_INDEX = {
           "Aviv 2.csv",
           "Barak 1.csv",
           "Barak 2.csv",
+          "Branches.csv",
           "Deep ride.csv",
           "Simple.csv",
           "To leave or not.csv"
@@ -346,6 +347,7 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Sentences",
           "Barak 1.csv": "Sentences",
           "Barak 2.csv": "Sentences",
+          "Branches.csv": "Sentences",
           "Deep ride.csv": "Sentences",
           "Simple.csv": "Sentences",
           "To leave or not.csv": "Sentences"
@@ -426,6 +428,7 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Aviv 2",
           "Barak 1.csv": "Barak 1",
           "Barak 2.csv": "Barak 2",
+          "Branches.csv": "Branches",
           "Deep ride.csv": "Deep ride",
           "Simple.csv": "Simple",
           "To leave or not.csv": "To leave or not"
