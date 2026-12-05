@@ -435,6 +435,7 @@ window.HUB_INDEX = {
       },
       "files": {
         "he-pl": [
+          "At the Market.csv",
           "Closing.csv",
           "Cooking.csv",
           "Morning Routine.csv"
@@ -442,6 +443,7 @@ window.HUB_INDEX = {
       },
       "fileFolders": {
         "he-pl": {
+          "At the Market.csv": "Word Pick",
           "Closing.csv": "Word Pick",
           "Cooking.csv": "Word Pick",
           "Morning Routine.csv": "Word Pick"
@@ -452,6 +454,7 @@ window.HUB_INDEX = {
       },
       "fileTitles": {
         "he-pl": {
+          "At the Market.csv": "At the Market",
           "Closing.csv": "Closing",
           "Cooking.csv": "Cooking",
           "Morning Routine.csv": "Morning Routine"
