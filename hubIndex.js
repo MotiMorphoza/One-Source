@@ -576,7 +576,8 @@ window.HUB_INDEX = {
           "Shemesh Words.csv"
         ],
         "he-en": [
-          "Aviv Words.csv"
+          "Aviv Words.csv",
+          "Barak Words.csv"
         ],
         "he-pl": [
           "Aviv Words.csv",
@@ -613,7 +614,8 @@ window.HUB_INDEX = {
           "Shemesh Words.csv": "Lessons"
         },
         "he-en": {
-          "Aviv Words.csv": "Lessons"
+          "Aviv Words.csv": "Lessons",
+          "Barak Words.csv": "Lessons"
         },
         "he-pl": {
           "Aviv Words.csv": "Lessons",
@@ -656,7 +658,8 @@ window.HUB_INDEX = {
           "Shemesh Words.csv": "Shemesh Words"
         },
         "he-en": {
-          "Aviv Words.csv": "Aviv Words"
+          "Aviv Words.csv": "Aviv Words",
+          "Barak Words.csv": "Barak Words"
         },
         "he-pl": {
           "Aviv Words.csv": "Aviv Words",
