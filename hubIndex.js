@@ -436,13 +436,15 @@ window.HUB_INDEX = {
       "files": {
         "he-pl": [
           "Closing.csv",
-          "Cooking.csv"
+          "Cooking.csv",
+          "Morning Routine.csv"
         ]
       },
       "fileFolders": {
         "he-pl": {
           "Closing.csv": "Word Pick",
-          "Cooking.csv": "Word Pick"
+          "Cooking.csv": "Word Pick",
+          "Morning Routine.csv": "Word Pick"
         }
       },
       "topicTitles": {
@@ -451,7 +453,8 @@ window.HUB_INDEX = {
       "fileTitles": {
         "he-pl": {
           "Closing.csv": "Closing",
-          "Cooking.csv": "Cooking"
+          "Cooking.csv": "Cooking",
+          "Morning Routine.csv": "Morning Routine"
         }
       }
     },
