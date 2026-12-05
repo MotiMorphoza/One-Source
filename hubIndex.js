@@ -619,7 +619,8 @@ window.HUB_INDEX = {
         ],
         "he-en": [
           "Aviv Words.csv",
-          "Barak Words.csv"
+          "Barak Words.csv",
+          "Branches Words.csv"
         ],
         "he-pl": [
           "Aviv Words.csv",
@@ -657,7 +658,8 @@ window.HUB_INDEX = {
         },
         "he-en": {
           "Aviv Words.csv": "Lessons",
-          "Barak Words.csv": "Lessons"
+          "Barak Words.csv": "Lessons",
+          "Branches Words.csv": "Lessons"
         },
         "he-pl": {
           "Aviv Words.csv": "Lessons",
@@ -701,7 +703,8 @@ window.HUB_INDEX = {
         },
         "he-en": {
           "Aviv Words.csv": "Aviv Words",
-          "Barak Words.csv": "Barak Words"
+          "Barak Words.csv": "Barak Words",
+          "Branches Words.csv": "Branches Words"
         },
         "he-pl": {
           "Aviv Words.csv": "Aviv Words",
