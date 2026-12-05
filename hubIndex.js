@@ -269,6 +269,7 @@ window.HUB_INDEX = {
         ],
         "he-en": [
           "Aviv 1.csv",
+          "Aviv 2.csv",
           "Deep ride.csv",
           "Simple.csv",
           "To leave or not.csv"
@@ -340,6 +341,7 @@ window.HUB_INDEX = {
         },
         "he-en": {
           "Aviv 1.csv": "Sentences",
+          "Aviv 2.csv": "Sentences",
           "Deep ride.csv": "Sentences",
           "Simple.csv": "Sentences",
           "To leave or not.csv": "Sentences"
@@ -417,6 +419,7 @@ window.HUB_INDEX = {
         },
         "he-en": {
           "Aviv 1.csv": "Aviv 1",
+          "Aviv 2.csv": "Aviv 2",
           "Deep ride.csv": "Deep ride",
           "Simple.csv": "Simple",
           "To leave or not.csv": "To leave or not"
