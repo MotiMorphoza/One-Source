@@ -85,6 +85,7 @@ window.HUB_INDEX = {
           "Verbs and Actions.csv"
         ],
         "he-en": [
+          "Additional Verbs.csv",
           "I did.csv",
           "I will.csv",
           "More or less A.csv",
@@ -133,6 +134,7 @@ window.HUB_INDEX = {
           "Verbs and Actions.csv": "Grammar"
         },
         "he-en": {
+          "Additional Verbs.csv": "Grammer",
           "I did.csv": "Grammer",
           "I will.csv": "Grammer",
           "More or less A.csv": "Grammer",
@@ -187,6 +189,7 @@ window.HUB_INDEX = {
           "Verbs and Actions.csv": "Verbs and Actions"
         },
         "he-en": {
+          "Additional Verbs.csv": "Additional Verbs",
           "I did.csv": "I did",
           "I will.csv": "I will",
           "More or less A.csv": "More or less A",
