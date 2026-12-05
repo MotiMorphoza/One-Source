@@ -431,9 +431,24 @@ window.HUB_INDEX = {
       "topic": "word pick",
       "folder": "Word Pick",
       "folders": {
+        "ar-he": "Word Pick",
+        "de-pt": "Word Pick",
+        "he-en": "Word Pick",
         "he-pl": "Word Pick"
       },
       "files": {
+        "ar-he": [
+          "At the Market.csv"
+        ],
+        "de-pt": [
+          "At the Market.csv"
+        ],
+        "he-en": [
+          "At the Market.csv",
+          "Closing.csv",
+          "Cooking.csv",
+          "Morning Routine.csv"
+        ],
         "he-pl": [
           "At the Market.csv",
           "Closing.csv",
@@ -442,6 +457,18 @@ window.HUB_INDEX = {
         ]
       },
       "fileFolders": {
+        "ar-he": {
+          "At the Market.csv": "Word Pick"
+        },
+        "de-pt": {
+          "At the Market.csv": "Word Pick"
+        },
+        "he-en": {
+          "At the Market.csv": "Word Pick",
+          "Closing.csv": "Word Pick",
+          "Cooking.csv": "Word Pick",
+          "Morning Routine.csv": "Word Pick"
+        },
         "he-pl": {
           "At the Market.csv": "Word Pick",
           "Closing.csv": "Word Pick",
@@ -450,9 +477,24 @@ window.HUB_INDEX = {
         }
       },
       "topicTitles": {
+        "ar-he": "Word Pick",
+        "de-pt": "Word Pick",
+        "he-en": "Word Pick",
         "he-pl": "Word Pick"
       },
       "fileTitles": {
+        "ar-he": {
+          "At the Market.csv": "At the Market"
+        },
+        "de-pt": {
+          "At the Market.csv": "At the Market"
+        },
+        "he-en": {
+          "At the Market.csv": "At the Market",
+          "Closing.csv": "Closing",
+          "Cooking.csv": "Cooking",
+          "Morning Routine.csv": "Morning Routine"
+        },
         "he-pl": {
           "At the Market.csv": "At the Market",
           "Closing.csv": "Closing",
