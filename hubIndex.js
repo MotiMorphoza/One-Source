@@ -624,7 +624,8 @@ window.HUB_INDEX = {
           "Car Rental Words.csv",
           "Chumi Words.csv",
           "Danny Words.csv",
-          "Rented Apartment Words.csv"
+          "Rented Apartment Words.csv",
+          "Shemesh Words.csv"
         ],
         "he-pl": [
           "Aviv Words.csv",
@@ -667,7 +668,8 @@ window.HUB_INDEX = {
           "Car Rental Words.csv": "Lessons",
           "Chumi Words.csv": "Lessons",
           "Danny Words.csv": "Lessons",
-          "Rented Apartment Words.csv": "Lessons"
+          "Rented Apartment Words.csv": "Lessons",
+          "Shemesh Words.csv": "Lessons"
         },
         "he-pl": {
           "Aviv Words.csv": "Lessons",
@@ -716,7 +718,8 @@ window.HUB_INDEX = {
           "Car Rental Words.csv": "Car Rental Words",
           "Chumi Words.csv": "Chumi Words",
           "Danny Words.csv": "Danny Words",
-          "Rented Apartment Words.csv": "Rented Apartment Words"
+          "Rented Apartment Words.csv": "Rented Apartment Words",
+          "Shemesh Words.csv": "Shemesh Words"
         },
         "he-pl": {
           "Aviv Words.csv": "Aviv Words",
