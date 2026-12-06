@@ -64,7 +64,7 @@ function getAllowedGamesForTopic(topicName, record = {}) {
 function fitsMatchCard(text) {
   const clean = normalizeWhitespace(text);
   return clean.length > 0
-    && clean.split(/\s+/u).length <= 5
+    && clean.split(/\s+/u).length <= 3
     && [...clean.replace(/\p{M}/gu, "")].length <= 40;
 }
 
@@ -805,15 +805,15 @@ class HubManager {
   }
 
   async launchGameWithData(gameId, topicMeta, data) {
-    if (!data.length) {
+    if (!data.length && gameId !== "wordmatch") {
       throw new Error("The selected file does not contain usable rows.");
     }
 
     const playableData = gameId === "wordmatch"
       ? data.filter(({ source, target }) => fitsMatchCard(source) && fitsMatchCard(target))
       : data;
-    if (playableData.length === 0) {
-      Modal.alert("This list has no short pairs for Word Match. Choose a different list or game.");
+    if (gameId === "wordmatch" && playableData.length < 7) {
+      Modal.alert("Word Match needs at least 7 short pairs. Choose a different list or game.");
       return false;
     }
 
