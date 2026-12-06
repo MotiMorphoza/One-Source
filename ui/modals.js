@@ -627,13 +627,11 @@ function createAiPromptGenerator(defaults, onImport) {
   importButton.className = "button button-primary button-small";
   importButton.textContent = t("Import list");
   importButton.addEventListener("click", onImport);
-  generator.appendChild(importButton);
 
   const promptLabel = document.createElement("h4");
   promptLabel.className = "app-modal__subheading";
   promptLabel.textContent = t("Generated prompt");
   promptLabel.hidden = true;
-  generator.appendChild(promptLabel);
 
   const promptActions = document.createElement("div");
   promptActions.className = "app-modal__prompt-actions";
@@ -643,14 +641,13 @@ function createAiPromptGenerator(defaults, onImport) {
   copyButton.className = "button button-primary button-small";
   copyButton.textContent = t("Copy prompt");
   promptActions.appendChild(copyButton);
-  generator.appendChild(promptActions);
 
   const promptArea = document.createElement("textarea");
   promptArea.className = "app-modal__input app-modal__prompt";
   promptArea.readOnly = true;
   promptArea.dir = "ltr";
   promptArea.hidden = true;
-  generator.appendChild(promptArea);
+  generator.append(promptLabel, promptArea, promptActions, importButton);
 
   const normalizeQuantityDisplay = () => {
     const parsed = Number.parseInt(quantityInput.value, 10);
