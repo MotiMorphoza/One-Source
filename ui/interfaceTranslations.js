@@ -11,6 +11,7 @@ export const interfaceTranslations = {
   "Choose a game": ["בחירת משחק", "Wybierz grę"],
   "Flash Cards": ["כרטיסיות", "Fiszki"],
   "Word Match": ["התאמת מילים", "Dopasuj słowa"],
+  "This list has no short pairs for Word Match. Choose a different list or game.": ["אין ברשימה הזו זוגות קצרים להתאמת מילים. בחרו רשימה או משחק אחר.", "Na tej liście nie ma krótkich par do gry „Dopasuj słowa”. Wybierz inną listę lub grę."],
   "Word Puzzle": ["הרכבת משפטים", "Ułóż zdanie"],
   "Missing Word": ["המילה החסרה", "Brakujące słowo"],
   "Choose another game": ["בחירת משחק אחר", "Wybierz inną grę"],

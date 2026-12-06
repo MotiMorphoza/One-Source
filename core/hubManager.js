@@ -61,6 +61,13 @@ function getAllowedGamesForTopic(topicName, record = {}) {
   return HubAdapter.getAllowedGamesForTopic(topicName, record);
 }
 
+function fitsMatchCard(text) {
+  const clean = normalizeWhitespace(text);
+  return clean.length > 0
+    && clean.split(/\s+/u).length <= 5
+    && [...clean.replace(/\p{M}/gu, "")].length <= 40;
+}
+
 function getGameLabel(gameId) {
   const labels = {
     flashcards: "Flash Cards",
@@ -653,7 +660,7 @@ class HubManager {
 
     try {
       const result = await this.launchGame(this.selectedGame, fileMeta);
-      if (result?.launched === false) {
+      if (result?.redirected) {
         return;
       }
       this.setHomeTopicReadyState();
@@ -676,7 +683,7 @@ class HubManager {
 
     try {
       const result = await this.launchGame(this.selectedGame, this.selectedTopic);
-      if (result?.launched === false) {
+      if (result?.redirected) {
         return;
       }
       this.setHomeTopicReadyState();
@@ -793,15 +800,21 @@ class HubManager {
     this.selectedGame = gameId;
     this.renderTopicTree();
 
-    await this.launchGameWithData(gameId, prepared.topicMeta, prepared.data);
-    return { launched: true, redirected: false };
+    const launched = await this.launchGameWithData(gameId, prepared.topicMeta, prepared.data);
+    return { launched, redirected: false };
   }
 
   async launchGameWithData(gameId, topicMeta, data) {
-    this.destroyActiveGame();
-
     if (!data.length) {
       throw new Error("The selected file does not contain usable rows.");
+    }
+
+    const playableData = gameId === "wordmatch"
+      ? data.filter(({ source, target }) => fitsMatchCard(source) && fitsMatchCard(target))
+      : data;
+    if (playableData.length === 0) {
+      Modal.alert("This list has no short pairs for Word Match. Choose a different list or game.");
+      return false;
     }
 
     const GameModule = GAME_REGISTRY[gameId];
@@ -809,6 +822,7 @@ class HubManager {
       throw new Error(`Unknown game "${gameId}"`);
     }
 
+    this.destroyActiveGame();
     const engine = new SessionEngine(gameId, {
       id: topicMeta.id,
       name: topicMeta.name,
@@ -829,7 +843,7 @@ class HubManager {
         lang: topicMeta.lang,
         languageLabel: resolveLanguageLabel(topicMeta.lang),
         topic: topicMeta,
-        data,
+        data: playableData,
       },
       engine,
     );
@@ -849,6 +863,7 @@ class HubManager {
         }
       });
     }
+    return true;
   }
 
   triggerLibraryImport() {
@@ -952,8 +967,9 @@ class HubManager {
         this.dom.gameChoicePanel.classList.add("has-selected-game");
         this.dom.changeGameButton.hidden = false;
         this.renderTopicTree();
-        await this.launchGameWithData(context.launchGameId, topic, topic.rows);
-        return;
+        if (await this.launchGameWithData(context.launchGameId, topic, topic.rows)) {
+          return;
+        }
       }
 
       this.editingTopicId = topic.id;
