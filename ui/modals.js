@@ -1,4 +1,5 @@
 import { t } from "./interfaceLanguage.js";
+import { uid } from "../utils/helpers.js";
 function createField(field, index) {
   const wrapper = document.createElement("label");
   wrapper.className = "app-modal__field";
@@ -140,12 +141,38 @@ function focusInitialTarget(shell) {
   }
 }
 
+function trackModalHistory(finish) {
+  const key = "oneSourceModal";
+  const id = uid("modal");
+  let closing = false;
+  let result = null;
+
+  const onBack = ({ state }) => {
+    if (state?.[key] === id) return;
+    window.removeEventListener("popstate", onBack);
+    finish(result);
+  };
+
+  window.history.pushState({ ...window.history.state, [key]: id }, "");
+  window.addEventListener("popstate", onBack);
+
+  return (value) => {
+    if (closing) return;
+    closing = true;
+    result = value;
+    if (window.history.state?.[key] === id) {
+      window.history.back();
+    } else {
+      onBack({ state: window.history.state });
+    }
+  };
+}
+
 function openModal(options = {}) {
   return new Promise((resolve) => {
     const shell = createModalShell(options);
     const previousOverflow = document.body.style.overflow;
     const previousDocumentOverflow = document.documentElement.style.overflow;
-    let settled = false;
 
     const cleanup = () => {
       document.removeEventListener("keydown", handleKeydown, true);
@@ -154,15 +181,10 @@ function openModal(options = {}) {
       document.documentElement.style.overflow = previousDocumentOverflow;
     };
 
-    const settle = (result) => {
-      if (settled) {
-        return;
-      }
-
-      settled = true;
+    const settle = trackModalHistory((result) => {
       cleanup();
       resolve(result);
-    };
+    });
 
     const showError = (message) => {
       shell.error.hidden = !message;
@@ -236,7 +258,6 @@ function openCustomModal(buildModal) {
   return new Promise((resolve) => {
     const previousOverflow = document.body.style.overflow;
     const previousDocumentOverflow = document.documentElement.style.overflow;
-    let settled = false;
 
     const cleanup = () => {
       document.removeEventListener("keydown", handleKeydown, true);
@@ -246,15 +267,10 @@ function openCustomModal(buildModal) {
       modal.cleanup?.();
     };
 
-    const settle = (result) => {
-      if (settled) {
-        return;
-      }
-
-      settled = true;
+    const settle = trackModalHistory((result) => {
       cleanup();
       resolve(result);
-    };
+    });
 
     const handleKeydown = (event) => {
       if (event.key === "Escape") {

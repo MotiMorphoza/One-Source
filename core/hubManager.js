@@ -268,7 +268,7 @@ class HubManager {
     });
 
     this.dom.openHomeTopButton.addEventListener("click", () => {
-      this.showHome();
+      if (!this.router.backToHome()) this.showHome();
     });
 
     this.dom.openAboutTopButton.addEventListener("click", async () => {
@@ -312,11 +312,11 @@ class HubManager {
     });
 
     this.dom.backFromLibraryEditorTopButton.addEventListener("click", () => {
-      this.showLibrary();
+      if (!this.router.backToLibrary()) this.showLibrary();
     });
 
     this.dom.backFromLibraryEditorButton.addEventListener("click", () => {
-      this.showLibrary();
+      if (!this.router.backToLibrary()) this.showLibrary();
     });
 
     this.dom.librarySearchInput.addEventListener("input", () => {
@@ -382,15 +382,27 @@ class HubManager {
 
   bindAppEvents() {
     EventBus.on("app:show-home", () => {
-      this.showHome();
+      if (!this.router.backToHome()) this.showHome();
     });
 
     EventBus.on("app:restart-topic", () => {
       this.restartTopic();
     });
 
-    EventBus.on("route:change", ({ name }) => {
+    EventBus.on("route:change", ({ name, topicId, restore }) => {
       this.updateTopbarState(name);
+      if (!restore) return;
+
+      if (name !== "game") this.destroyActiveGame();
+      if (name === "home" || (name === "game" && !this.activeGame)) {
+        this.showHome();
+      } else if (name === "library") {
+        this.renderLibraryTopicList();
+      } else if (name === "libraryEditor") {
+        this.showLibraryEditor(topicId);
+      } else if (name === "stats") {
+        this.showStats();
+      }
     });
   }
 
@@ -943,12 +955,12 @@ class HubManager {
     }
   }
 
-  showLibrary(selectedLanguage = this.dom.libraryLangSelect.value) {
+  showLibrary(selectedLanguage = this.dom.libraryLangSelect.value, options) {
     this.destroyActiveGame();
     this.populateLibraryLanguages(selectedLanguage);
     this.populateLibraryTopicOptions();
     this.renderLibraryTopicList();
-    this.router.navigate("library");
+    this.router.navigate("library", options);
   }
 
   renderLibraryTopicList() {
@@ -1105,8 +1117,12 @@ class HubManager {
     this.editingTopicId = topicId;
     window.clearTimeout(this.librarySearchTimer);
     this.dom.librarySearchInput.value = "";
+    if (!this.getEditingTopic()) {
+      this.showLibrary(this.dom.libraryLangSelect.value, { record: false });
+      return;
+    }
     this.renderLibraryEditor();
-    this.router.navigate("libraryEditor");
+    this.router.navigate("libraryEditor", { topicId });
   }
 
   getEditingTopic() {
