@@ -1,3 +1,4 @@
+import { t } from "./interfaceLanguage.js";
 export function renderAccordionTree(tree, options = {}) {
   const {
     onSelect = () => {},
@@ -11,7 +12,7 @@ export function renderAccordionTree(tree, options = {}) {
   if (branches.length === 0) {
     const emptyState = document.createElement("div");
     emptyState.className = "empty-state";
-    emptyState.textContent = "No topics are available for this selection.";
+    emptyState.textContent = t("No topics are available for this selection.");
     fragment.appendChild(emptyState);
     return fragment;
   }
@@ -34,7 +35,7 @@ export function renderAccordionTree(tree, options = {}) {
     const header = document.createElement("button");
     header.type = "button";
     header.className = "accordion__header";
-    header.textContent = branchName;
+    header.textContent = t(branchName);
     header.addEventListener("click", () => {
       accordion.classList.toggle("open");
     });

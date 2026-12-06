@@ -1,3 +1,4 @@
+import { t } from "../ui/interfaceLanguage.js";
 import { GameInterface } from "./gameInterface.js";
 import { formatTime, shuffle } from "../utils/helpers.js";
 import { isRTL, setDirection } from "../utils/text.js";
@@ -38,13 +39,13 @@ export class WordMatchGame extends GameInterface {
       <section class="game-shell">
         <header class="game-header">
           <div>
-            <p class="game-label">Word Match</p>
+            <p class="game-label">${t("Word Match")}</p>
             <h2 id="matchTopicTitle"></h2>
             <p class="support-text" id="matchTopicLanguage"></p>
           </div>
           <div class="game-metrics">
-            <span class="metric-pill">Time <strong id="matchTimer">0s</strong></span>
-            <span class="metric-pill">Pairs left <strong id="matchRemaining">${this.remaining}</strong></span>
+            <span class="metric-pill">${t("Time")} <strong id="matchTimer">0s</strong></span>
+            <span class="metric-pill">${t("Pairs left")} <strong id="matchRemaining">${this.remaining}</strong></span>
           </div>
         </header>
 
@@ -107,6 +108,7 @@ export class WordMatchGame extends GameInterface {
     button.className = "match-card";
     button.classList.toggle("match-card--rtl", isRTL(cardMeta.text));
     button.textContent = cardMeta.text;
+    button.dir = "auto";
     setDirection(button, cardMeta.text);
 
     button.addEventListener("click", () => {
@@ -223,17 +225,17 @@ export class WordMatchGame extends GameInterface {
 
     this.container.innerHTML = `
       <section class="results-shell panel">
-        <p class="game-label">Word Match</p>
-        <h2>Board cleared</h2>
+        <p class="game-label">${t("Word Match")}</p>
+        <h2>${t("Board cleared")}</h2>
         <div class="results-grid">
-          <div class="stat-tile"><strong>${formatTime(stats.time)}</strong><span>Time</span></div>
-          <div class="stat-tile"><strong>${stats.correct}</strong><span>Matches</span></div>
-          <div class="stat-tile"><strong>${stats.wrong}</strong><span>Mistakes</span></div>
-          <div class="stat-tile"><strong>${formatTime(bestTime)}</strong><span>Best</span></div>
+          <div class="stat-tile"><strong>${formatTime(stats.time)}</strong><span>${t("Time")}</span></div>
+          <div class="stat-tile"><strong>${stats.correct}</strong><span>${t("Matches")}</span></div>
+          <div class="stat-tile"><strong>${stats.wrong}</strong><span>${t("Mistakes")}</span></div>
+          <div class="stat-tile"><strong>${formatTime(bestTime)}</strong><span>${t("Best")}</span></div>
         </div>
-        <p class="support-text">${isBest ? "New best time." : "Keep pushing for a faster clear."}</p>
+        <p class="support-text">${isBest ? t("New best time.") : t("Keep pushing for a faster clear.")}</p>
         <div class="button-row">
-          <button type="button" class="button button-success" id="matchRestart">Restart</button>
+          <button type="button" class="button button-success" id="matchRestart">${t("Restart")}</button>
         </div>
       </section>
     `;

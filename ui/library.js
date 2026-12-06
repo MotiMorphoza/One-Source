@@ -1,10 +1,11 @@
+import { t } from "./interfaceLanguage.js";
 import { resolveLanguageLabel } from "../core/languagePairs.js";
 
 function createButton(label, className, onClick) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = className;
-  button.textContent = label;
+  button.textContent = t(label);
   button.addEventListener("click", onClick);
   return button;
 }
@@ -52,7 +53,7 @@ export function renderLibraryTopics(mount, options = {}) {
   if (topics.length === 0) {
     const emptyState = document.createElement("div");
     emptyState.className = "empty-state";
-    emptyState.textContent = "No local lists are available yet.";
+    emptyState.textContent = t("No local lists are available yet.");
     mount.appendChild(emptyState);
     return;
   }
@@ -84,7 +85,7 @@ export function renderLibraryTopics(mount, options = {}) {
 
     const badge = document.createElement("span");
     badge.className = `library-topic-card__badge library-topic-card__badge--${getSourceBadge(topic).toLowerCase()}`;
-    badge.textContent = getSourceBadge(topic);
+    badge.textContent = t(getSourceBadge(topic));
 
     path.append(
       lang,
@@ -155,7 +156,7 @@ export function renderLibraryRows(mount, options = {}) {
   if (rows.length === 0) {
     const emptyState = document.createElement("div");
     emptyState.className = "empty-state";
-    emptyState.textContent = "This list has no rows yet.";
+    emptyState.textContent = t("This list has no rows yet.");
     mount.appendChild(emptyState);
     return;
   }
@@ -176,9 +177,7 @@ export function renderLibraryRows(mount, options = {}) {
     if (Array.isArray(row.variants) && row.variants.length > 0) {
       const variants = document.createElement("p");
       variants.className = "support-text";
-      variants.textContent = `${row.variants.length} accepted alternative${
-        row.variants.length === 1 ? "" : "s"
-      }`;
+      variants.textContent = t("Accepted alternatives: {count}", { count: row.variants.length });
       values.append(variants);
     }
 

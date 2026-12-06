@@ -1,3 +1,4 @@
+import { t } from "../ui/interfaceLanguage.js";
 import { GameInterface } from "./gameInterface.js";
 import { formatTime, safePercent, shuffle } from "../utils/helpers.js";
 import { setDirection } from "../utils/text.js";
@@ -42,32 +43,32 @@ export class FlashCardsGame extends GameInterface {
       <section class="game-shell">
         <header class="game-header">
           <div>
-            <p class="game-label">Flash Cards</p>
+            <p class="game-label">${t("Flash Cards")}</p>
             <h2 id="flashTopicTitle"></h2>
             <p class="support-text" id="flashTopicLanguage"></p>
           </div>
           <div class="game-metrics">
-            <span class="metric-pill">Time <strong id="flashTimer">0s</strong></span>
-            <span class="metric-pill">Remaining <strong id="flashRemaining">0</strong></span>
-            <button type="button" class="button button-success button-small metric-action" id="flashSpeak">Speak</button>
+            <span class="metric-pill">${t("Time")} <strong id="flashTimer">0s</strong></span>
+            <span class="metric-pill">${t("Remaining")} <strong id="flashRemaining">0</strong></span>
+            <button type="button" class="button button-success button-small metric-action" id="flashSpeak">${t("Speak")}</button>
           </div>
         </header>
 
         <div class="panel flash-panel">
           <button type="button" class="flash-card" id="flashCard">
-            <span id="flashCardText"></span>
+            <span id="flashCardText" dir="auto"></span>
           </button>
-          <p class="support-text">Tap the card to flip it.</p>
+          <p class="support-text">${t("Tap the card to flip it.")}</p>
         </div>
 
         <div class="button-row flash-actions">
-          <button type="button" class="button button-violet" id="flashKnown">I knew it</button>
-          <button type="button" class="button button-danger" id="flashUnknown">Another round</button>
+          <button type="button" class="button button-violet" id="flashKnown">${t("I knew it")}</button>
+          <button type="button" class="button button-danger" id="flashUnknown">${t("Another round")}</button>
         </div>
 
         <div class="button-row flash-actions">
-          <button type="button" class="button button-forest" id="flashShuffle">Shuffle</button>
-          <button type="button" class="button button-secondary" id="flashDirection">Flip direction</button>
+          <button type="button" class="button button-forest" id="flashShuffle">${t("Shuffle")}</button>
+          <button type="button" class="button button-secondary" id="flashDirection">${t("Flip direction")}</button>
         </div>
       </section>
     `;
@@ -191,17 +192,17 @@ export class FlashCardsGame extends GameInterface {
 
     this.container.innerHTML = `
       <section class="results-shell panel">
-        <p class="game-label">Flash Cards</p>
-        <h2>Session complete</h2>
+        <p class="game-label">${t("Flash Cards")}</p>
+        <h2>${t("Session complete")}</h2>
         <div class="results-grid">
-          <div class="stat-tile"><strong>${formatTime(stats.time)}</strong><span>Time</span></div>
-          <div class="stat-tile"><strong>${stats.correct}</strong><span>Correct</span></div>
-          <div class="stat-tile"><strong>${stats.wrong}</strong><span>Wrong</span></div>
-          <div class="stat-tile"><strong>${safePercent(stats.correct, stats.attempts)}%</strong><span>Accuracy</span></div>
+          <div class="stat-tile"><strong>${formatTime(stats.time)}</strong><span>${t("Time")}</span></div>
+          <div class="stat-tile"><strong>${stats.correct}</strong><span>${t("Correct")}</span></div>
+          <div class="stat-tile"><strong>${stats.wrong}</strong><span>${t("Wrong")}</span></div>
+          <div class="stat-tile"><strong>${safePercent(stats.correct, stats.attempts)}%</strong><span>${t("Accuracy")}</span></div>
         </div>
-        <p class="support-text">${isBest ? "New best time." : `Best time: ${formatTime(bestTime)}`}</p>
+        <p class="support-text">${isBest ? t("New best time.") : t("Best time: {time}", { time: formatTime(bestTime) })}</p>
         <div class="button-row">
-          <button type="button" class="button button-success" id="flashRestart">Restart</button>
+          <button type="button" class="button button-success" id="flashRestart">${t("Restart")}</button>
         </div>
       </section>
     `;

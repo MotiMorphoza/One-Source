@@ -1,3 +1,4 @@
+import { initializeInterfaceLanguage, t } from "../ui/interfaceLanguage.js";
 import { AudioEngine } from "./audio.js";
 import { EventBus } from "./eventBus.js";
 import { HubAdapter } from "./hubAdapter.js";
@@ -131,13 +132,13 @@ function populateSelectOptions(select, options, placeholderLabel, selectedValue 
 
   const placeholder = document.createElement("option");
   placeholder.value = "";
-  placeholder.textContent = placeholderLabel;
+  placeholder.textContent = t(placeholderLabel);
   select.appendChild(placeholder);
 
   options.forEach((entry) => {
     const option = document.createElement("option");
     option.value = entry.id;
-    option.textContent = entry.title;
+    option.textContent = entry.id.startsWith("topic:") ? entry.title : t(entry.title);
     select.appendChild(option);
   });
 
@@ -386,10 +387,10 @@ class HubManager {
   }
 
   updateToggleLabels() {
-    this.dom.toggleSound.textContent = AudioEngine.enabled ? "Sound on" : "Sound off";
+    this.dom.toggleSound.textContent = AudioEngine.enabled ? t("Sound on") : t("Sound off");
     this.dom.toggleSpeech.textContent = SpeechEngine.enabled
-      ? "Speech on"
-      : "Speech off";
+      ? t("Speech on")
+      : t("Speech off");
   }
 
   updateTopbarState(screenName = this.router.currentScreen) {
@@ -502,7 +503,7 @@ class HubManager {
     }
 
     this.dom.startButton.disabled = true;
-    this.dom.startButton.textContent = "Select a topic first";
+    this.dom.startButton.textContent = t("Select a topic first");
   }
 
   setHomeTopicLoadingState() {
@@ -511,7 +512,7 @@ class HubManager {
     }
 
     this.dom.startButton.disabled = true;
-    this.dom.startButton.textContent = "Loading...";
+    this.dom.startButton.textContent = t("Loading...");
   }
 
   setHomeTopicReadyState() {
@@ -520,7 +521,7 @@ class HubManager {
     }
 
     this.dom.startButton.disabled = false;
-    this.dom.startButton.textContent = `Start ${getGameLabel(this.selectedGame)}`;
+    this.dom.startButton.textContent = t("Start {game}", { game: t(getGameLabel(this.selectedGame)) });
   }
 
   handleLanguageChange(lang) {
@@ -637,7 +638,7 @@ class HubManager {
       }
       this.setHomeTopicReadyState();
     } catch (error) {
-      Modal.error(`Could not start the session: ${error.message}`);
+      Modal.error(t("Could not start the session: {error}", { error: error.message }));
       this.setHomeTopicReadyState();
       this.renderTopicTree();
     } finally {
@@ -660,7 +661,7 @@ class HubManager {
       }
       this.setHomeTopicReadyState();
     } catch (error) {
-      Modal.error(`Could not start the session: ${error.message}`);
+      Modal.error(t("Could not start the session: {error}", { error: error.message }));
       this.setHomeTopicReadyState();
     }
   }
@@ -920,7 +921,7 @@ class HubManager {
       this.editingTopicId = topic.id;
       this.showLibraryEditor(topic.id);
     } catch (error) {
-      Modal.error(`Could not import the file: ${error.message}`);
+      Modal.error(t("Could not import the file: {error}", { error: error.message }));
     }
   }
 
@@ -1540,7 +1541,7 @@ class HubManager {
         this.renderTopicTreeIfReady();
         this.showLibraryEditor(localTopic.id);
       } catch (error) {
-        Modal.error(`Could not open the hub list: ${error.message}`);
+        Modal.error(t("Could not open the hub list: {error}", { error: error.message }));
       }
       return;
     }
@@ -1555,7 +1556,7 @@ class HubManager {
 
     if (topicMeta.source === "hard-list") {
       const confirmed = await Modal.confirm(
-        `Remove all items from ${topicMeta.name.toLowerCase()}?`,
+        t("Remove all items from {name}?", { name: topicMeta.name }),
       );
 
       if (!confirmed) {
@@ -1662,7 +1663,7 @@ class HubManager {
         return;
       }
     } catch (error) {
-      Modal.error(`Could not start the session: ${error.message}`);
+      Modal.error(t("Could not start the session: {error}", { error: error.message }));
     }
   }
 
@@ -1678,7 +1679,7 @@ class HubManager {
         return;
       }
     } catch (error) {
-      Modal.error(`Could not restart the session: ${error.message}`);
+      Modal.error(t("Could not restart the session: {error}", { error: error.message }));
       this.showHome();
     }
   }
@@ -1743,7 +1744,7 @@ class HubManager {
 
     window.addEventListener("load", () => {
       navigator.serviceWorker
-        .register("./sw.js?v=20261205-1", { updateViaCache: "none" })
+        .register("./sw.js?v=20261205-2", { updateViaCache: "none" })
         .then((registration) => registration.update().catch(() => {}))
         .catch((error) => {
           console.warn("Service worker registration failed", error);
@@ -1753,8 +1754,10 @@ class HubManager {
 }
 
 function boot() {
-  const app = new HubManager();
-  app.init();
+  initializeInterfaceLanguage(() => {
+    const app = new HubManager();
+    app.init();
+  });
 }
 
 if (document.readyState === "loading") {

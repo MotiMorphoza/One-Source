@@ -1,5 +1,13 @@
+import { t } from "./interfaceLanguage.js";
 import { formatTime, safePercent } from "../utils/helpers.js";
 import { resolveLanguageLabel } from "../core/languagePairs.js";
+
+const gameTitles = {
+  flashcards: "Flash Cards",
+  wordmatch: "Word Match",
+  wordpuzzle: "Word Puzzle",
+  wordpick: "Word Pick",
+};
 
 function createStatTile(label, value) {
   const tile = document.createElement("div");
@@ -9,7 +17,7 @@ function createStatTile(label, value) {
   valueNode.textContent = value;
 
   const labelNode = document.createElement("span");
-  labelNode.textContent = label;
+  labelNode.textContent = t(label);
 
   tile.append(valueNode, labelNode);
   return tile;
@@ -20,13 +28,13 @@ function createListSection(title, rows) {
   section.className = "stats-section";
 
   const heading = document.createElement("h3");
-  heading.textContent = title;
+  heading.textContent = t(title);
   section.appendChild(heading);
 
   if (rows.length === 0) {
     const empty = document.createElement("p");
     empty.className = "empty-state";
-    empty.textContent = "No data yet.";
+    empty.textContent = t("No data yet.");
     section.appendChild(empty);
     return section;
   }
@@ -97,20 +105,20 @@ export function renderStats(container, summary) {
   });
 
   const byGame = [...byGameMap.entries()].map(([game, data]) => ({
-    label: game,
-    value: `${data.count} sessions / ${formatTime(Math.round(data.time / data.count || 0))} avg`,
+    label: t(gameTitles[game] || game),
+    value: t("{count} sessions / {time} avg", { count: data.count, time: formatTime(Math.round(data.time / data.count || 0)) }),
   }));
 
   const byLanguage = [...byLangMap.entries()].map(([lang, data]) => ({
     label: resolveLanguageLabel(lang),
-    value: `${data.count} sessions / ${formatTime(Math.round(data.time / data.count || 0))} avg`,
+    value: t("{count} sessions / {time} avg", { count: data.count, time: formatTime(Math.round(data.time / data.count || 0)) }),
   }));
 
   const recentSessions = [...sessions]
     .sort((left, right) => right.date - left.date)
     .slice(0, 8)
     .map((session) => ({
-      label: `${session.game} / ${session.topic}`,
+      label: `${t(gameTitles[session.game] || session.game)} / ${session.topic}`,
       value: `${formatTime(session.time || 0)} / ${safePercent(
         session.correct || 0,
         session.attempts || 0,
@@ -122,11 +130,11 @@ export function renderStats(container, summary) {
     createListSection("By language", byLanguage),
     createListSection("Recent sessions", recentSessions),
     createListSection("Hard lists", [
-      { label: "Hard words", value: String(hardSummary?.words || 0) },
-      { label: "Hard sentences", value: String(hardSummary?.sentences || 0) },
+      { label: t("Hard words"), value: String(hardSummary?.words || 0) },
+      { label: t("Hard sentences"), value: String(hardSummary?.sentences || 0) },
     ]),
     createListSection("Storage", [
-      { label: "Estimated usage", value: `${storageUsage.kb} KB` },
+      { label: t("Estimated usage"), value: `${storageUsage.kb} KB` },
     ]),
   );
 }

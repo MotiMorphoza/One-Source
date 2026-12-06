@@ -23,6 +23,8 @@ self.APP_SHELL_ASSETS = [
   "./index.html",
   "./manifest.json",
   "./ui/accordion.js",
+  "./ui/interfaceLanguage.js",
+  "./ui/interfaceTranslations.js",
   "./ui/library.js",
   "./ui/modals.js",
   "./ui/stats.js",

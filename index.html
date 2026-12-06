@@ -45,20 +45,21 @@
     <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="styles.css?v=20261205-1" />
+    <link rel="stylesheet" href="styles.css?v=20261205-2" />
   </head>
   <body class="app-booting">
     <div class="app-shell">
       <header class="topbar">
         <div>
-          <p class="eyebrow">Language Game Platform</p>
+          <p class="eyebrow" data-ui-text>Language Game Platform</p>
           <h1>ONE SOURCE</h1>
+          <button type="button" class="button button-ghost button-small" id="interfaceLanguageButton" data-ui-text>Interface language</button>
         </div>
         <div class="toggle-row" id="topbarControls">
-          <button type="button" class="icon-button icon-button--home" id="openHomeTopButton" hidden>Home</button>
-          <button type="button" class="icon-button icon-button--about" id="openAboutTopButton" hidden>About</button>
-          <button type="button" class="icon-button icon-button--sound" id="toggleSound">Sound on</button>
-          <button type="button" class="icon-button icon-button--speech" id="toggleSpeech">Speech on</button>
+          <button type="button" class="icon-button icon-button--home" id="openHomeTopButton" hidden data-ui-text>Home</button>
+          <button type="button" class="icon-button icon-button--about" id="openAboutTopButton" hidden data-ui-text>About</button>
+          <button type="button" class="icon-button icon-button--sound" id="toggleSound" data-ui-text>Sound on</button>
+          <button type="button" class="icon-button icon-button--speech" id="toggleSpeech" data-ui-text>Speech on</button>
         </div>
       </header>
 
@@ -71,48 +72,48 @@
           <section class="panel" id="gameChoicePanel">
             <div class="section-header">
               <div>
-                <h2>Choose a game</h2>
+                <h2 data-ui-text>Choose a game</h2>
               </div>
             </div>
 
             <div class="choice-grid">
               <button type="button" class="choice-card" data-game="flashcards">
-                <span class="choice-card__title">Flash Cards</span>
+                <span class="choice-card__title" data-ui-text>Flash Cards</span>
               </button>
 
               <button type="button" class="choice-card" data-game="wordmatch">
-                <span class="choice-card__title">Word Match</span>
+                <span class="choice-card__title" data-ui-text>Word Match</span>
               </button>
 
               <button type="button" class="choice-card" data-game="wordpuzzle">
-                <span class="choice-card__title">Word Puzzle</span>
+                <span class="choice-card__title" data-ui-text>Word Puzzle</span>
               </button>
 
               <button type="button" class="choice-card" data-game="wordpick">
-                <span class="choice-card__title">Word Pick</span>
+                <span class="choice-card__title" data-ui-text>Word Pick</span>
               </button>
             </div>
 
-            <button type="button" class="button button-ghost game-choice-change" id="changeGameButton" hidden>
+            <button type="button" class="button button-ghost game-choice-change" id="changeGameButton" hidden data-ui-text>
               Choose another game
             </button>
           </section>
 
           <section class="panel" id="topicPanel" hidden>
             <div class="topic-panel-heading">
-              <p class="eyebrow">Next step</p>
+              <p class="eyebrow" data-ui-text>Next step</p>
             </div>
             <div id="topicTree" class="topic-tree"></div>
           </section>
 
           <div class="home-actions">
-            <button type="button" class="button button-success" id="openLibraryButton">
+            <button type="button" class="button button-success" id="openLibraryButton" data-ui-text>
               Library
             </button>
-            <button type="button" class="button button-secondary" id="openStatsButton">
+            <button type="button" class="button button-secondary" id="openStatsButton" data-ui-text>
               Statistics
             </button>
-            <button type="button" class="button button-forest" id="openContactButton">
+            <button type="button" class="button button-forest" id="openContactButton" data-ui-text>
               Contact
             </button>
           </div>
@@ -123,46 +124,46 @@
             <section class="panel">
               <div class="section-header">
                 <div>
-                  <h2>Create new list</h2>
+                  <h2 data-ui-text>Create new list</h2>
                 </div>
               </div>
 
-              <label class="field-label" for="libraryLangSelect">Language pair</label>
+              <label class="field-label" for="libraryLangSelect" data-ui-text>Language pair</label>
               <select id="libraryLangSelect"></select>
 
               <div id="libraryCustomPairFields" hidden>
-                <label class="field-label" for="libraryCustomSourceLabelInput">Source language label</label>
+                <label class="field-label" for="libraryCustomSourceLabelInput" data-ui-text>Source language label</label>
                 <input
                   id="libraryCustomSourceLabelInput"
                   type="text"
-                  placeholder="Source language"
+                  data-ui-placeholder placeholder="Source language"
                   disabled
                 />
 
-                <label class="field-label" for="libraryCustomTargetLabelInput">Target language label</label>
+                <label class="field-label" for="libraryCustomTargetLabelInput" data-ui-text>Target language label</label>
                 <input
                   id="libraryCustomTargetLabelInput"
                   type="text"
-                  placeholder="Target language"
+                  data-ui-placeholder placeholder="Target language"
                   disabled
                 />
               </div>
 
-              <label class="field-label" for="libraryTopicSelect">Topic</label>
+              <label class="field-label" for="libraryTopicSelect" data-ui-text>Topic</label>
               <select id="libraryTopicSelect"></select>
               <div id="libraryCustomTopicField" hidden>
-                <label class="field-label" for="libraryTopicInput">New topic name</label>
+                <label class="field-label" for="libraryTopicInput" data-ui-text>New topic name</label>
                 <input id="libraryTopicInput" type="text" />
               </div>
 
-              <label class="field-label" for="libraryTopicNameInput">List name</label>
+              <label class="field-label" for="libraryTopicNameInput" data-ui-text>List name</label>
               <input id="libraryTopicNameInput" type="text" placeholder="" />
 
               <div class="button-row">
-                <button type="button" class="button button-success" id="createLibraryTopicButton">
+                <button type="button" class="button button-success" id="createLibraryTopicButton" data-ui-text>
                   Create list
                 </button>
-                <button type="button" class="button button-primary" id="importLibraryFileButton">
+                <button type="button" class="button button-primary" id="importLibraryFileButton" data-ui-text>
                   Import list
                 </button>
               </div>
@@ -171,8 +172,8 @@
             <section class="panel">
               <div class="section-header">
                 <div>
-                  <h2>Lists</h2>
-                  <p class="support-text">Lists you open, create, edit, or import will appear under the My lists category.</p>
+                  <h2 data-ui-text>Lists</h2>
+                  <p class="support-text" data-ui-text>Lists you open, create, edit, or import will appear under the My lists category.</p>
                 </div>
               </div>
 
@@ -190,28 +191,28 @@
             </div>
 
             <div class="button-row library-editor-actions">
-              <button type="button" class="button button-success" id="addLibraryRowButton">
+              <button type="button" class="button button-success" id="addLibraryRowButton" data-ui-text>
                 Add row
               </button>
-              <button type="button" class="button button-violet" id="renameLibraryTopicButton">
+              <button type="button" class="button button-violet" id="renameLibraryTopicButton" data-ui-text>
                 Rename
               </button>
             </div>
 
             <div class="button-row library-editor-export">
-              <button type="button" class="button button-primary" id="exportLibraryTopicButton">
+              <button type="button" class="button button-primary" id="exportLibraryTopicButton" data-ui-text>
                 Export
               </button>
-              <button type="button" class="button button-secondary" id="backFromLibraryEditorTopButton">
+              <button type="button" class="button button-secondary" id="backFromLibraryEditorTopButton" data-ui-text>
                 Back
               </button>
             </div>
 
-            <input id="librarySearchInput" type="text" placeholder="Search" />
+            <input id="librarySearchInput" type="text" data-ui-placeholder placeholder="Search" />
 
             <div id="libraryRowsMount" class="library-rows"></div>
 
-            <button type="button" class="button button-secondary" id="backFromLibraryEditorButton">
+            <button type="button" class="button button-secondary" id="backFromLibraryEditorButton" data-ui-text>
               Back
             </button>
           </section>
@@ -225,10 +226,10 @@
           <section class="panel">
             <div class="section-header">
               <div>
-                <h2>Statistics</h2>
+                <h2 data-ui-text>Statistics</h2>
               </div>
               <div class="button-row">
-                <button type="button" class="button button-danger button-small" id="resetStatsButton">
+                <button type="button" class="button button-danger button-small" id="resetStatsButton" data-ui-text>
                   Reset stats
                 </button>
               </div>
@@ -277,7 +278,7 @@
                 Instagram
               </a>
 
-              <a class="email" href="mailto:mottex@gmail.com">
+              <a class="email" href="mailto:mottex@gmail.com" data-ui-text>
                 Email
               </a>
 
@@ -292,7 +293,19 @@
       <input type="file" id="importFileInput" accept=".txt,text/plain,.csv,text/csv" hidden />
     </div>
 
+    <dialog id="interfaceLanguageDialog" class="interface-language-dialog" aria-labelledby="interfaceLanguageTitle">
+      <h2 id="interfaceLanguageTitle">Interface language / <span lang="he" dir="rtl">שפת ממשק</span> / <span lang="pl">Język interfejsu</span></h2>
+      <div class="button-row">
+        <button type="button" class="button button-secondary" data-interface-language="en" lang="en">English</button>
+        <button type="button" class="button button-secondary" data-interface-language="he" lang="he" dir="rtl">עברית</button>
+        <button type="button" class="button button-secondary" data-interface-language="pl" lang="pl">Polski</button>
+      </div>
+      <form method="dialog" id="interfaceLanguageCancel" hidden>
+        <button class="button button-ghost" data-ui-text>Cancel</button>
+      </form>
+    </dialog>
+
     <script src="hubIndex.js?v=20260401-1"></script>
-    <script type="module" src="core/hubManager.js?v=20260401-1"></script>
+    <script type="module" src="core/hubManager.js?v=20261205-2"></script>
   </body>
 </html>

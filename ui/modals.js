@@ -1,3 +1,4 @@
+import { t } from "./interfaceLanguage.js";
 function createField(field, index) {
   const wrapper = document.createElement("label");
   wrapper.className = "app-modal__field";
@@ -5,7 +6,7 @@ function createField(field, index) {
   if (field.label) {
     const label = document.createElement("span");
     label.className = "app-modal__field-label";
-    label.textContent = field.label;
+    label.textContent = t(field.label);
     wrapper.appendChild(label);
   }
 
@@ -13,8 +14,9 @@ function createField(field, index) {
   const control = document.createElement(isMultiline ? "textarea" : "input");
   control.className = "app-modal__input";
   control.name = field.id || `field-${index}`;
-  control.placeholder = field.placeholder || "";
+  control.placeholder = t(field.placeholder || "");
   control.value = field.value || "";
+  control.dir = "auto";
   control.autocomplete = field.autocomplete || "off";
 
   if (!isMultiline) {
@@ -44,14 +46,14 @@ function createModalShell(options) {
   if (options.title) {
     const title = document.createElement("h3");
     title.className = "app-modal__title";
-    title.textContent = options.title;
+    title.textContent = t(options.title);
     dialog.appendChild(title);
   }
 
   if (options.message) {
     const message = document.createElement("p");
     message.className = "app-modal__message";
-    message.textContent = options.message;
+    message.textContent = t(options.message);
     dialog.appendChild(message);
   }
 
@@ -83,7 +85,7 @@ function createModalShell(options) {
     options.tone === "danger"
       ? "button button-danger"
       : "button button-primary";
-  confirmButton.textContent = options.confirmLabel || "OK";
+  confirmButton.textContent = t(options.confirmLabel || "OK");
   actions.appendChild(confirmButton);
 
   let cancelButton = null;
@@ -91,7 +93,7 @@ function createModalShell(options) {
     cancelButton = document.createElement("button");
     cancelButton.type = "button";
     cancelButton.className = "button button-secondary";
-    cancelButton.textContent = options.cancelLabel || "Cancel";
+    cancelButton.textContent = t(options.cancelLabel || "Cancel");
     actions.appendChild(cancelButton);
   }
 
@@ -164,7 +166,7 @@ function openModal(options = {}) {
 
     const showError = (message) => {
       shell.error.hidden = !message;
-      shell.error.textContent = message || "";
+      shell.error.textContent = t(message || "");
     };
 
     const confirm = () => {
@@ -318,7 +320,7 @@ function createLabeledInput(labelText, control, options = {}) {
 
   const label = document.createElement("span");
   label.className = "app-modal__field-label";
-  label.textContent = labelText;
+  label.textContent = t(labelText);
   wrapper.append(label, control);
 
   return wrapper;
@@ -331,7 +333,8 @@ function createSelectControl(options, selectedValue) {
   options.forEach((option) => {
     const node = document.createElement("option");
     node.value = option.value;
-    node.textContent = option.label;
+    node.textContent = t(option.label);
+    node.dataset.promptLabel = option.label;
     if (option.value === selectedValue) {
       node.selected = true;
     }
@@ -492,14 +495,14 @@ function createAiPromptGenerator(defaults = {}) {
   const learningLanguageInput = document.createElement("input");
   learningLanguageInput.className = "app-modal__input";
   learningLanguageInput.type = "text";
-  learningLanguageInput.placeholder = "Learning language";
+  learningLanguageInput.placeholder = t("Learning language");
   learningLanguageInput.value = defaults.learningLanguage || "";
   grid.appendChild(createLabeledInput("Learning language", learningLanguageInput));
 
   const userLanguageInput = document.createElement("input");
   userLanguageInput.className = "app-modal__input";
   userLanguageInput.type = "text";
-  userLanguageInput.placeholder = "User language";
+  userLanguageInput.placeholder = t("User language");
   userLanguageInput.value = defaults.userLanguage || "";
   grid.appendChild(createLabeledInput("User language", userLanguageInput));
 
@@ -507,7 +510,7 @@ function createAiPromptGenerator(defaults = {}) {
   textModeField.className = "app-modal__field";
   const textModeLabel = document.createElement("span");
   textModeLabel.className = "app-modal__field-label";
-  textModeLabel.textContent = "Text mode";
+  textModeLabel.textContent = t("Text mode");
   const textModeSelect = createSelectControl([
     { value: "exact-extraction", label: "Exact extraction" },
     { value: "source-based-adaptive", label: "Source-based adaptive" },
@@ -519,7 +522,7 @@ function createAiPromptGenerator(defaults = {}) {
   outputField.className = "app-modal__field";
   const outputLabel = document.createElement("span");
   outputLabel.className = "app-modal__field-label";
-  outputLabel.textContent = "Output type";
+  outputLabel.textContent = t("Output type");
   const outputTypeSelect = createSelectControl([
     { value: "words", label: "Words" },
     { value: "short phrases", label: "Short phrases" },
@@ -547,14 +550,14 @@ function createAiPromptGenerator(defaults = {}) {
   const freeTextInput = document.createElement("textarea");
   freeTextInput.className = "app-modal__input";
   freeTextInput.rows = 3;
-  freeTextInput.placeholder = "Example: restaurant conversation, airport phrases, basic dog commands";
+  freeTextInput.placeholder = t("Example: restaurant conversation, airport phrases, basic dog commands");
   freeTextInput.value = defaults.freeTextRequest || "";
   const freeTextField = createLabeledInput("Topic, need, or scenario", freeTextInput, {
     fullWidth: true,
   });
   const freeTextHelp = document.createElement("p");
   freeTextHelp.className = "app-modal__field-help";
-  freeTextHelp.textContent = "Use this for original AI-generated content from scratch, not source extraction.";
+  freeTextHelp.textContent = t("Use this for original AI-generated content from scratch, not source extraction.");
   freeTextField.appendChild(freeTextHelp);
   freeTextField.hidden = true;
   freeTextInput.disabled = true;
@@ -564,7 +567,7 @@ function createAiPromptGenerator(defaults = {}) {
   sentenceLengthField.className = "app-modal__field";
   const sentenceLengthLabel = document.createElement("span");
   sentenceLengthLabel.className = "app-modal__field-label";
-  sentenceLengthLabel.textContent = "Sentence length";
+  sentenceLengthLabel.textContent = t("Sentence length");
   const sentenceLengthSelect = createSelectControl([
     { value: "short", label: "Short" },
     { value: "medium", label: "Medium" },
@@ -580,7 +583,7 @@ function createAiPromptGenerator(defaults = {}) {
   diacriticsCheckbox.type = "checkbox";
   diacriticsCheckbox.checked = defaults.includeDiacritics !== false;
   const diacriticsText = document.createElement("span");
-  diacriticsText.textContent = "Include diacritics";
+  diacriticsText.textContent = t("Include diacritics");
   diacriticsField.append(diacriticsCheckbox, diacriticsText);
   diacriticsField.hidden = true;
   grid.appendChild(diacriticsField);
@@ -595,7 +598,7 @@ function createAiPromptGenerator(defaults = {}) {
 
   const promptLabel = document.createElement("h4");
   promptLabel.className = "app-modal__subheading";
-  promptLabel.textContent = "Generated prompt";
+  promptLabel.textContent = t("Generated prompt");
   promptLabel.hidden = true;
   generator.appendChild(promptLabel);
 
@@ -605,13 +608,14 @@ function createAiPromptGenerator(defaults = {}) {
   const copyButton = document.createElement("button");
   copyButton.type = "button";
   copyButton.className = "button button-primary button-small";
-  copyButton.textContent = "Copy prompt";
+  copyButton.textContent = t("Copy prompt");
   promptActions.appendChild(copyButton);
   generator.appendChild(promptActions);
 
   const promptArea = document.createElement("textarea");
   promptArea.className = "app-modal__input app-modal__prompt";
   promptArea.readOnly = true;
+  promptArea.dir = "ltr";
   promptArea.hidden = true;
   generator.appendChild(promptArea);
 
@@ -649,8 +653,8 @@ function createAiPromptGenerator(defaults = {}) {
     freeTextInput.disabled = !showFreeText;
 
     manualSourceNote.textContent = sourceType === "free-text"
-      ? "Copy the prompt and paste it directly into the AI tool."
-      : "Copy the prompt, paste it directly into the AI tool, and add your source there.";
+      ? t("Copy the prompt and paste it directly into the AI tool.")
+      : t("Copy the prompt, paste it directly into the AI tool, and add your source there.");
     formatRuleNote.hidden = true;
 
     const isValid = Boolean(
@@ -668,9 +672,9 @@ function createAiPromptGenerator(defaults = {}) {
       ? buildAiPromptText({
         fileName,
         sourceType,
-        sourceTypeLabel: sourceTypeSelect.options[sourceTypeSelect.selectedIndex].text,
+        sourceTypeLabel: sourceTypeSelect.options[sourceTypeSelect.selectedIndex].dataset.promptLabel,
         textMode,
-        textModeLabel: textModeSelect.options[textModeSelect.selectedIndex].text,
+        textModeLabel: textModeSelect.options[textModeSelect.selectedIndex].dataset.promptLabel,
         learningLanguage,
         userLanguage,
         outputType: selectedOutputType,
@@ -713,15 +717,15 @@ function createAiPromptGenerator(defaults = {}) {
 
     try {
       await navigator.clipboard.writeText(promptArea.value);
-      copyButton.textContent = "Copied";
+      copyButton.textContent = t("Copied");
       window.setTimeout(() => {
-        copyButton.textContent = "Copy prompt";
+        copyButton.textContent = t("Copy prompt");
       }, 1400);
     } catch (error) {
       console.error("Clipboard write failed", error);
-      copyButton.textContent = "Copy failed";
+      copyButton.textContent = t("Copy failed");
       window.setTimeout(() => {
-        copyButton.textContent = "Copy prompt";
+        copyButton.textContent = t("Copy prompt");
       }, 1600);
     }
   });
@@ -736,14 +740,14 @@ function createAboutSection({ id, title, items = [], content = null }) {
   section.id = id;
 
   const heading = document.createElement("h3");
-  heading.textContent = title;
+  heading.textContent = t(title);
   section.appendChild(heading);
 
   if (items.length > 0) {
     const list = document.createElement("ul");
     items.forEach((item) => {
       const listItem = document.createElement("li");
-      listItem.textContent = item;
+      listItem.textContent = t(item);
       list.appendChild(listItem);
     });
     section.appendChild(list);
@@ -829,19 +833,19 @@ function createAboutModal(options = {}) {
   const title = document.createElement("h3");
   title.className = "app-modal__title";
   title.id = "aboutModalTitle";
-  title.textContent = "About";
+  title.textContent = t("About");
 
   const closeButton = document.createElement("button");
   closeButton.type = "button";
   closeButton.className = "icon-button app-modal__close";
-  closeButton.textContent = "Close";
+  closeButton.textContent = t("Close");
 
   header.append(title, closeButton);
   dialog.appendChild(header);
 
   const toc = document.createElement("nav");
   toc.className = "app-modal__toc";
-  toc.setAttribute("aria-label", "About sections");
+  toc.setAttribute("aria-label", t("About sections"));
   dialog.appendChild(toc);
 
   const viewport = document.createElement("div");
@@ -852,7 +856,7 @@ function createAboutModal(options = {}) {
   intro.className = "app-modal__intro";
   introLines.forEach((line) => {
     const paragraph = document.createElement("p");
-    paragraph.textContent = line;
+    paragraph.textContent = t(line);
     intro.appendChild(paragraph);
   });
   viewport.appendChild(intro);
@@ -865,7 +869,7 @@ function createAboutModal(options = {}) {
     const link = document.createElement("a");
     link.className = "app-modal__toc-link";
     link.href = `#${section.id}`;
-    link.textContent = section.title;
+    link.textContent = t(section.title);
     link.addEventListener("click", (event) => {
       event.preventDefault();
       viewport.querySelector(`#${section.id}`)?.scrollIntoView({

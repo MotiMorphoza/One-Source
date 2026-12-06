@@ -1,3 +1,4 @@
+import { t } from "../ui/interfaceLanguage.js";
 import { GameInterface } from "./gameInterface.js";
 import { formatTime, shuffle } from "../utils/helpers.js";
 import { normalizeWhitespace, setDirection, tokenizeSentence } from "../utils/text.js";
@@ -41,27 +42,27 @@ export class WordPuzzleGame extends GameInterface {
       <section class="game-shell">
         <header class="game-header">
           <div>
-            <p class="game-label">Word Puzzle</p>
+            <p class="game-label">${t("Word Puzzle")}</p>
             <h2 id="puzzleTopicTitle"></h2>
             <p class="support-text" id="puzzleTopicLanguage"></p>
           </div>
           <div class="game-metrics">
-            <span class="metric-pill">Time <strong id="puzzleTimer">0s</strong></span>
-            <span class="metric-pill">Progress <strong id="puzzleProgress">0 / 0</strong></span>
+            <span class="metric-pill">${t("Time")} <strong id="puzzleTimer">0s</strong></span>
+            <span class="metric-pill">${t("Progress")} <strong id="puzzleProgress">0 / 0</strong></span>
           </div>
         </header>
 
         <div class="panel">
           <div class="translation-card">
-            <span class="translation-label">Translation</span>
-            <p id="puzzleTranslation"></p>
+            <span class="translation-label">${t("Translation")}</span>
+            <p id="puzzleTranslation" dir="auto"></p>
           </div>
           <div class="token-zone token-zone--built" id="puzzleBuilt"></div>
           <div class="token-zone" id="puzzleBank"></div>
           <div class="button-row">
-            <button type="button" class="button button-violet" id="puzzleHint">Hint</button>
-            <button type="button" class="button button-secondary" id="puzzleSpeak" disabled>Speak sentence</button>
-            <button type="button" class="button button-peach" id="puzzleNext">Next sentence</button>
+            <button type="button" class="button button-violet" id="puzzleHint">${t("Hint")}</button>
+            <button type="button" class="button button-secondary" id="puzzleSpeak" disabled>${t("Speak sentence")}</button>
+            <button type="button" class="button button-peach" id="puzzleNext">${t("Next sentence")}</button>
           </div>
         </div>
       </section>
@@ -198,6 +199,7 @@ export class WordPuzzleGame extends GameInterface {
     button.type = "button";
     button.className = "token-button";
     button.textContent = token.text;
+    button.dir = "auto";
     button.classList.toggle("token-button--built", fromBuiltZone);
     button.addEventListener("click", () => {
       this.moveToken(token.id, fromBuiltZone);
@@ -268,17 +270,17 @@ export class WordPuzzleGame extends GameInterface {
 
     this.container.innerHTML = `
       <section class="results-shell panel">
-        <p class="game-label">Word Puzzle</p>
-        <h2>Session complete</h2>
+        <p class="game-label">${t("Word Puzzle")}</p>
+        <h2>${t("Session complete")}</h2>
         <div class="results-grid">
-          <div class="stat-tile"><strong>${formatTime(stats.time)}</strong><span>Time</span></div>
-          <div class="stat-tile"><strong>${stats.correct}</strong><span>Solved</span></div>
-          <div class="stat-tile"><strong>${stats.wrong}</strong><span>Retries</span></div>
-          <div class="stat-tile"><strong>${formatTime(bestTime)}</strong><span>Best</span></div>
+          <div class="stat-tile"><strong>${formatTime(stats.time)}</strong><span>${t("Time")}</span></div>
+          <div class="stat-tile"><strong>${stats.correct}</strong><span>${t("Solved")}</span></div>
+          <div class="stat-tile"><strong>${stats.wrong}</strong><span>${t("Retries")}</span></div>
+          <div class="stat-tile"><strong>${formatTime(bestTime)}</strong><span>${t("Best")}</span></div>
         </div>
-        <p class="support-text">${isBest ? "New best time." : "You can replay to improve your pace."}</p>
+        <p class="support-text">${isBest ? t("New best time.") : t("You can replay to improve your pace.")}</p>
         <div class="button-row">
-          <button type="button" class="button button-success" id="puzzleRestart">Restart</button>
+          <button type="button" class="button button-success" id="puzzleRestart">${t("Restart")}</button>
         </div>
       </section>
     `;
