@@ -421,6 +421,12 @@ function buildAiPromptText(state) {
 
   lines.push(
     "",
+    "Arabic register:",
+    "- Write all Arabic content in natural, everyday spoken Arabic, whether it is in the learning-language column or the translation column.",
+    "- Use the spoken dialect requested by the user. If none is specified, use Egyptian Arabic (Masri), matching the app’s Arabic learning material. Use the chosen dialect consistently throughout the file.",
+    "- Use colloquial vocabulary, grammar, and phrasing. Do not use Modern Standard Arabic (MSA), Classical Arabic, or formal written phrasing.",
+    "- This rule applies to words, phrases, and sentences from every source type. If source material uses formal Arabic, use natural spoken equivalents for the same meaning, even in exact-extraction mode.",
+    "",
     "Extraction quality:",
     "- Prefer meaningful, standalone learning units.",
     '- Avoid very short or filler fragments such as "What?", "Uh...", or "No...".',
@@ -458,6 +464,7 @@ function buildAiPromptText(state) {
     `- the file is named "${fileName}" and has exactly ${state.quantity} data rows`,
     "- every row parses as exactly two non-empty CSV fields",
     "- the file contains no header, blank lines, or extraneous text",
+    "- any Arabic in either column consistently uses the chosen spoken dialect",
     "",
     "Now create the file and give me the attachment or download link.",
   );
