@@ -234,7 +234,6 @@ function openModal(options = {}) {
 
 function openCustomModal(buildModal) {
   return new Promise((resolve) => {
-    const modal = buildModal();
     const previousOverflow = document.body.style.overflow;
     const previousDocumentOverflow = document.documentElement.style.overflow;
     let settled = false;
@@ -264,6 +263,7 @@ function openCustomModal(buildModal) {
       }
     };
 
+    const modal = buildModal(settle);
     modal.closeButton?.addEventListener("click", () => settle(null));
     modal.backdrop.addEventListener("click", (event) => {
       if (event.target === modal.backdrop) {
@@ -472,7 +472,7 @@ function buildAiPromptText(state) {
   return lines.join("\n");
 }
 
-function createAiPromptGenerator(defaults = {}) {
+function createAiPromptGenerator(defaults, onImport) {
   const generator = document.createElement("div");
   generator.className = "app-modal__generator";
 
@@ -603,6 +603,13 @@ function createAiPromptGenerator(defaults = {}) {
   formatRuleNote.className = "app-modal__generator-note";
   formatRuleNote.textContent = t("Download the CSV from the AI tool, then use Library → Import list.");
   generator.appendChild(formatRuleNote);
+
+  const importButton = document.createElement("button");
+  importButton.type = "button";
+  importButton.className = "button button-primary button-small";
+  importButton.textContent = t("Import list");
+  importButton.addEventListener("click", onImport);
+  generator.appendChild(importButton);
 
   const promptLabel = document.createElement("h4");
   promptLabel.className = "app-modal__subheading";
@@ -767,7 +774,7 @@ function createAboutSection({ id, title, items = [], content = null }) {
   return section;
 }
 
-function createAboutModal(options = {}) {
+function createAboutModal(options, onImport) {
   const introLines = [
     "ONE SOURCE is an open game-based platform for language learning, supporting any language pair.",
     "Users can create learning content independently or use AI to generate customized materials.",
@@ -810,7 +817,7 @@ function createAboutModal(options = {}) {
         difficulty: "beginner",
         sentenceLength: "short",
         includeDiacritics: true,
-      }),
+      }, onImport),
     },
     {
       id: "about-install-app",
@@ -997,6 +1004,6 @@ export const Modal = {
   },
 
   about(options = {}) {
-    return openCustomModal(() => createAboutModal(options));
+    return openCustomModal((settle) => createAboutModal(options, () => settle("import")));
   },
 };

@@ -271,7 +271,7 @@ class HubManager {
       this.showHome();
     });
 
-    this.dom.openAboutTopButton.addEventListener("click", () => {
+    this.dom.openAboutTopButton.addEventListener("click", async () => {
       const selectedLanguageId =
         this.selectedLang
         || this.dom.languageSelect.value
@@ -281,10 +281,18 @@ class HubManager {
         ? ""
         : selectedLanguageId;
       const labels = getLanguagePairLabels(activeLanguageId);
-      Modal.about({
+      const action = await Modal.about({
         defaultLearningLanguage: labels.sourceLabel || "",
         defaultUserLanguage: labels.targetLabel || "",
       });
+      if (action === "import") {
+        this.showLibrary(activeLanguageId || this.dom.libraryLangSelect.value);
+        if (this.dom.libraryLangSelect.value) {
+          this.dom.libraryTopicSelect.focus();
+        } else {
+          this.dom.libraryLangSelect.focus();
+        }
+      }
     });
 
     this.dom.openLibraryButton.addEventListener("click", () => {
@@ -931,9 +939,9 @@ class HubManager {
     }
   }
 
-  showLibrary() {
+  showLibrary(selectedLanguage = this.dom.libraryLangSelect.value) {
     this.destroyActiveGame();
-    this.populateLibraryLanguages(this.dom.libraryLangSelect.value);
+    this.populateLibraryLanguages(selectedLanguage);
     this.populateLibraryTopicOptions();
     this.renderLibraryTopicList();
     this.router.navigate("library");
