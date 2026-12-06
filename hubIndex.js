@@ -642,6 +642,8 @@ window.HUB_INDEX = {
           "Aviv 2.csv",
           "Barak 1.csv",
           "Barak 2.csv",
+          "Branches.csv",
+          "Fearless Cat.csv",
           "Shemesh 1.csv",
           "Shemesh 2.csv"
         ],
@@ -651,6 +653,8 @@ window.HUB_INDEX = {
           "Aviv 2.csv",
           "Barak 1.csv",
           "Barak 2.csv",
+          "Branches.csv",
+          "Fearless Cat.csv",
           "Shemesh 1.csv",
           "Shemesh 2.csv"
         ],
@@ -660,8 +664,10 @@ window.HUB_INDEX = {
           "Aviv 2.csv",
           "Barak 1.csv",
           "Barak 2.csv",
+          "Branches.csv",
           "Closing.csv",
           "Cooking.csv",
+          "Fearless Cat.csv",
           "Morning Routine.csv",
           "Shemesh 1.csv",
           "Shemesh 2.csv"
@@ -672,8 +678,10 @@ window.HUB_INDEX = {
           "Aviv 2.csv",
           "Barak 1.csv",
           "Barak 2.csv",
+          "Branches.csv",
           "Closing.csv",
           "Cooking.csv",
+          "Fearless Cat.csv",
           "Morning Routine.csv",
           "Shemesh 1.csv",
           "Shemesh 2.csv"
@@ -686,6 +694,8 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Word Pick",
           "Barak 1.csv": "Word Pick",
           "Barak 2.csv": "Word Pick",
+          "Branches.csv": "Word Pick",
+          "Fearless Cat.csv": "Word Pick",
           "Shemesh 1.csv": "Word Pick",
           "Shemesh 2.csv": "Word Pick"
         },
@@ -695,6 +705,8 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Word Pick",
           "Barak 1.csv": "Word Pick",
           "Barak 2.csv": "Word Pick",
+          "Branches.csv": "Word Pick",
+          "Fearless Cat.csv": "Word Pick",
           "Shemesh 1.csv": "Word Pick",
           "Shemesh 2.csv": "Word Pick"
         },
@@ -704,8 +716,10 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Word Pick",
           "Barak 1.csv": "Word Pick",
           "Barak 2.csv": "Word Pick",
+          "Branches.csv": "Word Pick",
           "Closing.csv": "Word Pick",
           "Cooking.csv": "Word Pick",
+          "Fearless Cat.csv": "Word Pick",
           "Morning Routine.csv": "Word Pick",
           "Shemesh 1.csv": "Word Pick",
           "Shemesh 2.csv": "Word Pick"
@@ -716,8 +730,10 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Word Pick",
           "Barak 1.csv": "Word Pick",
           "Barak 2.csv": "Word Pick",
+          "Branches.csv": "Word Pick",
           "Closing.csv": "Word Pick",
           "Cooking.csv": "Word Pick",
+          "Fearless Cat.csv": "Word Pick",
           "Morning Routine.csv": "Word Pick",
           "Shemesh 1.csv": "Word Pick",
           "Shemesh 2.csv": "Word Pick"
@@ -736,6 +752,8 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Aviv 2",
           "Barak 1.csv": "Barak 1",
           "Barak 2.csv": "Barak 2",
+          "Branches.csv": "Branches",
+          "Fearless Cat.csv": "Fearless Cat",
           "Shemesh 1.csv": "Shemesh 1",
           "Shemesh 2.csv": "Shemesh 2"
         },
@@ -745,6 +763,8 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Aviv 2",
           "Barak 1.csv": "Barak 1",
           "Barak 2.csv": "Barak 2",
+          "Branches.csv": "Branches",
+          "Fearless Cat.csv": "Fearless Cat",
           "Shemesh 1.csv": "Shemesh 1",
           "Shemesh 2.csv": "Shemesh 2"
         },
@@ -754,8 +774,10 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Aviv 2",
           "Barak 1.csv": "Barak 1",
           "Barak 2.csv": "Barak 2",
+          "Branches.csv": "Branches",
           "Closing.csv": "Closing",
           "Cooking.csv": "Cooking",
+          "Fearless Cat.csv": "Fearless Cat",
           "Morning Routine.csv": "Morning Routine",
           "Shemesh 1.csv": "Shemesh 1",
           "Shemesh 2.csv": "Shemesh 2"
@@ -766,8 +788,10 @@ window.HUB_INDEX = {
           "Aviv 2.csv": "Aviv 2",
           "Barak 1.csv": "Barak 1",
           "Barak 2.csv": "Barak 2",
+          "Branches.csv": "Branches",
           "Closing.csv": "Closing",
           "Cooking.csv": "Cooking",
+          "Fearless Cat.csv": "Fearless Cat",
           "Morning Routine.csv": "Morning Routine",
           "Shemesh 1.csv": "Shemesh 1",
           "Shemesh 2.csv": "Shemesh 2"
@@ -780,6 +804,8 @@ window.HUB_INDEX = {
           "Aviv 2.csv": 0,
           "Barak 1.csv": 0,
           "Barak 2.csv": 0,
+          "Branches.csv": 0,
+          "Fearless Cat.csv": 0,
           "Shemesh 1.csv": 0,
           "Shemesh 2.csv": 0
         },
@@ -789,6 +815,8 @@ window.HUB_INDEX = {
           "Aviv 2.csv": 0,
           "Barak 1.csv": 0,
           "Barak 2.csv": 0,
+          "Branches.csv": 0,
+          "Fearless Cat.csv": 0,
           "Shemesh 1.csv": 0,
           "Shemesh 2.csv": 0
         },
@@ -798,8 +826,10 @@ window.HUB_INDEX = {
           "Aviv 2.csv": 0,
           "Barak 1.csv": 0,
           "Barak 2.csv": 0,
+          "Branches.csv": 0,
           "Closing.csv": 0,
           "Cooking.csv": 0,
+          "Fearless Cat.csv": 0,
           "Morning Routine.csv": 0,
           "Shemesh 1.csv": 0,
           "Shemesh 2.csv": 0
@@ -810,8 +840,10 @@ window.HUB_INDEX = {
           "Aviv 2.csv": 0,
           "Barak 1.csv": 0,
           "Barak 2.csv": 0,
+          "Branches.csv": 0,
           "Closing.csv": 0,
           "Cooking.csv": 0,
+          "Fearless Cat.csv": 0,
           "Morning Routine.csv": 0,
           "Shemesh 1.csv": 0,
           "Shemesh 2.csv": 0
