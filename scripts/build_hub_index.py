@@ -1,4 +1,6 @@
+import csv
 import json
+import unicodedata
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -102,6 +104,28 @@ TOPIC_ALIASES = {
 def is_csv(path: Path) -> bool:
     return path.is_file() and path.suffix.lower() == ".csv"
 
+def count_word_match_pairs(path: Path) -> int:
+    # Apply the same card limits as isWordMatchPair in utils/text.js.
+    def fits_card(text):
+        words = text.split()
+        return 0 < len(words) <= 3 and sum(
+            not unicodedata.category(char).startswith("M") for char in " ".join(words)
+        ) <= 40
+
+    headers = {
+        ("learning", "translation"),
+        ("learning language", "translation"),
+        ("learning language", "user language"),
+        ("source", "target"),
+    }
+    with path.open(encoding="utf-8-sig", newline="") as data:
+        return sum(
+            len(row) >= 2
+            and (index != 0 or tuple(" ".join(cell.lower().split()) for cell in row[:2]) not in headers)
+            and all(fits_card(cell) for cell in row[:2])
+            for index, row in enumerate(csv.reader(data))
+        )
+
 
 def normalize_topic_name(topic_name: str) -> str:
     cleaned = topic_name.strip().replace("_", " ").lower()
@@ -180,6 +204,7 @@ def build_index():
                     "fileFolders": {},
                     "topicTitles": {},
                     "fileTitles": {},
+                    "wordMatchCounts": {},
                 }
 
             entry = entry_map[topic_id]
@@ -192,10 +217,12 @@ def build_index():
                 else TOPIC_TITLES.get(topic_id, topic_id.title())
             )
             entry["fileTitles"].setdefault(lang_id, {})
+            entry["wordMatchCounts"].setdefault(lang_id, {})
 
             for file_path in csv_files:
                 entry["files"][lang_id].append(file_path.name)
                 entry["fileFolders"][lang_id][file_path.name] = topic_dir.name
+                entry["wordMatchCounts"][lang_id][file_path.name] = count_word_match_pairs(file_path)
                 stem = file_path.stem
                 entry["fileTitles"][lang_id][file_path.name] = (
                     stem

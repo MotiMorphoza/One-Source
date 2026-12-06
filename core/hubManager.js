@@ -27,7 +27,7 @@ import { renderLibraryRows, renderLibraryTopics } from "../ui/library.js";
 import { Modal } from "../ui/modals.js";
 import { renderStats } from "../ui/stats.js";
 import { parseCsv } from "../utils/csv.js";
-import { normalizeWhitespace } from "../utils/text.js";
+import { isWordMatchPair, MIN_WORD_MATCH_PAIRS, normalizeWhitespace } from "../utils/text.js";
 
 const GAME_REGISTRY = {
   flashcards: FlashCardsGame,
@@ -59,13 +59,6 @@ function getCategoryForTopic(topicName, record = {}) {
 
 function getAllowedGamesForTopic(topicName, record = {}) {
   return HubAdapter.getAllowedGamesForTopic(topicName, record);
-}
-
-function fitsMatchCard(text) {
-  const clean = normalizeWhitespace(text);
-  return clean.length > 0
-    && clean.split(/\s+/u).length <= 3
-    && [...clean.replace(/\p{M}/gu, "")].length <= 40;
 }
 
 function getGameLabel(gameId) {
@@ -767,17 +760,9 @@ class HubManager {
   }
 
   async launchGame(gameId, topicMeta) {
-    const managedHubCopy =
-      topicMeta?.source === "hub" && topicMeta.path
-        ? Storage.getLibraryTopics().find(
-            (topic) =>
-              topic.source === "hub-copy" &&
-              topic.originPath &&
-              (topic.originPath === topicMeta.path ||
-                topic.originPath.replace(/\.csv$/i, ".txt") ===
-                  topicMeta.path.replace(/\.csv$/i, ".txt")),
-          )
-        : null;
+    const managedHubCopy = topicMeta?.source === "hub"
+      ? HubAdapter.findManagedCopy(topicMeta.path)
+      : null;
     const latestTopic =
       managedHubCopy ||
       (topicMeta?.source && topicMeta.source !== "hub" && topicMeta.id
@@ -810,9 +795,9 @@ class HubManager {
     }
 
     const playableData = gameId === "wordmatch"
-      ? data.filter(({ source, target }) => fitsMatchCard(source) && fitsMatchCard(target))
+      ? data.filter(isWordMatchPair)
       : data;
-    if (gameId === "wordmatch" && playableData.length < 7) {
+    if (gameId === "wordmatch" && playableData.length < MIN_WORD_MATCH_PAIRS) {
       Modal.alert("Word Match needs at least 7 short pairs. Choose a different list or game.");
       return false;
     }

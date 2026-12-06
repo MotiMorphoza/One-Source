@@ -1,6 +1,6 @@
 import { Storage } from "./storage.js";
 import { parseCsv } from "../utils/csv.js";
-import { normalizeWhitespace } from "../utils/text.js";
+import { isWordMatchPair, MIN_WORD_MATCH_PAIRS, normalizeWhitespace } from "../utils/text.js";
 
 const ROOT_TITLE = "Choose a topic";
 const DEFAULT_LOCAL_TOPIC = "grammer";
@@ -197,6 +197,13 @@ function inferAllowedGames(category, record = {}) {
   return category === SENTENCE_TOPIC ? [...SENTENCE_GAMES] : [...STANDARD_GAMES];
 }
 
+function availableGames(games, countMatches) {
+  if (!games.includes("wordmatch") || countMatches() >= MIN_WORD_MATCH_PAIRS) {
+    return games;
+  }
+  return games.filter((game) => game !== "wordmatch");
+}
+
 export const HubAdapter = {
   index: null,
 
@@ -307,6 +314,15 @@ export const HubAdapter = {
     return this.getHardListTopics(match[2]).find((topic) => topic.id === topicId) || null;
   },
 
+  findManagedCopy(path, topics = Storage.getLibraryTopics()) {
+    if (!path) return null;
+    const canonicalPath = path.replace(/\.csv$/i, ".txt");
+    return topics.find((topic) =>
+      topic.source === "hub-copy" &&
+      topic.originPath?.replace(/\.csv$/i, ".txt") === canonicalPath,
+    ) || null;
+  },
+
   buildTree(lang, options = {}) {
     const {
       gameId = null,
@@ -319,9 +335,10 @@ export const HubAdapter = {
     const tree = {};
     const rootTitle = this.getRootTitle();
     const normalizedTopicFilter = normalizeTopicName(topicName, "");
+    const localTopics = Storage.getLibraryTopics();
 
     if (sourceScope !== "hub") {
-      Storage.getLibraryTopics().forEach((topic) => {
+      localTopics.forEach((topic) => {
         if (topic.lang !== lang) {
           return;
         }
@@ -332,7 +349,10 @@ export const HubAdapter = {
 
         const normalizedTopicName = resolveTopicName(topic);
         const category = inferCategory(normalizedTopicName, topic);
-        const allowedGames = inferAllowedGames(category, topic);
+        const allowedGames = availableGames(
+          inferAllowedGames(category, topic),
+          () => topic.rows.filter(isWordMatchPair).length,
+        );
 
         if (normalizedTopicFilter && normalizedTopicName !== normalizedTopicFilter) {
           return;
@@ -369,7 +389,10 @@ export const HubAdapter = {
         this.getHardListTopics(lang).forEach((topic) => {
           const normalizedTopicName = resolveTopicName(topic);
           const category = inferCategory(normalizedTopicName, topic);
-          const allowedGames = inferAllowedGames(category, topic);
+          const allowedGames = availableGames(
+            inferAllowedGames(category, topic),
+            () => topic.rows.filter(isWordMatchPair).length,
+          );
 
           if (normalizedTopicFilter && normalizedTopicName !== normalizedTopicFilter) {
             return;
@@ -413,8 +436,6 @@ export const HubAdapter = {
         const displayTopicName =
           entry.topicTitles?.[lang] || normalizedTopicName;
 
-        ensureRootTopic(tree, rootTitle, normalizedTopicName);
-
         files.forEach((fileName) => {
           const folderName =
             entry.fileFolders?.[lang]?.[fileName] ||
@@ -426,6 +447,15 @@ export const HubAdapter = {
             return;
           }
 
+          const fileGames = availableGames(allowedGames, () => {
+            const managed = this.findManagedCopy(path, localTopics);
+            return managed
+              ? managed.rows.filter(isWordMatchPair).length
+              : entry.wordMatchCounts?.[lang]?.[fileName] ?? 0;
+          });
+          if (gameId && !fileGames.includes(gameId)) return;
+
+          ensureRootTopic(tree, rootTitle, normalizedTopicName);
           tree[rootTitle][normalizedTopicName].push({
             id: path,
             name:
@@ -438,7 +468,7 @@ export const HubAdapter = {
             topicLabel: displayTopicName,
             source: "hub",
             category,
-            allowedGames,
+            allowedGames: fileGames,
             folder: folderName,
             isSystemTemplate: false,
             systemTemplateKind: null,

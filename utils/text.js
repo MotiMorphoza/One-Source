@@ -2,6 +2,19 @@ export function normalizeWhitespace(text) {
   return String(text || "").trim().replace(/\s+/g, " ");
 }
 
+export const MIN_WORD_MATCH_PAIRS = 7;
+
+function fitsMatchCard(text) {
+  const clean = normalizeWhitespace(text);
+  return clean.length > 0
+    && clean.split(" ").length <= 3
+    && [...clean.replace(/\p{M}/gu, "")].length <= 40;
+}
+
+export function isWordMatchPair({ source, target }) {
+  return fitsMatchCard(source) && fitsMatchCard(target);
+}
+
 export function isRTL(text) {
   return /[\u0591-\u07FF\uFB1D-\uFDFD\uFE70-\uFEFC]/.test(text || "");
 }
