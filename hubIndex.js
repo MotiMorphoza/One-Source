@@ -567,7 +567,7 @@ window.HUB_INDEX = {
           "Barak 2.csv": 0,
           "Branches.csv": 0,
           "Car Rental 1.csv": 0,
-          "Car Rental 2.csv": 1,
+          "Car Rental 2.csv": 0,
           "Chumi 1.csv": 1,
           "Chumi 2.csv": 1,
           "Danny 1.csv": 0,
@@ -578,7 +578,7 @@ window.HUB_INDEX = {
           "Shemesh 1.csv": 0,
           "Shemesh 2.csv": 0,
           "Simple.csv": 10,
-          "trip.csv": 0
+          "trip.csv": 1
         },
         "he-en": {
           "Alternative arrangements.csv": 0,
@@ -618,7 +618,7 @@ window.HUB_INDEX = {
           "Fearless Cat.csv": 0,
           "Głęboka podróż.csv": 3,
           "Proste.csv": 24,
-          "Rented Apartment 1.csv": 2,
+          "Rented Apartment 1.csv": 1,
           "Rented Apartment 2.csv": 2,
           "Shemesh 1.csv": 0,
           "Shemesh 2.csv": 0,
