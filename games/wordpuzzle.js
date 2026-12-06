@@ -202,7 +202,6 @@ export class WordPuzzleGame extends GameInterface {
     button.dir = "auto";
     button.classList.toggle("token-button--built", fromBuiltZone);
     button.addEventListener("click", () => {
-      SpeechEngine.speak(token.text, this.context.lang);
       this.moveToken(token.id, fromBuiltZone);
     });
     return button;
@@ -225,8 +224,9 @@ export class WordPuzzleGame extends GameInterface {
     } else {
       const index = this.bankTokens.findIndex((token) => token.id === tokenId);
       if (index >= 0) {
-        this.builtTokens.push(this.bankTokens[index]);
-        this.bankTokens.splice(index, 1);
+        const [token] = this.bankTokens.splice(index, 1);
+        this.builtTokens.push(token);
+        SpeechEngine.speak(token.text, this.context.lang);
       }
     }
 
