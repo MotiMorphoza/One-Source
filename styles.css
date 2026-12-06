@@ -1924,7 +1924,14 @@ body.app-booting .app-shell {
   }
 
   .app-modal__toc {
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .app-modal__toc-link {
+    min-width: 0;
+    padding-inline: 6px;
   }
 
   .app-modal__generator-grid {

@@ -813,7 +813,7 @@ function createAboutModal(options, onImport) {
     },
     {
       id: "about-ai-prompt",
-      title: "Generate AI Prompt",
+      title: "AI Prompt",
       content: createAiPromptGenerator({
         fileBaseName: options.defaultFileBaseName || "",
         sourceType: "text",
