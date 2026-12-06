@@ -1398,8 +1398,16 @@ body.app-booting .app-shell {
 
 .app-modal__toc {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  min-inline-size: 0;
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.app-modal__toc > .app-modal__toc-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .app-modal__intro {
@@ -1924,14 +1932,13 @@ body.app-booting .app-shell {
   }
 
   .app-modal__toc {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: 4px;
   }
 
   .app-modal__toc-link {
-    min-width: 0;
-    padding-inline: 6px;
+    min-block-size: 36px;
+    padding-inline: 5px;
+    font-size: 0.8rem;
   }
 
   .app-modal__generator-grid {
