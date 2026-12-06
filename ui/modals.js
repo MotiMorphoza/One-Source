@@ -807,13 +807,13 @@ function createAboutModal(options, onImport) {
       items: [
         "Choose a language pair.",
         "Choose a game.",
-        "Choose a list or topic.",
+        "Choose a topic and a list.",
         "Start playing.",
       ],
     },
     {
       id: "about-ai-prompt",
-      title: "AI Prompt",
+      title: "A.I",
       content: createAiPromptGenerator({
         fileBaseName: options.defaultFileBaseName || "",
         sourceType: "text",
