@@ -637,10 +637,18 @@ window.HUB_INDEX = {
       },
       "files": {
         "ar-he": [
-          "At the Market.csv"
+          "At the Market.csv",
+          "Aviv 1.csv",
+          "Aviv 2.csv",
+          "Shemesh 1.csv",
+          "Shemesh 2.csv"
         ],
         "de-pt": [
-          "At the Market.csv"
+          "At the Market.csv",
+          "Aviv 1.csv",
+          "Aviv 2.csv",
+          "Shemesh 1.csv",
+          "Shemesh 2.csv"
         ],
         "he-en": [
           "At the Market.csv",
@@ -665,10 +673,18 @@ window.HUB_INDEX = {
       },
       "fileFolders": {
         "ar-he": {
-          "At the Market.csv": "Word Pick"
+          "At the Market.csv": "Word Pick",
+          "Aviv 1.csv": "Word Pick",
+          "Aviv 2.csv": "Word Pick",
+          "Shemesh 1.csv": "Word Pick",
+          "Shemesh 2.csv": "Word Pick"
         },
         "de-pt": {
-          "At the Market.csv": "Word Pick"
+          "At the Market.csv": "Word Pick",
+          "Aviv 1.csv": "Word Pick",
+          "Aviv 2.csv": "Word Pick",
+          "Shemesh 1.csv": "Word Pick",
+          "Shemesh 2.csv": "Word Pick"
         },
         "he-en": {
           "At the Market.csv": "Word Pick",
@@ -699,10 +715,18 @@ window.HUB_INDEX = {
       },
       "fileTitles": {
         "ar-he": {
-          "At the Market.csv": "At the Market"
+          "At the Market.csv": "At the Market",
+          "Aviv 1.csv": "Aviv 1",
+          "Aviv 2.csv": "Aviv 2",
+          "Shemesh 1.csv": "Shemesh 1",
+          "Shemesh 2.csv": "Shemesh 2"
         },
         "de-pt": {
-          "At the Market.csv": "At the Market"
+          "At the Market.csv": "At the Market",
+          "Aviv 1.csv": "Aviv 1",
+          "Aviv 2.csv": "Aviv 2",
+          "Shemesh 1.csv": "Shemesh 1",
+          "Shemesh 2.csv": "Shemesh 2"
         },
         "he-en": {
           "At the Market.csv": "At the Market",
@@ -727,10 +751,18 @@ window.HUB_INDEX = {
       },
       "wordMatchCounts": {
         "ar-he": {
-          "At the Market.csv": 0
+          "At the Market.csv": 0,
+          "Aviv 1.csv": 0,
+          "Aviv 2.csv": 0,
+          "Shemesh 1.csv": 0,
+          "Shemesh 2.csv": 0
         },
         "de-pt": {
-          "At the Market.csv": 0
+          "At the Market.csv": 0,
+          "Aviv 1.csv": 0,
+          "Aviv 2.csv": 0,
+          "Shemesh 1.csv": 0,
+          "Shemesh 2.csv": 0
         },
         "he-en": {
           "At the Market.csv": 0,
