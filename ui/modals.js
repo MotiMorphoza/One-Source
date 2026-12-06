@@ -476,6 +476,11 @@ function createAiPromptGenerator(defaults = {}) {
   const generator = document.createElement("div");
   generator.className = "app-modal__generator";
 
+  const intro = document.createElement("p");
+  intro.className = "app-modal__generator-note";
+  intro.textContent = t("When you finish, you’ll get a prompt to copy into your AI tool. Paste your source text or attach images there, and the AI will use them to create a CSV file you can import into ONE SOURCE.");
+  generator.appendChild(intro);
+
   const grid = document.createElement("div");
   grid.className = "app-modal__generator-grid";
   generator.appendChild(grid);

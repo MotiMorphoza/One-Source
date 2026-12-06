@@ -115,6 +115,7 @@ export const interfaceTranslations = {
   "New Language": ["שפה חדשה", "Nowy język"],
   "Install as App": ["התקנה כאפליקציה", "Zainstaluj jako aplikację"],
   "Generate AI Prompt": ["יצירת הנחיה ל־AI", "Utwórz polecenie dla AI"],
+  "When you finish, you’ll get a prompt to copy into your AI tool. Paste your source text or attach images there, and the AI will use them to create a CSV file you can import into ONE SOURCE.": ["בסיום השלב תקבלו הנחיה להעתקה לכלי הבינה המלאכותית שלכם. הדביקו שם את הטקסט או צרפו תמונות, והכלי ישתמש בהם כדי ליצור קובץ CSV שאפשר לייבא ל־ONE SOURCE.", "Po wypełnieniu formularza otrzymasz polecenie do skopiowania do narzędzia AI. Wklej tam tekst źródłowy lub dołącz obrazy, a narzędzie utworzy z nich plik CSV do zaimportowania w ONE SOURCE."],
   "About sections": ["סעיפי אודות", "Sekcje informacji"],
   "File name": ["שם הקובץ", "Nazwa pliku"],
   "Text": ["טקסט", "Tekst"],
