@@ -40,7 +40,7 @@ export class WordPickGame extends GameInterface {
       <section class="game-shell">
         <header class="game-header">
           <div>
-            <p class="game-label">${t("Word Pick")}</p>
+            <p class="game-label">${t("Missing Word")}</p>
             <h2 id="pickTopicTitle"></h2>
             <p class="support-text" id="pickTopicLanguage"></p>
           </div>
@@ -173,7 +173,7 @@ export class WordPickGame extends GameInterface {
 
     this.container.innerHTML = `
       <section class="results-shell panel">
-        <p class="game-label">${t("Word Pick")}</p>
+        <p class="game-label">${t("Missing Word")}</p>
         <h2>${t("Session complete")}</h2>
         <div class="results-grid">
           <div class="stat-tile"><strong>${formatTime(stats.time)}</strong><span>${t("Time")}</span></div>

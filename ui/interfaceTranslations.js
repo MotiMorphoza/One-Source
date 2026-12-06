@@ -12,7 +12,7 @@ export const interfaceTranslations = {
   "Flash Cards": ["כרטיסיות", "Fiszki"],
   "Word Match": ["התאמת מילים", "Dopasuj słowa"],
   "Word Puzzle": ["הרכבת משפטים", "Ułóż zdanie"],
-  "Word Pick": ["המילה החסרה", "Wybierz brakujące słowo"],
+  "Missing Word": ["המילה החסרה", "Brakujące słowo"],
   "Choose another game": ["בחירת משחק אחר", "Wybierz inną grę"],
   "Next step": ["השלב הבא", "Następny krok"],
   "Library": ["ספרייה", "Biblioteka"],

@@ -66,7 +66,7 @@ function getGameLabel(gameId) {
     flashcards: "Flash Cards",
     wordmatch: "Word Match",
     wordpuzzle: "Word Puzzle",
-    wordpick: "Word Pick",
+    wordpick: "Missing Word",
   };
 
   return labels[gameId] || "Session";
