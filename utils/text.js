@@ -7,7 +7,7 @@ export const MIN_WORD_MATCH_PAIRS = 7;
 function fitsMatchCard(text) {
   const clean = normalizeWhitespace(text);
   return clean.length > 0
-    && clean.split(" ").length <= 3
+    && clean.split(" ").length <= 4
     && [...clean.replace(/\p{M}/gu, "")].length <= 40;
 }
 

@@ -108,7 +108,7 @@ def count_word_match_pairs(path: Path) -> int:
     # Apply the same card limits as isWordMatchPair in utils/text.js.
     def fits_card(text):
         words = text.split()
-        return 0 < len(words) <= 3 and sum(
+        return 0 < len(words) <= 4 and sum(
             not unicodedata.category(char).startswith("M") for char in " ".join(words)
         ) <= 40
 

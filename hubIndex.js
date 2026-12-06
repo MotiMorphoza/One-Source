@@ -226,21 +226,21 @@ window.HUB_INDEX = {
         },
         "de-pt": {
           "Action Nouns.csv": 8,
-          "Additional Verbs.csv": 2,
+          "Additional Verbs.csv": 10,
           "I Did.csv": 20,
-          "I Will.csv": 34,
+          "I Will.csv": 35,
           "More or Less A.csv": 36,
           "More or Less B.csv": 32,
           "Now.csv": 0,
           "Passive Verbs.csv": 0,
-          "Reflexive Verbs.csv": 3,
+          "Reflexive Verbs.csv": 13,
           "Verbs and Actions.csv": 0
         },
         "he-en": {
-          "Action Nouns.csv": 0,
+          "Action Nouns.csv": 9,
           "Additional Verbs.csv": 0,
           "I did.csv": 20,
-          "I will.csv": 34,
+          "I will.csv": 35,
           "More or less A.csv": 54,
           "More or less B.csv": 54,
           "Now.csv": 0,
@@ -251,8 +251,8 @@ window.HUB_INDEX = {
         "he-pl": {
           "Czasownik bierny.csv": 0,
           "Czasowniki i czynności.csv": 0,
-          "Czasowniki zwrotne.csv": 0,
-          "Dodatkowe czasowniki.csv": 0,
+          "Czasowniki zwrotne.csv": 12,
+          "Dodatkowe czasowniki.csv": 12,
           "Mniej więcej A.csv": 36,
           "Mniej więcej B.csv": 32,
           "Nazwy czynności.csv": 9,
@@ -540,25 +540,25 @@ window.HUB_INDEX = {
       },
       "wordMatchCounts": {
         "ar-he": {
-          "Aviv 1.csv": 0,
+          "Aviv 1.csv": 1,
           "Aviv 2.csv": 0,
-          "Barak 1.csv": 1,
+          "Barak 1.csv": 4,
           "Barak 2.csv": 0,
           "Branches.csv": 0,
-          "Car Rental 1.csv": 0,
-          "Car Rental 2.csv": 2,
-          "Chumi 1.csv": 1,
-          "Chumi 2.csv": 6,
-          "Danny 1.csv": 1,
-          "Danny 2.csv": 0,
-          "Fearless Cat.csv": 0,
-          "Rented Apartment 1.csv": 3,
-          "Rented Apartment 2.csv": 2,
-          "Shemesh 1.csv": 0,
+          "Car Rental 1.csv": 3,
+          "Car Rental 2.csv": 4,
+          "Chumi 1.csv": 4,
+          "Chumi 2.csv": 9,
+          "Danny 1.csv": 5,
+          "Danny 2.csv": 1,
+          "Fearless Cat.csv": 1,
+          "Rented Apartment 1.csv": 5,
+          "Rented Apartment 2.csv": 4,
+          "Shemesh 1.csv": 1,
           "Shemesh 2.csv": 0,
-          "أَسافِر وِلّا لأ.csv": 0,
-          "بَسيطة.csv": 30,
-          "رِحلِة عَمِيقة.csv": 3
+          "أَسافِر وِلّا لأ.csv": 3,
+          "بَسيطة.csv": 31,
+          "رِحلِة عَمِيقة.csv": 8
         },
         "de-pt": {
           "Aviv 1.csv": 0,
@@ -566,63 +566,63 @@ window.HUB_INDEX = {
           "Barak 1.csv": 0,
           "Barak 2.csv": 0,
           "Branches.csv": 0,
-          "Car Rental 1.csv": 0,
-          "Car Rental 2.csv": 0,
-          "Chumi 1.csv": 1,
-          "Chumi 2.csv": 1,
+          "Car Rental 1.csv": 1,
+          "Car Rental 2.csv": 3,
+          "Chumi 1.csv": 2,
+          "Chumi 2.csv": 3,
           "Danny 1.csv": 0,
-          "Danny 2.csv": 0,
+          "Danny 2.csv": 1,
           "Fearless Cat.csv": 0,
-          "Rented Apartment 1.csv": 1,
+          "Rented Apartment 1.csv": 2,
           "Rented Apartment 2.csv": 1,
           "Shemesh 1.csv": 0,
           "Shemesh 2.csv": 0,
-          "Simple.csv": 10,
-          "trip.csv": 1
+          "Simple.csv": 26,
+          "trip.csv": 2
         },
         "he-en": {
           "Alternative arrangements.csv": 0,
           "Aviv 1.csv": 0,
           "Aviv 2.csv": 0,
-          "Barak 1.csv": 0,
+          "Barak 1.csv": 1,
           "Barak 2.csv": 0,
           "Branches.csv": 0,
           "Car Rental 1.csv": 0,
-          "Car Rental 2.csv": 1,
-          "Chumi 1.csv": 1,
-          "Chumi 2.csv": 2,
-          "Danny 1.csv": 0,
-          "Danny 2.csv": 0,
-          "Deep ride.csv": 2,
-          "Fearless Cat.csv": 0,
-          "Rented Apartment 1.csv": 1,
-          "Rented Apartment 2.csv": 1,
-          "Shemesh 1.csv": 0,
-          "Shemesh 2.csv": 0,
-          "Simple.csv": 14,
-          "To leave or not.csv": 0
-        },
-        "he-pl": {
-          "Alternatywne szyki.csv": 0,
-          "Aviv 1.csv": 0,
-          "Aviv 2.csv": 0,
-          "Barak 1.csv": 0,
-          "Barak 2.csv": 0,
-          "Branches.csv": 0,
-          "Car Rental 1.csv": 0,
-          "Car Rental 2.csv": 1,
-          "Chumi 1.csv": 1,
+          "Car Rental 2.csv": 2,
+          "Chumi 1.csv": 5,
           "Chumi 2.csv": 4,
           "Danny 1.csv": 0,
           "Danny 2.csv": 1,
+          "Deep ride.csv": 4,
           "Fearless Cat.csv": 0,
-          "Głęboka podróż.csv": 3,
-          "Proste.csv": 24,
-          "Rented Apartment 1.csv": 1,
-          "Rented Apartment 2.csv": 2,
+          "Rented Apartment 1.csv": 2,
+          "Rented Apartment 2.csv": 1,
           "Shemesh 1.csv": 0,
           "Shemesh 2.csv": 0,
-          "Wyjechać czy nie.csv": 0
+          "Simple.csv": 24,
+          "To leave or not.csv": 0
+        },
+        "he-pl": {
+          "Alternatywne szyki.csv": 3,
+          "Aviv 1.csv": 1,
+          "Aviv 2.csv": 0,
+          "Barak 1.csv": 2,
+          "Barak 2.csv": 0,
+          "Branches.csv": 1,
+          "Car Rental 1.csv": 2,
+          "Car Rental 2.csv": 4,
+          "Chumi 1.csv": 3,
+          "Chumi 2.csv": 5,
+          "Danny 1.csv": 2,
+          "Danny 2.csv": 2,
+          "Fearless Cat.csv": 0,
+          "Głęboka podróż.csv": 9,
+          "Proste.csv": 26,
+          "Rented Apartment 1.csv": 3,
+          "Rented Apartment 2.csv": 3,
+          "Shemesh 1.csv": 0,
+          "Shemesh 2.csv": 0,
+          "Wyjechać czy nie.csv": 2
         }
       }
     },
@@ -799,7 +799,7 @@ window.HUB_INDEX = {
       },
       "wordMatchCounts": {
         "ar-he": {
-          "At the Market.csv": 0,
+          "At the Market.csv": 2,
           "Aviv 1.csv": 0,
           "Aviv 2.csv": 0,
           "Barak 1.csv": 0,
@@ -821,7 +821,7 @@ window.HUB_INDEX = {
           "Shemesh 2.csv": 0
         },
         "he-en": {
-          "At the Market.csv": 0,
+          "At the Market.csv": 2,
           "Aviv 1.csv": 0,
           "Aviv 2.csv": 0,
           "Barak 1.csv": 0,
@@ -835,7 +835,7 @@ window.HUB_INDEX = {
           "Shemesh 2.csv": 0
         },
         "he-pl": {
-          "At the Market.csv": 0,
+          "At the Market.csv": 2,
           "Aviv 1.csv": 0,
           "Aviv 2.csv": 0,
           "Barak 1.csv": 0,
@@ -934,23 +934,23 @@ window.HUB_INDEX = {
       "wordMatchCounts": {
         "ar-he": {
           "أَساسِيّات.csv": 27,
-          "المَكتَب.csv": 24,
-          "في الطَّريق.csv": 18
+          "المَكتَب.csv": 25,
+          "في الطَّريق.csv": 21
         },
         "de-pt": {
-          "basic.csv": 26,
-          "office.csv": 18,
-          "travel.csv": 18
+          "basic.csv": 27,
+          "office.csv": 22,
+          "travel.csv": 19
         },
         "he-en": {
-          "Basic.csv": 24,
-          "Office.csv": 19,
-          "On the road.csv": 16
+          "Basic.csv": 26,
+          "Office.csv": 24,
+          "On the road.csv": 19
         },
         "he-pl": {
-          "Biuro.csv": 23,
-          "Podstawy.csv": 26,
-          "W drodze.csv": 18
+          "Biuro.csv": 25,
+          "Podstawy.csv": 27,
+          "W drodze.csv": 21
         }
       }
     },
@@ -1103,12 +1103,12 @@ window.HUB_INDEX = {
       },
       "wordMatchCounts": {
         "ar-he": {
-          "Aviv Words.csv": 40,
+          "Aviv Words.csv": 41,
           "Barak Words.csv": 19,
-          "Branches Words.csv": 24,
+          "Branches Words.csv": 25,
           "Car Rental Words.csv": 40,
           "Chumi Words.csv": 32,
-          "Danny Words.csv": 30,
+          "Danny Words.csv": 33,
           "Fearless Cat Words.csv": 40,
           "Rented Apartment Words.csv": 36,
           "Shemesh Words.csv": 19
@@ -1116,31 +1116,31 @@ window.HUB_INDEX = {
         "de-pt": {
           "Aviv Words.csv": 41,
           "Barak Words.csv": 19,
-          "Branches Words.csv": 24,
-          "Car Rental Words.csv": 38,
-          "Chumi Words.csv": 29,
-          "Danny Words.csv": 29,
-          "Fearless Cat Words.csv": 40,
-          "Rented Apartment Words.csv": 34,
-          "Shemesh Words.csv": 18
+          "Branches Words.csv": 25,
+          "Car Rental Words.csv": 40,
+          "Chumi Words.csv": 31,
+          "Danny Words.csv": 33,
+          "Fearless Cat Words.csv": 41,
+          "Rented Apartment Words.csv": 35,
+          "Shemesh Words.csv": 19
         },
         "he-en": {
           "Aviv Words.csv": 41,
           "Barak Words.csv": 18,
-          "Branches Words.csv": 24,
-          "Car Rental Words.csv": 35,
-          "Chumi Words.csv": 29,
-          "Danny Words.csv": 27,
-          "Rented Apartment Words.csv": 30,
-          "Shemesh Words.csv": 18
+          "Branches Words.csv": 25,
+          "Car Rental Words.csv": 40,
+          "Chumi Words.csv": 30,
+          "Danny Words.csv": 33,
+          "Rented Apartment Words.csv": 36,
+          "Shemesh Words.csv": 19
         },
         "he-pl": {
           "Aviv Words.csv": 41,
           "Barak Words.csv": 19,
-          "Branches Words.csv": 24,
+          "Branches Words.csv": 25,
           "Car Rental Words.csv": 41,
           "Chumi Words.csv": 31,
-          "Danny Words.csv": 30,
+          "Danny Words.csv": 34,
           "Rented Apartment Words.csv": 36,
           "Shemesh Words.csv": 19
         }
