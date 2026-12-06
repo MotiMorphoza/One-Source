@@ -353,8 +353,7 @@ window.HUB_INDEX = {
           "Rented Apartment 1.csv",
           "Rented Apartment 2.csv",
           "Shemesh 1.csv",
-          "Shemesh 2.csv",
-          "Wyjechać czy nie.csv"
+          "Shemesh 2.csv"
         ]
       },
       "fileFolders": {
@@ -439,8 +438,7 @@ window.HUB_INDEX = {
           "Rented Apartment 1.csv": "sentences",
           "Rented Apartment 2.csv": "sentences",
           "Shemesh 1.csv": "sentences",
-          "Shemesh 2.csv": "sentences",
-          "Wyjechać czy nie.csv": "sentences"
+          "Shemesh 2.csv": "sentences"
         }
       },
       "topicTitles": {
@@ -531,8 +529,7 @@ window.HUB_INDEX = {
           "Rented Apartment 1.csv": "Rented Apartment 1",
           "Rented Apartment 2.csv": "Rented Apartment 2",
           "Shemesh 1.csv": "Shemesh 1",
-          "Shemesh 2.csv": "Shemesh 2",
-          "Wyjechać czy nie.csv": "Wyjechać czy nie"
+          "Shemesh 2.csv": "Shemesh 2"
         }
       },
       "wordMatchCounts": {
@@ -617,8 +614,7 @@ window.HUB_INDEX = {
           "Rented Apartment 1.csv": 3,
           "Rented Apartment 2.csv": 3,
           "Shemesh 1.csv": 0,
-          "Shemesh 2.csv": 0,
-          "Wyjechać czy nie.csv": 2
+          "Shemesh 2.csv": 0
         }
       }
     },
