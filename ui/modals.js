@@ -810,18 +810,6 @@ function createAboutModal(options, onImport) {
       ],
     },
     {
-      id: "about-new-language",
-      title: "New Language",
-      items: [
-        "Open Library.",
-        "Go to Create list.",
-        "In the language selector, choose Create new language pair.",
-        "Enter the learning language and the user language.",
-        "Create or import lists for the new pair.",
-        "Go back Home and choose the new pair.",
-      ],
-    },
-    {
       id: "about-ai-prompt",
       title: "Generate AI Prompt",
       content: createAiPromptGenerator({
@@ -834,6 +822,18 @@ function createAboutModal(options, onImport) {
         sentenceLength: "short",
         includeDiacritics: true,
       }, onImport),
+    },
+    {
+      id: "about-new-language",
+      title: "New Language",
+      items: [
+        "Open Library.",
+        "Go to Create list.",
+        "In the language selector, choose Create new language pair.",
+        "Enter the learning language and the user language.",
+        "Create or import lists for the new pair.",
+        "Go back Home and choose the new pair.",
+      ],
     },
     {
       id: "about-install-app",
