@@ -43,10 +43,6 @@ window.HUB_INDEX = {
     {
       "id": "lessons",
       "title": "lessons"
-    },
-    {
-      "id": "test",
-      "title": "test"
     }
   ],
   "entries": [
@@ -796,37 +792,6 @@ window.HUB_INDEX = {
           "Danny Words.csv": "Danny Words",
           "Rented Apartment Words.csv": "Rented Apartment Words",
           "Shemesh Words.csv": "Shemesh Words"
-        }
-      }
-    },
-    {
-      "topic": "test",
-      "folder": "TEST",
-      "folders": {
-        "en-pl": "TEST"
-      },
-      "files": {
-        "en-pl": [
-          "أَسافِر وِلّا لأ.csv",
-          "بَسيطة.csv",
-          "رِحلِة عَمِيقة.csv"
-        ]
-      },
-      "fileFolders": {
-        "en-pl": {
-          "أَسافِر وِلّا لأ.csv": "TEST",
-          "بَسيطة.csv": "TEST",
-          "رِحلِة عَمِيقة.csv": "TEST"
-        }
-      },
-      "topicTitles": {
-        "en-pl": "Test"
-      },
-      "fileTitles": {
-        "en-pl": {
-          "أَسافِر وِلّا لأ.csv": "To Leave or Not",
-          "بَسيطة.csv": "Simple",
-          "رِحلِة عَمِيقة.csv": "Deep Journey"
         }
       }
     }

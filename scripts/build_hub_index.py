@@ -24,7 +24,6 @@ POLISH_TOPIC_TITLES = {
     "sentences": "Zdania",
     "daily use": "Na co dzień",
     "lessons": "Lessons",
-    "test": "TEST",
 }
 
 TOPIC_TITLES = {
@@ -32,7 +31,6 @@ TOPIC_TITLES = {
     "sentences": "Sentences",
     "daily use": "Daily Use",
     "lessons": "Lessons",
-    "test": "Test",
     "word pick": "Word Pick",
 }
 
@@ -141,7 +139,8 @@ def build_index():
         write_index(index)
         return index
 
-    languages_seen = set()
+    # Keep English–Polish available for personal lists even without bundled content.
+    languages_seen = {"en-pl"}
     topics_seen = set()
     entry_map = {}
 

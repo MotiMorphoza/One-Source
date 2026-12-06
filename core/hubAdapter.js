@@ -248,8 +248,11 @@ export const HubAdapter = {
     };
 
     DEFAULT_TOPICS.forEach(addTopic);
-    (this.index?.topics || []).forEach((topic) => addTopic(topic.id || topic.title));
-    (this.index?.entries || []).forEach((entry) => addTopic(entry.topic));
+    (this.index?.entries || []).forEach((entry) => {
+      if (Object.values(entry.files || {}).some((files) => files.length > 0)) {
+        addTopic(entry.topic);
+      }
+    });
     Storage.getLibraryTopics().forEach((topic) => addTopic(topic.topicName));
 
     return [...topics.values()];
