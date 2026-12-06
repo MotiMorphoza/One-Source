@@ -202,6 +202,7 @@ export class WordPuzzleGame extends GameInterface {
     button.dir = "auto";
     button.classList.toggle("token-button--built", fromBuiltZone);
     button.addEventListener("click", () => {
+      SpeechEngine.speak(token.text, this.context.lang);
       this.moveToken(token.id, fromBuiltZone);
     });
     return button;

@@ -4,6 +4,7 @@ export const SpeechEngine = {
   enabled: true,
   voices: [],
   initialized: false,
+  requestId: 0,
   supported: "speechSynthesis" in window,
 
   async init() {
@@ -47,7 +48,11 @@ export const SpeechEngine = {
       return;
     }
 
+    const requestId = ++this.requestId;
     await this.init();
+    if (requestId !== this.requestId || !this.enabled) {
+      return;
+    }
 
     const langCode = this.getLangCode(langPair);
     const utterance = new SpeechSynthesisUtterance(text);
@@ -67,6 +72,7 @@ export const SpeechEngine = {
   },
 
   stop() {
+    this.requestId += 1;
     if (this.supported) {
       speechSynthesis.cancel();
     }

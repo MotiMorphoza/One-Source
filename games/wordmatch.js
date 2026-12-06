@@ -3,6 +3,7 @@ import { GameInterface } from "./gameInterface.js";
 import { formatTime, shuffle } from "../utils/helpers.js";
 import { isRTL, setDirection } from "../utils/text.js";
 import { AudioEngine } from "../core/audio.js";
+import { SpeechEngine } from "../core/speech.js";
 
 export class WordMatchGame extends GameInterface {
   constructor() {
@@ -124,6 +125,9 @@ export class WordMatchGame extends GameInterface {
     }
 
     AudioEngine.play("click");
+    if (cardMeta.side === "left") {
+      SpeechEngine.speak(cardMeta.text, this.context.lang);
+    }
 
     if (cardMeta.side === "left") {
       if (this.selectedLeft?.pairId === cardMeta.pairId) {
@@ -247,5 +251,6 @@ export class WordMatchGame extends GameInterface {
 
   onDestroy() {
     window.clearTimeout(this.pendingTimeout);
+    SpeechEngine.stop();
   }
 }
