@@ -1382,7 +1382,7 @@ body.app-booting .app-shell {
 
 .app-modal__header {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: space-between;
   gap: 12px;
 }
@@ -1393,21 +1393,15 @@ body.app-booting .app-shell {
 
 .app-modal__close {
   min-inline-size: auto;
-  padding: 8px 12px;
+  padding: 0 8px;
+  font-size: 0.85rem;
+  line-height: 1.15;
 }
 
 .app-modal__toc {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 8px;
-  min-inline-size: 0;
-  overflow-x: auto;
-  padding: 2px;
-}
-
-.app-modal__toc > .app-modal__toc-link {
-  flex: 0 0 auto;
-  white-space: nowrap;
 }
 
 .app-modal__intro {
@@ -1927,18 +1921,15 @@ body.app-booting .app-shell {
     font-size: 1.25rem;
   }
 
-  .app-modal__header {
-    align-items: stretch;
-  }
-
   .app-modal__toc {
-    gap: 4px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
   }
 
   .app-modal__toc-link {
-    min-block-size: 36px;
-    padding-inline: 5px;
-    font-size: 0.8rem;
+    min-inline-size: 0;
+    padding-inline: 6px;
   }
 
   .app-modal__generator-grid {
