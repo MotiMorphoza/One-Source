@@ -494,7 +494,7 @@ function createAiPromptGenerator(defaults, onImport) {
 
   const intro = document.createElement("p");
   intro.className = "app-modal__generator-note";
-  intro.textContent = t("When you finish, you’ll get a prompt to copy into your AI tool. Paste your source text or attach images there, and the AI will use them to create a CSV file you can import into ONE SOURCE.");
+  intro.textContent = t("Use this prompt to turn your own content into language games. Copy it into your AI tool and paste your text or attach images. The tool will create a file you can upload to ONE SOURCE and use to play.");
   generator.appendChild(intro);
 
   const grid = document.createElement("div");
@@ -617,7 +617,7 @@ function createAiPromptGenerator(defaults, onImport) {
 
   const formatRuleNote = document.createElement("p");
   formatRuleNote.className = "app-modal__generator-note";
-  formatRuleNote.textContent = t("Download the CSV from the AI tool, then use Library → Import list.");
+  formatRuleNote.textContent = t("Download the file from the AI tool, then use Import list to add it to ONE SOURCE.");
   generator.appendChild(formatRuleNote);
 
   const importButton = document.createElement("button");
