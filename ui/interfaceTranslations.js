@@ -135,7 +135,7 @@ export const interfaceTranslations = {
   "Rename list": ["שינוי שם הרשימה", "Zmień nazwę listy"],
   "New Language": ["שפה חדשה", "Nowy język"],
   "App": ["אפליקציה", "Aplikacja"],
-  "Use this prompt to turn your own content into language games. Copy it into your AI tool and paste your text or attach images. The tool will create a file you can upload to ONE SOURCE and use to play.": ["ההנחיה מאפשרת ליצור משחקי שפה מהתוכן שלכם. העתיקו אותה לכלי הבינה המלאכותית והדביקו שם טקסט או צרפו תמונות. הכלי ייצור קובץ שתוכלו להעלות ל־ONE SOURCE ולשחק עם התוכן שלכם.", "Użyj tego polecenia, aby tworzyć gry językowe z własnych materiałów. Skopiuj je do narzędzia AI i wklej tekst lub dołącz obrazy. Narzędzie utworzy plik, który możesz wgrać do ONE SOURCE i wykorzystać w grze."],
+  "Create a prompt to turn your own content into language games. Copy it into your AI tool and paste your text or attach images. The tool will create a file you can upload to ONE SOURCE and use to play.": ["צור הנחייה כדי להפוך את התוכן שלך למשחקי שפה. העתק אותה לכלי ה־AI והדבק שם טקסט או צרף תמונות. הכלי ייצור קובץ שאפשר להעלות ל־ONE SOURCE ולשחק עם התוכן שלך.", "Utwórz polecenie, aby tworzyć gry językowe z własnych materiałów. Skopiuj je do narzędzia AI i wklej tekst lub dołącz obrazy. Narzędzie utworzy plik, który możesz wgrać do ONE SOURCE i wykorzystać w grze."],
   "About sections": ["סעיפי אודות", "Sekcje informacji"],
   "File name": ["שם הקובץ", "Nazwa pliku"],
   "Text": ["טקסט", "Tekst"],

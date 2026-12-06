@@ -496,7 +496,7 @@ function createAiPromptGenerator(defaults, onImport) {
 
   const intro = document.createElement("p");
   intro.className = "app-modal__generator-note";
-  intro.textContent = t("Use this prompt to turn your own content into language games. Copy it into your AI tool and paste your text or attach images. The tool will create a file you can upload to ONE SOURCE and use to play.");
+  intro.textContent = t("Create a prompt to turn your own content into language games. Copy it into your AI tool and paste your text or attach images. The tool will create a file you can upload to ONE SOURCE and use to play.");
   generator.appendChild(intro);
 
   const grid = document.createElement("div");
