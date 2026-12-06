@@ -120,6 +120,7 @@ export class WordPickGame extends GameInterface {
     this.glossHint.hidden = true;
     this.glossValue.textContent = "";
     setDirection(this.questionValue, this.currentQuestion.source);
+    this.showGlosses();
     this.progressValue.textContent = `${this.completedCount} / ${this.questions.length}`;
     this.nextButton.disabled = false;
     this.nextButton.classList.remove("button-success");
@@ -150,7 +151,8 @@ export class WordPickGame extends GameInterface {
 
     const sentence = document.createElement("span");
     const wordButtons = [];
-    for (const token of question.replace("___", answer).split(/([\p{L}\p{M}]+)/u)) {
+    const displayedQuestion = answer ? question.replace("___", answer) : question;
+    for (const token of displayedQuestion.split(/([\p{L}\p{M}]+)/u)) {
       const translation = words.get(token);
       if (!translation) {
         sentence.append(token);
@@ -175,6 +177,7 @@ export class WordPickGame extends GameInterface {
 
     if (wordButtons.length > 0) {
       this.glossValue.lang = this.context.lang.split("-")[1];
+      this.glossValue.textContent = "";
       this.questionValue.replaceChildren(sentence);
       this.glossHint.hidden = false;
     }
