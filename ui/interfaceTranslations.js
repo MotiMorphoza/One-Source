@@ -138,6 +138,7 @@ export const interfaceTranslations = {
   "Create a prompt to turn your own content into language games. Copy it into your AI tool and paste your text or attach images. The tool will create a file you can upload to ONE SOURCE and use to play.": ["צור הנחייה כדי להפוך את התוכן שלך למשחקי שפה. העתק אותה לכלי ה־AI והדבק שם טקסט או צרף תמונות. הכלי ייצור קובץ שאפשר להעלות ל־ONE SOURCE ולשחק עם התוכן שלך.", "Utwórz polecenie, aby tworzyć gry językowe z własnych materiałów. Skopiuj je do narzędzia AI i wklej tekst lub dołącz obrazy. Narzędzie utworzy plik, który możesz wgrać do ONE SOURCE i wykorzystać w grze."],
   "About sections": ["סעיפי אודות", "Sekcje informacji"],
   "File name": ["שם הקובץ", "Nazwa pliku"],
+  "Example: my list": ["למשל: הרשימה שלי", "Na przykład: moja lista"],
   "Text": ["טקסט", "Tekst"],
   "Image": ["תמונה", "Obraz"],
   "Free text": ["טקסט חופשי", "Dowolny opis"],

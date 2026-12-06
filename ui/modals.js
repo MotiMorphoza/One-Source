@@ -506,7 +506,8 @@ function createAiPromptGenerator(defaults, onImport) {
   const fileNameInput = document.createElement("input");
   fileNameInput.className = "app-modal__input";
   fileNameInput.type = "text";
-  fileNameInput.placeholder = "learning-list";
+  fileNameInput.placeholder = t("Example: my list");
+  fileNameInput.dir = "auto";
   fileNameInput.value = defaults.fileBaseName || "";
   grid.appendChild(createLabeledInput("File name", fileNameInput));
 
