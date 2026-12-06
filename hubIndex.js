@@ -644,6 +644,8 @@ window.HUB_INDEX = {
         ],
         "he-en": [
           "At the Market.csv",
+          "Aviv 1.csv",
+          "Aviv 2.csv",
           "Closing.csv",
           "Cooking.csv",
           "Morning Routine.csv",
@@ -652,6 +654,8 @@ window.HUB_INDEX = {
         ],
         "he-pl": [
           "At the Market.csv",
+          "Aviv 1.csv",
+          "Aviv 2.csv",
           "Closing.csv",
           "Cooking.csv",
           "Morning Routine.csv",
@@ -668,6 +672,8 @@ window.HUB_INDEX = {
         },
         "he-en": {
           "At the Market.csv": "Word Pick",
+          "Aviv 1.csv": "Word Pick",
+          "Aviv 2.csv": "Word Pick",
           "Closing.csv": "Word Pick",
           "Cooking.csv": "Word Pick",
           "Morning Routine.csv": "Word Pick",
@@ -676,6 +682,8 @@ window.HUB_INDEX = {
         },
         "he-pl": {
           "At the Market.csv": "Word Pick",
+          "Aviv 1.csv": "Word Pick",
+          "Aviv 2.csv": "Word Pick",
           "Closing.csv": "Word Pick",
           "Cooking.csv": "Word Pick",
           "Morning Routine.csv": "Word Pick",
@@ -698,6 +706,8 @@ window.HUB_INDEX = {
         },
         "he-en": {
           "At the Market.csv": "At the Market",
+          "Aviv 1.csv": "Aviv 1",
+          "Aviv 2.csv": "Aviv 2",
           "Closing.csv": "Closing",
           "Cooking.csv": "Cooking",
           "Morning Routine.csv": "Morning Routine",
@@ -706,6 +716,8 @@ window.HUB_INDEX = {
         },
         "he-pl": {
           "At the Market.csv": "At the Market",
+          "Aviv 1.csv": "Aviv 1",
+          "Aviv 2.csv": "Aviv 2",
           "Closing.csv": "Closing",
           "Cooking.csv": "Cooking",
           "Morning Routine.csv": "Morning Routine",
@@ -722,6 +734,8 @@ window.HUB_INDEX = {
         },
         "he-en": {
           "At the Market.csv": 0,
+          "Aviv 1.csv": 0,
+          "Aviv 2.csv": 0,
           "Closing.csv": 0,
           "Cooking.csv": 0,
           "Morning Routine.csv": 0,
@@ -730,6 +744,8 @@ window.HUB_INDEX = {
         },
         "he-pl": {
           "At the Market.csv": 0,
+          "Aviv 1.csv": 0,
+          "Aviv 2.csv": 0,
           "Closing.csv": 0,
           "Cooking.csv": 0,
           "Morning Routine.csv": 0,
