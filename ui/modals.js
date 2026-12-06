@@ -624,7 +624,7 @@ function createAiPromptGenerator(defaults, onImport) {
 
   const importButton = document.createElement("button");
   importButton.type = "button";
-  importButton.className = "button button-primary button-small";
+  importButton.className = "button button-success button-small";
   importButton.textContent = t("Import list");
   importButton.addEventListener("click", onImport);
 

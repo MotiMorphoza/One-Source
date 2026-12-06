@@ -1573,7 +1573,7 @@ body.app-booting .app-shell {
 
 .app-modal__prompt-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   margin-bottom: 10px;
 }
 
