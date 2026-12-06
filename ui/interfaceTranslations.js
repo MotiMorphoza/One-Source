@@ -72,6 +72,7 @@ export const interfaceTranslations = {
   "Keep pushing for a faster clear.": ["אפשר לנסות שוב ולשפר את הזמן.", "Zagraj ponownie, aby poprawić czas."],
   "Solved": ["נפתרו", "Rozwiązane"],
   "Choose the missing word": ["בחירת המילה החסרה", "Wybierz brakujące słowo"],
+  "Tap an underlined word to see its translation.": ["לחצו על מילה מסומנת בקו כדי לראות את התרגום שלה.", "Dotknij podkreślonego słowa, aby zobaczyć jego tłumaczenie."],
   "Next question": ["לשאלה הבאה", "Następne pytanie"],
   "You can replay to improve your pace.": ["אפשר לשחק שוב ולשפר את הזמן.", "Zagraj ponownie, aby poprawić tempo."],
   "Progress": ["התקדמות", "Postęp"],

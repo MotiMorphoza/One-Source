@@ -3,6 +3,7 @@ import { GameInterface } from "./gameInterface.js";
 import { formatTime, shuffle } from "../utils/helpers.js";
 import { isRTL, setDirection } from "../utils/text.js";
 import { AudioEngine } from "../core/audio.js";
+import { getWordPickGlosses } from "./wordpickGlosses.js";
 
 export class WordPickGame extends GameInterface {
   constructor() {
@@ -52,6 +53,8 @@ export class WordPickGame extends GameInterface {
 
         <div class="panel">
           <div class="word-pick-question" id="pickQuestion" dir="auto"></div>
+          <p class="support-text word-pick-gloss-hint" id="pickGlossHint" hidden>${t("Tap an underlined word to see its translation.")}</p>
+          <p class="word-pick-gloss" id="pickGloss" role="status" dir="auto"></p>
           <p class="translation-label">${t("Choose the missing word")}</p>
           <div class="word-pick-choices" id="pickChoices"></div>
           <div class="button-row">
@@ -66,6 +69,8 @@ export class WordPickGame extends GameInterface {
     this.timerValue = this.container.querySelector("#pickTimer");
     this.progressValue = this.container.querySelector("#pickProgress");
     this.questionValue = this.container.querySelector("#pickQuestion");
+    this.glossHint = this.container.querySelector("#pickGlossHint");
+    this.glossValue = this.container.querySelector("#pickGloss");
     this.choicesMount = this.container.querySelector("#pickChoices");
     this.nextButton = this.container.querySelector("#pickNext");
     this.topicTitle.textContent = this.context.topic.name;
@@ -112,6 +117,8 @@ export class WordPickGame extends GameInterface {
     this.wrongRecorded = false;
 
     this.questionValue.textContent = this.currentQuestion.source;
+    this.glossHint.hidden = true;
+    this.glossValue.textContent = "";
     setDirection(this.questionValue, this.currentQuestion.source);
     this.progressValue.textContent = `${this.completedCount} / ${this.questions.length}`;
     this.nextButton.disabled = false;
@@ -136,6 +143,43 @@ export class WordPickGame extends GameInterface {
     });
   }
 
+  showGlosses(answer) {
+    const question = this.currentQuestion.source;
+    const words = getWordPickGlosses(question, this.context.lang);
+    if (!words) return;
+
+    const sentence = document.createElement("span");
+    const wordButtons = [];
+    for (const token of question.replace("___", answer).split(/([\p{L}\p{M}]+)/u)) {
+      const translation = words.get(token);
+      if (!translation) {
+        sentence.append(token);
+        continue;
+      }
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "word-pick-gloss-word";
+      button.textContent = token;
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-controls", "pickGloss");
+      button.addEventListener("click", () => {
+        wordButtons.forEach((wordButton) => {
+          wordButton.setAttribute("aria-pressed", String(wordButton === button));
+        });
+        this.glossValue.textContent = translation;
+      });
+      wordButtons.push(button);
+      sentence.append(button);
+    }
+
+    if (wordButtons.length > 0) {
+      this.glossValue.lang = this.context.lang.split("-")[1];
+      this.questionValue.replaceChildren(sentence);
+      this.glossHint.hidden = false;
+    }
+  }
+
   selectChoice(choice, button) {
     if (this.solved) {
       return;
@@ -151,6 +195,7 @@ export class WordPickGame extends GameInterface {
       });
       this.nextButton.classList.remove("button-peach");
       this.nextButton.classList.add("button-success");
+      this.showGlosses(choice);
       this.engine.recordCorrect(this.currentQuestion.id);
       return;
     }
