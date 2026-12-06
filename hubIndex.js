@@ -646,13 +646,15 @@ window.HUB_INDEX = {
           "At the Market.csv",
           "Closing.csv",
           "Cooking.csv",
-          "Morning Routine.csv"
+          "Morning Routine.csv",
+          "Shemesh 1.csv"
         ],
         "he-pl": [
           "At the Market.csv",
           "Closing.csv",
           "Cooking.csv",
-          "Morning Routine.csv"
+          "Morning Routine.csv",
+          "Shemesh 1.csv"
         ]
       },
       "fileFolders": {
@@ -666,13 +668,15 @@ window.HUB_INDEX = {
           "At the Market.csv": "Word Pick",
           "Closing.csv": "Word Pick",
           "Cooking.csv": "Word Pick",
-          "Morning Routine.csv": "Word Pick"
+          "Morning Routine.csv": "Word Pick",
+          "Shemesh 1.csv": "Word Pick"
         },
         "he-pl": {
           "At the Market.csv": "Word Pick",
           "Closing.csv": "Word Pick",
           "Cooking.csv": "Word Pick",
-          "Morning Routine.csv": "Word Pick"
+          "Morning Routine.csv": "Word Pick",
+          "Shemesh 1.csv": "Word Pick"
         }
       },
       "topicTitles": {
@@ -692,13 +696,15 @@ window.HUB_INDEX = {
           "At the Market.csv": "At the Market",
           "Closing.csv": "Closing",
           "Cooking.csv": "Cooking",
-          "Morning Routine.csv": "Morning Routine"
+          "Morning Routine.csv": "Morning Routine",
+          "Shemesh 1.csv": "Shemesh 1"
         },
         "he-pl": {
           "At the Market.csv": "At the Market",
           "Closing.csv": "Closing",
           "Cooking.csv": "Cooking",
-          "Morning Routine.csv": "Morning Routine"
+          "Morning Routine.csv": "Morning Routine",
+          "Shemesh 1.csv": "Shemesh 1"
         }
       },
       "wordMatchCounts": {
@@ -712,13 +718,15 @@ window.HUB_INDEX = {
           "At the Market.csv": 0,
           "Closing.csv": 0,
           "Cooking.csv": 0,
-          "Morning Routine.csv": 0
+          "Morning Routine.csv": 0,
+          "Shemesh 1.csv": 0
         },
         "he-pl": {
           "At the Market.csv": 0,
           "Closing.csv": 0,
           "Cooking.csv": 0,
-          "Morning Routine.csv": 0
+          "Morning Routine.csv": 0,
+          "Shemesh 1.csv": 0
         }
       }
     },
