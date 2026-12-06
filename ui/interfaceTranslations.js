@@ -149,6 +149,7 @@ export const interfaceTranslations = {
   "Copy failed": ["ההעתקה נכשלה", "Kopiowanie nie powiodło się"],
   "Copy the prompt and paste it directly into the AI tool.": ["העתיקו את ההנחיה והדביקו אותה בכלי ה־AI.", "Skopiuj polecenie i wklej je do narzędzia AI."],
   "Copy the prompt, paste it directly into the AI tool, and add your source there.": ["העתיקו את ההנחיה לכלי ה־AI והוסיפו שם את חומר המקור.", "Wklej polecenie do narzędzia AI i dodaj tam materiał źródłowy."],
+  "Download the CSV from the AI tool, then use Library → Import list.": ["הורידו את קובץ ה־CSV מכלי ה־AI, ואז בחרו בספרייה באפשרות ״ייבוא רשימה״.", "Pobierz plik CSV z narzędzia AI, a następnie wybierz w bibliotece opcję „Importuj listę”."],
   "Choose a language pair.": ["בחרו צמד שפות.", "Wybierz parę języków."],
   "Choose a game.": ["בחרו משחק.", "Wybierz grę."],
   "Choose a list or topic.": ["בחרו רשימה או נושא.", "Wybierz listę lub temat."],

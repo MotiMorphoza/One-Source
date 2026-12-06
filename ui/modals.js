@@ -284,6 +284,8 @@ function sanitizeFileBaseName(value) {
     .replace(/[<>:"/\\|?*\u0000-\u001F]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
+    .replace(/[. ]+$/g, "")
+    .replace(/(?:\.(?:csv|txt))+$/i, "")
     .replace(/[. ]+$/g, "");
 
   return sanitized || "learning-list";
@@ -345,9 +347,12 @@ function createSelectControl(options, selectedValue) {
 }
 
 function buildAiPromptText(state) {
+  const fileName = `${state.fileName}.csv`;
   const lines = [
-    "Create a plain-text learning file for a language-learning app.",
-    `The result must be ready to save as "${state.fileName}.txt".`,
+    `Create an actual UTF-8 CSV file named "${fileName}" for import into ONE SOURCE.`,
+    "- Use your file creation tools to write the file, then attach it or provide a direct download link to the file you created.",
+    "- A list of words, pasted CSV text, or a code block in chat does not fulfill this request.",
+    "- If file creation or attachment is unavailable, say so clearly.",
     "",
     `Source type: ${state.sourceTypeLabel}`,
     `Learning language: ${state.learningLanguage}`,
@@ -426,27 +431,19 @@ function buildAiPromptText(state) {
 
   lines.push(
     "",
-    "Output rules:",
-    "- Return plain text only.",
-    "- No title.",
-    "- No header.",
-    "- No explanations.",
-    "- No notes.",
-    "- No numbering.",
-    "- No bullets.",
-    "- No blank lines.",
-    "- Each line must be actual game content, not labels, metadata, or examples.",
-    "- In each line, put the learning-language content first and the user-language content second.",
-    "- Separate the two fields with exactly one vertical bar.",
-    "- Use exactly one | per line.",
-    "- Never use | inside content.",
-    "- If | would appear inside content, replace it with -.",
+    "CSV file rules:",
+    "- Encode the file in UTF-8 without a byte order mark (BOM).",
+    "- Write one record per physical line, with exactly two non-empty columns.",
+    "- Put the learning-language content first and its user-language translation second.",
+    '- Enclose both fields in double quotes and separate them with a comma: "learning content","translation".',
+    '- Escape a double quote inside a field by writing it twice. Commas inside quoted fields are allowed.',
+    "- Replace any line breaks within a field with a space.",
+    "- Include only learning records: no title, header, notes, numbering, bullets, or blank lines.",
     `- Use only this output type: ${state.outputType}.`,
     "- Quantity means total rows.",
     "- Keep the content natural, useful, and ready for study.",
     "- Use natural translation in the user language, not overly literal translation.",
     "- You may add a very short literal hint in parentheses only if it clearly improves understanding.",
-    "- Do not add explanations.",
     "- Keep the difficulty aligned with the selected level.",
     "- Do not output duplicate rows.",
   );
@@ -458,13 +455,11 @@ function buildAiPromptText(state) {
   lines.push(
     "",
     "Before finalizing, silently verify:",
-    `- exactly ${state.quantity} rows`,
-    "- exactly one | per line",
-    "- no extra | inside content",
-    "- no blank lines",
-    "- no text outside the rows",
+    `- the file is named "${fileName}" and has exactly ${state.quantity} data rows`,
+    "- every row parses as exactly two non-empty CSV fields",
+    "- the file contains no header, blank lines, or extraneous text",
     "",
-    "Now generate the output.",
+    "Now create the file and give me the attachment or download link.",
   );
 
   return lines.join("\n");
@@ -594,6 +589,7 @@ function createAiPromptGenerator(defaults = {}) {
 
   const formatRuleNote = document.createElement("p");
   formatRuleNote.className = "app-modal__generator-note";
+  formatRuleNote.textContent = t("Download the CSV from the AI tool, then use Library → Import list.");
   generator.appendChild(formatRuleNote);
 
   const promptLabel = document.createElement("h4");
@@ -655,7 +651,6 @@ function createAiPromptGenerator(defaults = {}) {
     manualSourceNote.textContent = sourceType === "free-text"
       ? t("Copy the prompt and paste it directly into the AI tool.")
       : t("Copy the prompt, paste it directly into the AI tool, and add your source there.");
-    formatRuleNote.hidden = true;
 
     const isValid = Boolean(
       learningLanguage
