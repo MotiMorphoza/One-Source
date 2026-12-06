@@ -835,11 +835,17 @@ class HubManager {
     );
 
     this.router.navigate("game");
-    if (gameId === "flashcards" && this.isMobileViewport()) {
+    if (this.isMobileViewport()) {
       const game = this.activeGame;
       window.requestAnimationFrame(() => {
         if (this.activeGame === game && this.router.currentScreen === "game") {
-          this.dom.gameMount.scrollIntoView({ block: "end", inline: "nearest", behavior: "instant" });
+          const board = gameId === "wordmatch" ? this.dom.gameMount.querySelector("#matchBoard") : null;
+          const target = board || this.dom.gameMount;
+          target.scrollIntoView({
+            block: board ? "start" : "end",
+            inline: "nearest",
+            behavior: "instant",
+          });
         }
       });
     }
