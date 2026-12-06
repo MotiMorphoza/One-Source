@@ -583,22 +583,11 @@ class HubManager {
   }
 
   renderQuickPractice() {
-    const last = Storage.getPreference("lastPractice");
-    const topic = last?.lang === this.selectedLang
-      ? flattenTopicTree(HubAdapter.buildTree(last.lang, {
-        gameId: last.gameId,
-        sourceScope: last.source === "hub" ? "hub" : "local",
-        preferManagedCopies: false,
-      })).find((entry) => last.source === "hub" ? entry.path === last.path : entry.id === last.id)
-      : null;
     const review = this.selectedLang ? HubAdapter.getHardListTopics(this.selectedLang) : [];
-    const recentButton = document.querySelector("#repeatPracticeButton");
     const reviewButton = document.querySelector("#reviewMistakesButton");
-    recentButton.hidden = !topic;
-    recentButton.onclick = topic ? () => this.startLibraryTopic(topic, last.gameId) : null;
     reviewButton.hidden = !review.length;
     reviewButton.onclick = review.length ? () => this.startLibraryTopic(review[0], "flashcards") : null;
-    recentButton.parentElement.hidden = !topic && !review.length;
+    reviewButton.parentElement.hidden = !review.length;
   }
 
   resetHomeGameSelection() {
@@ -870,10 +859,6 @@ class HubManager {
       engine,
     );
 
-    if (topicMeta.source !== "hard-list") {
-      const { id, lang, path, source } = topicMeta;
-      Storage.setPreference("lastPractice", { id, lang, path, source, gameId });
-    }
     this.router.navigate("game");
     if (this.isMobileViewport()) {
       const game = this.activeGame;

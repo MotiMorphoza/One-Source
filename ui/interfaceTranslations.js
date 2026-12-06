@@ -16,7 +16,6 @@ export const interfaceTranslations = {
   "After import": ["אחרי הייבוא", "Po imporcie"],
   "Start practice": ["התחלת תרגול", "Rozpocznij ćwiczenie"],
   "Open in editor": ["פתיחה בעורך", "Otwórz w edytorze"],
-  "Practice the last list again": ["תרגול נוסף של הרשימה האחרונה", "Ćwicz ponownie ostatnią listę"],
   "Review mistakes": ["חזרה על טעויות", "Powtórka błędów"],
   "{count} rows. First row: {source} → {target}": ["{count} שורות. שורה ראשונה: {source} ← {target}", "Liczba wierszy: {count}. Pierwszy: {source} → {target}"],
   "Every Missing Word question needs a blank, an answer, and at least one wrong choice.": ["בכל שאלה ב״מילה החסרה״ צריך להשאיר מקום ריק, לציין תשובה נכונה ולהוסיף לפחות תשובה שגויה אחת.", "Każde pytanie w grze „Brakujące słowo” wymaga luki, odpowiedzi i co najmniej jednej błędnej opcji."],
