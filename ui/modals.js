@@ -839,7 +839,7 @@ function createAboutModal(options, onImport) {
     },
     {
       id: "about-install-app",
-      title: "Install as App",
+      title: "App",
       items: [
         "Chrome desktop: Menu -> Cast, save, and share -> Install page as app, or click the Install icon in the address bar.",
         "Chrome Android: Menu -> Add to home screen -> Install.",
