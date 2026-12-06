@@ -777,18 +777,6 @@ export const Storage = {
     return { moved: legacyOrigins.length, failed: false };
   },
 
-  getHiddenOrigins() {
-    return getHiddenLibraryHubOrigins();
-  },
-
-  isOriginHidden(originPath) {
-    return this.isLibraryOriginHidden(originPath);
-  },
-
-  getHiddenLibraryHubOrigins() {
-    return getHiddenLibraryHubOrigins();
-  },
-
   isLibraryOriginHidden(originPath) {
     if (!originPath) {
       return false;
@@ -807,41 +795,6 @@ export const Storage = {
       ...getHiddenLibraryHubOrigins(),
       ...getOriginPathVariants(originPath),
     ]);
-  },
-
-  unhideLibraryOrigin(originPath) {
-    if (!originPath) {
-      return false;
-    }
-
-    const variants = getOriginPathVariants(originPath);
-    return setHiddenLibraryHubOrigins(
-      getHiddenLibraryHubOrigins().filter((entry) => !variants.includes(entry)),
-    );
-  },
-
-  hideOrigin(originPath) {
-    return this.hideLibraryOrigin(originPath);
-  },
-
-  unhideOrigin(originPath) {
-    return this.unhideLibraryOrigin(originPath);
-  },
-
-  getImportedTopics() {
-    return this.getLibraryTopics();
-  },
-
-  saveImportedTopic(topicMeta, rows) {
-    return this.saveLibraryTopic(topicMeta, rows);
-  },
-
-  getImportedTopic(topicId) {
-    return this.getLibraryTopic(topicId);
-  },
-
-  removeImportedTopic(topicId) {
-    return this.removeLibraryTopic(topicId);
   },
 
   saveGameSession(game, topicMeta, stats) {
@@ -1155,6 +1108,59 @@ export const Storage = {
         localStorage.removeItem(key);
       }
     });
+  },
+
+  createBackup() {
+    const prefix = `${PREFIX}_${VERSION}_`;
+    const entries = Object.keys(localStorage)
+      .filter((key) => key.startsWith(prefix))
+      .map((key) => [key, localStorage.getItem(key)]);
+    return { format: "one-source-backup", version: VERSION, entries };
+  },
+
+  validateBackup(backup) {
+    const prefix = `${PREFIX}_${VERSION}_`;
+    if (backup?.format !== "one-source-backup" || backup.version !== VERSION
+      || !Array.isArray(backup.entries)) return false;
+
+    const seen = new Set();
+    try {
+      return backup.entries.every((entry) => {
+        if (!Array.isArray(entry) || entry.length !== 2) return false;
+        const [key, value] = entry;
+        if (typeof key !== "string" || !key.startsWith(prefix)
+          || typeof value !== "string" || seen.has(key)) return false;
+        if (key === `${prefix}interfaceLanguage`) {
+          if (!["en", "he", "pl"].includes(value)) return false;
+          seen.add(key);
+          return true;
+        }
+        const parsed = JSON.parse(value);
+        if ((key === LIBRARY_KEY || key === LOCAL_LANGUAGE_PAIRS_KEY) && !Array.isArray(parsed)) return false;
+        seen.add(key);
+        return true;
+      });
+    } catch {
+      return false;
+    }
+  },
+
+  restoreBackup(backup) {
+    if (!this.validateBackup(backup)) return false;
+    const original = this.createBackup();
+    const replacement = new Map(backup.entries);
+    const originals = new Map(original.entries);
+    try {
+      for (const [key] of originals) {
+        if (!replacement.has(key)) localStorage.removeItem(key);
+      }
+      for (const [key, value] of replacement) localStorage.setItem(key, value);
+      return true;
+    } catch {
+      for (const [key] of replacement) localStorage.removeItem(key);
+      for (const [key, value] of originals) localStorage.setItem(key, value);
+      return false;
+    }
   },
 
   getUsage() {

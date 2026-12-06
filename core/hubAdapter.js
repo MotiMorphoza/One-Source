@@ -1,6 +1,6 @@
 import { Storage } from "./storage.js";
 import { parseCsv } from "../utils/csv.js";
-import { isWordMatchPair, MIN_WORD_MATCH_PAIRS, normalizeWhitespace } from "../utils/text.js";
+import { isMissingWordQuestion, isWordMatchPair, MIN_WORD_MATCH_PAIRS, normalizeWhitespace } from "../utils/text.js";
 
 const ROOT_TITLE = "Choose a topic";
 const DEFAULT_LOCAL_TOPIC = "grammer";
@@ -352,7 +352,9 @@ export const HubAdapter = {
         const allowedGames = availableGames(
           inferAllowedGames(category, topic),
           () => topic.rows.filter(isWordMatchPair).length,
-        );
+        ).filter((game) => game !== "wordpick" || (
+          topic.rows.length > 0 && topic.rows.every(isMissingWordQuestion)
+        ));
 
         if (normalizedTopicFilter && normalizedTopicName !== normalizedTopicFilter) {
           return;
@@ -520,6 +522,16 @@ export const HubAdapter = {
     }
   },
 
+  async refreshCachedTopic(topic) {
+    if (!topic.originPath) return topic;
+    try {
+      const rows = await this.loadTopic({ source: "hub", path: topic.originPath });
+      return this.ensureLocalTopic(topic, rows) || Storage.getLibraryTopic(topic.id) || topic;
+    } catch {
+      return Storage.getLibraryTopic(topic.id) || topic;
+    }
+  },
+
   ensureLocalTopic(topicMeta, rows, options = {}) {
     const existingByOrigin =
       topicMeta.originPath || topicMeta.path
@@ -527,7 +539,17 @@ export const HubAdapter = {
         : null;
 
     if (existingByOrigin) {
-      return existingByOrigin;
+      if (existingByOrigin.source !== "hub-cache") return existingByOrigin;
+      const unchanged = existingByOrigin.rows.length === rows.length
+        && rows.every((row, index) => {
+          const old = existingByOrigin.rows[index];
+          return row.source === old.source && row.target === old.target
+            && JSON.stringify(row.variants || []) === JSON.stringify(old.variants || []);
+        });
+      if (unchanged) return existingByOrigin;
+      return Storage.saveLibraryTopic(existingByOrigin, rows)
+        ? Storage.getLibraryTopic(existingByOrigin.id)
+        : null;
     }
 
     const topicName = resolveTopicName(topicMeta);

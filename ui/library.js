@@ -1,3 +1,4 @@
+import { formatTopicName } from "./accordion.js";
 import { t } from "./interfaceLanguage.js";
 import { resolveLanguageLabel } from "../core/languagePairs.js";
 
@@ -76,7 +77,7 @@ export function renderLibraryTopics(mount, options = {}) {
     const topicName = document.createElement("span");
     topicName.className = "library-path__topic";
     topicName.dir = "auto";
-    topicName.textContent = topic.topicName || topic.originMeta?.topic || "";
+    topicName.textContent = formatTopicName(topic.topicName || topic.originMeta?.topic || "");
 
     const name = document.createElement("span");
     name.className = "library-topic-card__name library-path__name";

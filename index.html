@@ -69,6 +69,11 @@
             <select id="languageSelect"></select>
           </section>
 
+          <div class="button-row" hidden>
+            <button type="button" class="button button-primary" id="repeatPracticeButton" hidden data-ui-text>Practice the last list again</button>
+            <button type="button" class="button button-secondary" id="reviewMistakesButton" hidden data-ui-text>Review mistakes</button>
+          </div>
+
           <section class="panel" id="gameChoicePanel">
             <div class="section-header">
               <div>
@@ -177,6 +182,11 @@
                 </div>
               </div>
 
+              <div class="button-row">
+                <button type="button" class="button button-ghost" id="downloadBackupButton" data-ui-text>Download backup</button>
+                <button type="button" class="button button-ghost" id="restoreBackupButton" data-ui-text>Restore backup</button>
+              </div>
+              <input type="file" id="restoreBackupInput" accept=".json,application/json" hidden />
               <div id="libraryTopicsMount" class="library-topics"></div>
             </section>
           </div>

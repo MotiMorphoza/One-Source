@@ -12,7 +12,9 @@ function createField(field, index) {
   }
 
   const isMultiline = field.multiline === true;
-  const control = document.createElement(isMultiline ? "textarea" : "input");
+  const control = field.options
+    ? createSelectControl(field.options, field.value || "")
+    : document.createElement(isMultiline ? "textarea" : "input");
   control.className = "app-modal__input";
   control.name = field.id || `field-${index}`;
   control.placeholder = t(field.placeholder || "");
@@ -20,9 +22,9 @@ function createField(field, index) {
   control.dir = "auto";
   control.autocomplete = field.autocomplete || "off";
 
-  if (!isMultiline) {
+  if (!field.options && !isMultiline) {
     control.type = field.type || "text";
-  } else {
+  } else if (isMultiline) {
     control.rows = field.rows || 4;
   }
 

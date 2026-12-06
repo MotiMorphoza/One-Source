@@ -1,4 +1,14 @@
 import { t } from "./interfaceLanguage.js";
+const TOPIC_LABELS = new Map([
+  ["vocabulary", "Vocabulary"], ["grammer", "Grammar"], ["misc", "Miscellaneous"],
+  ["daily", "Daily use"], ["kitchen", "Kitchen"], ["sentences", "Sentences"],
+  ["word pick", "Missing Word"], ["lessons", "Lessons"], ["hard", "Review mistakes"],
+]);
+
+export function formatTopicName(name) {
+  return TOPIC_LABELS.has(name) ? t(TOPIC_LABELS.get(name)) : name;
+}
+
 export function renderAccordionTree(tree, options = {}) {
   const {
     onSelect = () => {},
@@ -36,8 +46,9 @@ export function renderAccordionTree(tree, options = {}) {
     header.type = "button";
     header.className = "accordion__header";
     header.textContent = t(branchName);
+    header.setAttribute("aria-expanded", String(accordion.classList.contains("open")));
     header.addEventListener("click", () => {
-      accordion.classList.toggle("open");
+      header.setAttribute("aria-expanded", String(accordion.classList.toggle("open")));
     });
 
     const content = document.createElement("div");
@@ -50,7 +61,7 @@ export function renderAccordionTree(tree, options = {}) {
       const title = document.createElement("div");
       title.className = "accordion__group-title";
       title.textContent =
-        tree[branchName][groupName][0]?.topicLabel || groupName;
+        tree[branchName][groupName][0]?.topicLabel || formatTopicName(groupName);
       group.appendChild(title);
 
       tree[branchName][groupName].forEach((fileMeta) => {

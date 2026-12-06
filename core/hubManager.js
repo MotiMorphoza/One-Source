@@ -22,12 +22,12 @@ import { FlashCardsGame } from "../games/flashcards.js";
 import { WordMatchGame } from "../games/wordmatch.js";
 import { WordPuzzleGame } from "../games/wordpuzzle.js";
 import { WordPickGame } from "../games/wordpick.js";
-import { renderAccordionTree } from "../ui/accordion.js";
+import { formatTopicName, renderAccordionTree } from "../ui/accordion.js";
 import { renderLibraryRows, renderLibraryTopics } from "../ui/library.js";
 import { Modal } from "../ui/modals.js";
 import { renderStats } from "../ui/stats.js";
 import { parseCsv } from "../utils/csv.js";
-import { isWordMatchPair, MIN_WORD_MATCH_PAIRS, normalizeWhitespace } from "../utils/text.js";
+import { isMissingWordQuestion, isWordMatchPair, MIN_WORD_MATCH_PAIRS, normalizeWhitespace } from "../utils/text.js";
 
 const GAME_REGISTRY = {
   flashcards: FlashCardsGame,
@@ -158,9 +158,7 @@ class HubManager {
     this.selectedGame = null;
     this.selectedTopic = null;
     this.editingTopicId = null;
-    this.importContext = null;
     this.librarySearchTimer = null;
-    this.forceCollapsedTopicTree = false;
     this.openTopicRoot = "";
     this.homeTopicLaunchInFlight = false;
   }
@@ -174,13 +172,15 @@ class HubManager {
       console.warn("Legacy hidden HUB origins could not be migrated.");
     }
     HubAdapter.init();
-    this.populateLanguages();
-    this.populateLibraryLanguages();
+    this.populateLanguages(Storage.getPreference("studyLanguagePair", ""));
+    this.selectedLang = this.dom.languageSelect.value || null;
+    this.populateLibraryLanguages(this.selectedLang);
     this.populateLibraryTopicOptions();
     this.bindUi();
     this.bindAppEvents();
     this.router.navigate("home", { record: false });
     this.renderLibraryTopicList();
+    this.renderQuickPractice();
     this.registerServiceWorker();
     document.body.classList.remove("app-booting");
   }
@@ -263,6 +263,41 @@ class HubManager {
       });
     });
 
+    const backupInput = document.querySelector("#restoreBackupInput");
+    document.querySelector("#downloadBackupButton").addEventListener("click", () => {
+      try {
+        const url = URL.createObjectURL(new Blob([JSON.stringify(Storage.createBackup())], { type: "application/json" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "one-source-backup.json";
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      } catch {
+        Modal.error("Could not create the backup.");
+      }
+    });
+    document.querySelector("#restoreBackupButton").addEventListener("click", () => backupInput.click());
+    backupInput.addEventListener("change", async () => {
+      const file = backupInput.files?.[0];
+      backupInput.value = "";
+      if (!file) return;
+      try {
+        const backup = JSON.parse(await file.text());
+        if (!Storage.validateBackup(backup)) {
+          Modal.error("This is not a valid ONE SOURCE backup.");
+          return;
+        }
+        if (!await Modal.confirm("Restore this backup and replace the lists, progress and settings on this device?")) return;
+        if (!Storage.restoreBackup(backup)) {
+          Modal.error("Could not restore the backup.");
+          return;
+        }
+        window.location.reload();
+      } catch {
+        Modal.error("Could not restore the backup.");
+      }
+    });
+
     this.dom.changeGameButton.addEventListener("click", () => {
       this.resetHomeGameSelection();
     });
@@ -287,11 +322,7 @@ class HubManager {
       });
       if (action === "import") {
         this.showLibrary(activeLanguageId || this.dom.libraryLangSelect.value);
-        if (this.dom.libraryLangSelect.value) {
-          this.dom.libraryTopicSelect.focus();
-        } else {
-          this.dom.libraryLangSelect.focus();
-        }
+        this.triggerLibraryImport();
       }
     });
 
@@ -465,7 +496,7 @@ class HubManager {
   populateLibraryTopicOptions() {
     const options = HubAdapter.getTopicSuggestions().map((topicName) => ({
       id: `topic:${topicName}`,
-      title: topicName,
+      title: formatTopicName(topicName),
     }));
     options.push({ id: "new", title: "Create new topic" });
     populateSelectOptions(
@@ -546,7 +577,28 @@ class HubManager {
 
   handleLanguageChange(lang) {
     this.selectedLang = lang || null;
+    if (lang) Storage.setPreference("studyLanguagePair", lang);
     this.resetHomeGameSelection();
+    this.renderQuickPractice();
+  }
+
+  renderQuickPractice() {
+    const last = Storage.getPreference("lastPractice");
+    const topic = last?.lang === this.selectedLang
+      ? flattenTopicTree(HubAdapter.buildTree(last.lang, {
+        gameId: last.gameId,
+        sourceScope: last.source === "hub" ? "hub" : "local",
+        preferManagedCopies: false,
+      })).find((entry) => last.source === "hub" ? entry.path === last.path : entry.id === last.id)
+      : null;
+    const review = this.selectedLang ? HubAdapter.getHardListTopics(this.selectedLang) : [];
+    const recentButton = document.querySelector("#repeatPracticeButton");
+    const reviewButton = document.querySelector("#reviewMistakesButton");
+    recentButton.hidden = !topic;
+    recentButton.onclick = topic ? () => this.startLibraryTopic(topic, last.gameId) : null;
+    reviewButton.hidden = !review.length;
+    reviewButton.onclick = review.length ? () => this.startLibraryTopic(review[0], "flashcards") : null;
+    recentButton.parentElement.hidden = !topic && !review.length;
   }
 
   resetHomeGameSelection() {
@@ -572,7 +624,6 @@ class HubManager {
     this.selectedGame = gameId;
     this.selectedTopic = null;
     this.openTopicRoot = "";
-    this.forceCollapsedTopicTree = true;
     this.setHomeTopicIdleState();
     this.dom.gameChoicePanel.classList.add("has-selected-game");
     this.dom.changeGameButton.hidden = false;
@@ -637,7 +688,6 @@ class HubManager {
         onSelect: (fileMeta, branchName) => this.handleHomeTopicSelection(fileMeta, branchName),
       }),
     );
-    this.forceCollapsedTopicTree = false;
   }
 
   async handleHomeTopicSelection(fileMeta, branchName) {
@@ -663,26 +713,6 @@ class HubManager {
       this.renderTopicTree();
     } finally {
       this.homeTopicLaunchInFlight = false;
-    }
-  }
-
-  async startSelectedTopic() {
-    if (!this.selectedGame || !this.selectedTopic) {
-      Modal.alert("Select both a game and a topic.");
-      return;
-    }
-
-    this.setHomeTopicLoadingState();
-
-    try {
-      const result = await this.launchGame(this.selectedGame, this.selectedTopic);
-      if (result?.redirected) {
-        return;
-      }
-      this.setHomeTopicReadyState();
-    } catch (error) {
-      Modal.error(t("Could not start the session: {error}", { error: error.message }));
-      this.setHomeTopicReadyState();
     }
   }
 
@@ -755,7 +785,9 @@ class HubManager {
       };
     }
 
-    const data = await HubAdapter.loadTopic(topicMeta);
+    const data = topicMeta.source === "hub-cache"
+      ? (await HubAdapter.refreshCachedTopic(topicMeta)).rows
+      : await HubAdapter.loadTopic(topicMeta);
     return { topicMeta, data };
   }
 
@@ -802,6 +834,11 @@ class HubManager {
       return false;
     }
 
+    if (gameId === "wordpick" && !playableData.every(isMissingWordQuestion)) {
+      Modal.alert("Every Missing Word question needs a blank, an answer, and at least one wrong choice.");
+      return false;
+    }
+
     const GameModule = GAME_REGISTRY[gameId];
     if (!GameModule) {
       throw new Error(`Unknown game "${gameId}"`);
@@ -833,6 +870,10 @@ class HubManager {
       engine,
     );
 
+    if (topicMeta.source !== "hard-list") {
+      const { id, lang, path, source } = topicMeta;
+      Storage.setPreference("lastPractice", { id, lang, path, source, gameId });
+    }
     this.router.navigate("game");
     if (this.isMobileViewport()) {
       const game = this.activeGame;
@@ -852,72 +893,62 @@ class HubManager {
   }
 
   triggerLibraryImport() {
-    const lang = this.dom.libraryLangSelect.value;
-    const topicName = this.getSelectedLibraryTopicName();
-
-    if (!lang) {
-      Modal.alert("Choose a language pair for the local library import.");
-      return;
-    }
-
-    if (isCreateNewLanguagePairValue(lang)) {
-      Modal.alert("Create the new language pair through Create list before importing into it.");
-      return;
-    }
-
-    if (!topicName) {
-      Modal.alert("Type or choose a topic for the library import.");
-      return;
-    }
-    const category = getCategoryForTopic(topicName);
-
-    this.importContext = {
-      lang,
-      topicName,
-      listName: normalizeWhitespace(this.dom.libraryTopicNameInput.value),
-      category,
-      allowedGames: getAllowedGamesForTopic(topicName),
-      autoLaunch: false,
-    };
-
     this.dom.importFileInput.click();
   }
 
   async handleImportedFile(file) {
-    if (!file) {
-      return;
-    }
-
-    const context = this.importContext;
-    this.importContext = null;
-
-    if (!context?.lang || !context?.topicName) {
-      Modal.alert("The import target is missing. Choose a language and topic first.");
-      return;
-    }
+    if (!file) return;
 
     try {
-      const text = await file.text();
-      const data = parseCsv(text, `import-${file.name}`);
+      const data = parseCsv(await file.text(), `import-${file.name}`);
+      if (!data.length) throw new Error(t("The selected file does not contain usable rows."));
 
-      if (!data.length) {
-        throw new Error("The selected file does not contain usable rows.");
-      }
+      const pairs = getAvailableLanguagePairs();
+      const topics = HubAdapter.getTopicSuggestions();
+      const fileBaseName = file.name.replace(/\.[^./]+$/, "").trim();
+      const missingWord = data.every(isMissingWordQuestion);
+      const defaultTopic = this.getSelectedLibraryTopicName()
+        || (missingWord ? "word pick" : "vocabulary");
+      const fields = await Modal.form({
+        title: "Import list",
+        message: t("{count} rows. First row: {source} → {target}", {
+          count: data.length,
+          source: data[0].source,
+          target: data[0].target,
+        }),
+        confirmLabel: "Import list",
+        fields: [
+          { id: "lang", label: "Language pair", value: pairs.some(({ id }) => id === this.dom.libraryLangSelect.value) ? this.dom.libraryLangSelect.value : this.selectedLang,
+            options: [{ value: "", label: "Choose a language pair" }, ...pairs.map(({ id, title }) => ({ value: id, label: title }))] },
+          { id: "topicName", label: "Topic", value: defaultTopic,
+            options: [...new Set([...topics, defaultTopic])].map((name) => ({ value: name, label: formatTopicName(name) })) },
+          { id: "name", label: "List name", value: normalizeWhitespace(this.dom.libraryTopicNameInput.value) || fileBaseName },
+          { id: "afterImport", label: "After import", value: "practice",
+            options: [{ value: "practice", label: "Start practice" }, { value: "edit", label: "Open in editor" }] },
+        ],
+        validate: ({ lang, topicName }) => {
+          if (!pairs.some((pair) => pair.id === lang)) return "Choose a language pair";
+          if (getAllowedGamesForTopic(topicName).includes("wordpick") && !missingWord) {
+            return "Every Missing Word question needs a blank, an answer, and at least one wrong choice.";
+          }
+          return null;
+        },
+      });
+      if (!fields) return;
 
-      const fileBaseName = file.name.replace(/\.[^/.]+$/, "").trim();
+      const { lang, topicName } = fields;
+      const category = getCategoryForTopic(topicName);
       const uniqueName = this.createUniqueTopicName(
-        context.listName || fileBaseName || "Imported file",
-        context.lang,
-        context.topicName,
+        normalizeWhitespace(fields.name) || fileBaseName || "Imported file", lang, topicName,
       );
       const topic = Storage.createLibraryTopic({
         name: uniqueName,
         fileName: file.name,
-        lang: context.lang,
-        topicName: context.topicName,
+        lang,
+        topicName,
         source: "import",
-        category: context.category,
-        allowedGames: context.allowedGames,
+        category,
+        allowedGames: getAllowedGamesForTopic(topicName),
         rows: data,
       });
 
@@ -932,29 +963,14 @@ class HubManager {
         throw new Error("The file could not be saved to the local library.");
       }
 
-      if (context.listName === normalizeWhitespace(this.dom.libraryTopicNameInput.value)) {
-        this.dom.libraryTopicNameInput.value = "";
-      }
+      this.dom.libraryTopicNameInput.value = "";
       this.renderLibraryTopicList();
       this.renderTopicTreeIfReady();
 
-      if (context.autoLaunch && context.launchGameId) {
-        this.selectedLang = topic.lang;
-        this.selectedGame = context.launchGameId;
-        this.selectedTopic = {
-          ...topic,
-          localId: topic.id,
-        };
-        this.dom.languageSelect.value = topic.lang;
-        this.dom.gameButtons.forEach((button) => {
-          button.classList.toggle("is-selected", button.dataset.game === context.launchGameId);
-        });
-        this.dom.gameChoicePanel.classList.add("has-selected-game");
-        this.dom.changeGameButton.hidden = false;
-        this.renderTopicTree();
-        if (await this.launchGameWithData(context.launchGameId, topic, topic.rows)) {
-          return;
-        }
+      if (fields.afterImport === "practice") {
+        const game = topic.allowedGames.includes("wordpick") ? "wordpick" : category === "sentences" ? "wordpuzzle" : "flashcards";
+        await this.startLibraryTopic(topic, game);
+        return;
       }
 
       this.editingTopicId = topic.id;
@@ -970,7 +986,7 @@ class HubManager {
     }
   }
 
-  showLibrary(selectedLanguage = this.dom.libraryLangSelect.value, options) {
+  showLibrary(selectedLanguage = this.selectedLang || this.dom.libraryLangSelect.value, options) {
     this.destroyActiveGame();
     this.populateLibraryLanguages(selectedLanguage);
     this.populateLibraryTopicOptions();
@@ -1172,6 +1188,8 @@ class HubManager {
     if (!removed) {
       return false;
     }
+
+    if (Storage.getPreference("studyLanguagePair") === lang) Storage.setPreference("studyLanguagePair", null);
 
     if (this.selectedLang === lang) {
       this.selectedLang = null;
@@ -1589,6 +1607,10 @@ class HubManager {
       return;
     }
 
+    if (topicMeta.source === "hub-cache") {
+      const cached = Storage.getLibraryTopic(topicMeta.id);
+      if (cached) await HubAdapter.refreshCachedTopic(cached);
+    }
     this.showLibraryEditor(topicMeta.id);
   }
 
@@ -1730,7 +1752,12 @@ class HubManager {
   showHome() {
     this.destroyActiveGame();
     this.router.navigate("home", { record: false });
-    this.forceCollapsedTopicTree = true;
+    const preferred = Storage.getPreference("studyLanguagePair");
+    if (preferred && preferred !== this.selectedLang) {
+      this.selectedLang = preferred;
+      this.resetHomeGameSelection();
+    }
+    this.renderQuickPractice();
     this.openTopicRoot = "";
 
     if (this.selectedLang) {

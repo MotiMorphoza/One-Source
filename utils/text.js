@@ -44,3 +44,10 @@ export function escapeHtml(text) {
     return map[character];
   });
 }
+
+export function isMissingWordQuestion({ source, target, variants }) {
+  const answers = new Set(String(target || "").split(";").map(normalizeWhitespace).filter(Boolean));
+  return /_{2,}/.test(source)
+    && answers.size > 0
+    && (variants || []).some((choice) => normalizeWhitespace(choice) && !answers.has(normalizeWhitespace(choice)));
+}
