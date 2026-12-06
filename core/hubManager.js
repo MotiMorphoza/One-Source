@@ -848,6 +848,7 @@ class HubManager {
     this.importContext = {
       lang,
       topicName,
+      listName: normalizeWhitespace(this.dom.libraryTopicNameInput.value),
       category,
       allowedGames: getAllowedGamesForTopic(topicName),
       autoLaunch: false,
@@ -877,9 +878,9 @@ class HubManager {
         throw new Error("The selected file does not contain usable rows.");
       }
 
-      const baseName = file.name.replace(/\.[^/.]+$/, "").trim() || "Imported file";
+      const fileBaseName = file.name.replace(/\.[^/.]+$/, "").trim();
       const uniqueName = this.createUniqueTopicName(
-        baseName,
+        context.listName || fileBaseName || "Imported file",
         context.lang,
         context.topicName,
       );
@@ -905,6 +906,9 @@ class HubManager {
         throw new Error("The file could not be saved to the local library.");
       }
 
+      if (context.listName === normalizeWhitespace(this.dom.libraryTopicNameInput.value)) {
+        this.dom.libraryTopicNameInput.value = "";
+      }
       this.renderLibraryTopicList();
       this.renderTopicTreeIfReady();
 
