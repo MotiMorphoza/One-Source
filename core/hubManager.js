@@ -835,6 +835,14 @@ class HubManager {
     );
 
     this.router.navigate("game");
+    if (gameId === "flashcards" && this.isMobileViewport()) {
+      const game = this.activeGame;
+      window.requestAnimationFrame(() => {
+        if (this.activeGame === game && this.router.currentScreen === "game") {
+          this.dom.gameMount.scrollIntoView({ block: "end", inline: "nearest", behavior: "instant" });
+        }
+      });
+    }
   }
 
   triggerLibraryImport() {
