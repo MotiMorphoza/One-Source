@@ -640,6 +640,11 @@ select optgroup {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
+.flash-card > span {
+  min-inline-size: 0;
+  max-inline-size: min(77vw, 100%);
+}
+
 .button-row {
   display: flex;
   flex-wrap: wrap;

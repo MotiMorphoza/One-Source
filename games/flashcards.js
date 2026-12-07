@@ -155,6 +155,18 @@ export class FlashCardsGame extends GameInterface {
     };
 
     this.cardButton.addEventListener("click", this.handleFlip);
+    this.handleResize = () => this.fitCardText();
+    window.addEventListener("resize", this.handleResize);
+    // The game screen is hidden until after initialization. Fit once the card has a width.
+    let previousWidth = 0;
+    this.cardResizeObserver = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect;
+      if (width !== previousWidth) {
+        previousWidth = width;
+        this.fitCardText();
+      }
+    });
+    this.cardResizeObserver.observe(this.cardButton);
     this.knownButton.addEventListener("click", this.handleKnown);
     this.unknownButton.addEventListener("click", this.handleUnknown);
     this.shuffleButton.addEventListener("click", this.handleShuffle);
@@ -183,10 +195,44 @@ export class FlashCardsGame extends GameInterface {
 
     this.cardText.textContent = text;
     setDirection(this.cardText, text);
+    this.fitCardText();
     this.remainingValue.textContent = String(this.deck.length - this.currentIndex);
   }
 
+  fitCardText() {
+    if (!this.cardText.isConnected || !this.cardText.textContent || !this.cardButton.clientWidth) {
+      return;
+    }
+
+    const textStyle = this.cardText.style;
+    textStyle.removeProperty("font-size");
+    const minSize = parseFloat(getComputedStyle(this.cardText).fontSize);
+    const maxHeight = Math.max(minSize * 1.15, window.innerHeight * 0.32);
+    let low = minSize;
+    let high = Math.max(low, Math.floor(maxHeight / 1.15));
+
+    // Keep whole words together during fitting, then allow emergency wraps at the minimum size.
+    textStyle.overflowWrap = "normal";
+    while (high - low >= 1) {
+      const size = Math.ceil((low + high) / 2);
+      textStyle.fontSize = `${size}px`;
+
+      if (
+        this.cardText.scrollWidth <= this.cardText.clientWidth &&
+        this.cardText.getBoundingClientRect().height <= maxHeight
+      ) {
+        low = size;
+      } else {
+        high = size - 1;
+      }
+    }
+    textStyle.fontSize = `${low}px`;
+    textStyle.removeProperty("overflow-wrap");
+  }
+
   finishRound() {
+    this.cardResizeObserver.disconnect();
+    window.removeEventListener("resize", this.handleResize);
     const result = this.engine.end();
     const { stats, isBest, bestTime } = result;
 
@@ -213,6 +259,8 @@ export class FlashCardsGame extends GameInterface {
   }
 
   onDestroy() {
+    this.cardResizeObserver?.disconnect();
+    window.removeEventListener("resize", this.handleResize);
     this.cardButton?.removeEventListener("click", this.handleFlip);
     this.knownButton?.removeEventListener("click", this.handleKnown);
     this.unknownButton?.removeEventListener("click", this.handleUnknown);

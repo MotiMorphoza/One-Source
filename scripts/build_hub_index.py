@@ -224,11 +224,14 @@ def build_index():
                 entry["fileFolders"][lang_id][file_path.name] = topic_dir.name
                 entry["wordMatchCounts"][lang_id][file_path.name] = count_word_match_pairs(file_path)
                 stem = file_path.stem
-                entry["fileTitles"][lang_id][file_path.name] = (
-                    stem
-                    if lang_id in POLISH_LANGUAGE_IDS
-                    else FILE_TITLES.get(stem, stem)
-                )
+                title = stem
+                if lang_id not in POLISH_LANGUAGE_IDS:
+                    base, separator, part = stem.rpartition(" (")
+                    if separator and part.endswith(")") and part[:-1].isdigit():
+                        title = f"{FILE_TITLES.get(base, base)} ({part}"
+                    else:
+                        title = FILE_TITLES.get(stem, stem)
+                entry["fileTitles"][lang_id][file_path.name] = title
 
         if not language_has_files:
             continue

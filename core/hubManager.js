@@ -201,6 +201,7 @@ class HubManager {
       gameChoicePanel: document.getElementById("gameChoicePanel"),
       changeGameButton: document.getElementById("changeGameButton"),
       topicPanel: document.getElementById("topicPanel"),
+      topicPanelHeading: document.getElementById("topicPanelHeading"),
       topicTree: document.getElementById("topicTree"),
       openLibraryButton: document.getElementById("openLibraryButton"),
       libraryLangSelect: document.getElementById("libraryLangSelect"),
@@ -643,12 +644,12 @@ class HubManager {
     });
     const tree = {};
 
-    if (hubTree[HubAdapter.getRootTitle()]) {
-      tree[HubAdapter.getRootTitle()] = hubTree[HubAdapter.getRootTitle()];
+    const hubRoot = HubAdapter.getRootTitle();
+    if (localTree[hubRoot]) {
+      tree[LOCAL_LISTS_TITLE] = localTree[hubRoot];
     }
-
-    if (localTree[HubAdapter.getRootTitle()]) {
-      tree[LOCAL_LISTS_TITLE] = localTree[HubAdapter.getRootTitle()];
+    if (hubTree[hubRoot]) {
+      tree[hubRoot] = hubTree[hubRoot];
     }
 
     const availableTopics = flattenTopicTree(tree);
@@ -668,12 +669,14 @@ class HubManager {
     }
 
     this.dom.topicPanel.hidden = false;
+    this.dom.topicPanelHeading.hidden = Boolean(tree[hubRoot]);
     this.dom.topicTree.innerHTML = "";
     this.dom.topicTree.appendChild(
       renderAccordionTree(tree, {
         selectedId: this.selectedTopic?.id || null,
-        openFirstRoot: false,
-        openBranchName: this.openTopicRoot,
+        openBranchName: tree[this.openTopicRoot]
+          ? this.openTopicRoot
+          : tree[hubRoot] ? hubRoot : LOCAL_LISTS_TITLE,
         onSelect: (fileMeta, branchName) => this.handleHomeTopicSelection(fileMeta, branchName),
       }),
     );

@@ -48,7 +48,7 @@ export const interfaceTranslations = {
   "Source language": ["שפת מקור", "Język źródłowy"],
   "Target language": ["שפת יעד", "Język docelowy"],
   "Topic": ["נושא", "Temat"],
-  "Choose a topic": ["בחירת נושא", "Wybierz temat"],
+  "Choose a topic": ["בחר נושא", "Wybierz temat"],
   "New topic name": ["שם הנושא החדש", "Nazwa nowego tematu"],
   "Create new topic": ["יצירת נושא חדש", "Utwórz nowy temat"],
   "List name": ["שם הרשימה", "Nazwa listy"],
