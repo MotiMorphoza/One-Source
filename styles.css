@@ -624,7 +624,6 @@ select optgroup {
 
 .flash-card {
   min-inline-size: 0;
-  overflow-wrap: anywhere;
   min-height: 9.5rem;
   display: flex;
   align-items: center;
@@ -643,6 +642,10 @@ select optgroup {
 .flash-card > span {
   min-inline-size: 0;
   max-inline-size: min(77vw, 100%);
+}
+
+.flash-card__word {
+  white-space: nowrap;
 }
 
 .button-row {

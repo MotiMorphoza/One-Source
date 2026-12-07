@@ -193,7 +193,16 @@ export class FlashCardsGame extends GameInterface {
     const backKey = this.direction === "source" ? "target" : "source";
     const text = this.flipped ? current[backKey] : current[frontKey];
 
-    this.cardText.textContent = text;
+    const words = text.split(/(\s+)/).filter(Boolean).map((part) => {
+      if (/^\s/.test(part)) {
+        return part;
+      }
+      const word = document.createElement("span");
+      word.className = "flash-card__word";
+      word.textContent = part;
+      return word;
+    });
+    this.cardText.replaceChildren(...words);
     setDirection(this.cardText, text);
     this.fitCardText();
     this.remainingValue.textContent = String(this.deck.length - this.currentIndex);
@@ -206,14 +215,12 @@ export class FlashCardsGame extends GameInterface {
 
     const textStyle = this.cardText.style;
     textStyle.removeProperty("font-size");
-    const minSize = parseFloat(getComputedStyle(this.cardText).fontSize);
-    const maxHeight = Math.max(minSize * 1.15, window.innerHeight * 0.32);
-    let low = minSize;
-    let high = Math.max(low, Math.floor(maxHeight / 1.15));
+    const baseSize = parseFloat(getComputedStyle(this.cardText).fontSize);
+    const maxHeight = Math.max(baseSize * 1.15, window.innerHeight * 0.32);
+    let low = 1;
+    let high = Math.floor(maxHeight / 1.15);
 
-    // Keep whole words together during fitting, then allow emergency wraps at the minimum size.
-    textStyle.overflowWrap = "normal";
-    while (high - low >= 1) {
+    while (low < high) {
       const size = Math.ceil((low + high) / 2);
       textStyle.fontSize = `${size}px`;
 
@@ -227,7 +234,6 @@ export class FlashCardsGame extends GameInterface {
       }
     }
     textStyle.fontSize = `${low}px`;
-    textStyle.removeProperty("overflow-wrap");
   }
 
   finishRound() {
