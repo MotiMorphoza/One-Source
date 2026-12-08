@@ -37,6 +37,8 @@ TOPIC_TITLES = {
 }
 
 FILE_TITLES = {
+    "أَدَوَات السُّؤَال": "Question Words",
+    "Fragewörter": "Question Words",
     "Czasownik bierny": "Passive Verbs",
     "Czasowniki i czynności": "Verbs and Actions",
     "Czasowniki zwrotne": "Reflexive Verbs",

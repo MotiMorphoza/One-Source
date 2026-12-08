@@ -981,6 +981,7 @@ window.HUB_INDEX = {
       },
       "files": {
         "ar-he": [
+          "أَدَوَات السُّؤَال.csv",
           "أَساسِيّات (2).csv",
           "أَساسِيّات.csv",
           "المَكتَب (2).csv",
@@ -991,6 +992,7 @@ window.HUB_INDEX = {
         "de-pt": [
           "basic (2).csv",
           "basic.csv",
+          "Fragewörter.csv",
           "office (2).csv",
           "office.csv",
           "travel (2).csv",
@@ -1002,19 +1004,22 @@ window.HUB_INDEX = {
           "Office (2).csv",
           "Office.csv",
           "On the road (2).csv",
-          "On the road.csv"
+          "On the road.csv",
+          "Question Words.csv"
         ],
         "he-pl": [
           "Biuro (2).csv",
           "Biuro.csv",
           "Podstawy (2).csv",
           "Podstawy.csv",
+          "Słowa pytające.csv",
           "W drodze (2).csv",
           "W drodze.csv"
         ]
       },
       "fileFolders": {
         "ar-he": {
+          "أَدَوَات السُّؤَال.csv": "يَومِيّ",
           "أَساسِيّات (2).csv": "يَومِيّ",
           "أَساسِيّات.csv": "يَومِيّ",
           "المَكتَب (2).csv": "يَومِيّ",
@@ -1025,6 +1030,7 @@ window.HUB_INDEX = {
         "de-pt": {
           "basic (2).csv": "daily use",
           "basic.csv": "daily use",
+          "Fragewörter.csv": "daily use",
           "office (2).csv": "daily use",
           "office.csv": "daily use",
           "travel (2).csv": "daily use",
@@ -1036,13 +1042,15 @@ window.HUB_INDEX = {
           "Office (2).csv": "Daily Use",
           "Office.csv": "Daily Use",
           "On the road (2).csv": "Daily Use",
-          "On the road.csv": "Daily Use"
+          "On the road.csv": "Daily Use",
+          "Question Words.csv": "Daily Use"
         },
         "he-pl": {
           "Biuro (2).csv": "Na co dzień",
           "Biuro.csv": "Na co dzień",
           "Podstawy (2).csv": "Na co dzień",
           "Podstawy.csv": "Na co dzień",
+          "Słowa pytające.csv": "Na co dzień",
           "W drodze (2).csv": "Na co dzień",
           "W drodze.csv": "Na co dzień"
         }
@@ -1055,6 +1063,7 @@ window.HUB_INDEX = {
       },
       "fileTitles": {
         "ar-he": {
+          "أَدَوَات السُّؤَال.csv": "Question Words",
           "أَساسِيّات (2).csv": "Basics (2)",
           "أَساسِيّات.csv": "Basics",
           "المَكتَب (2).csv": "Office (2)",
@@ -1065,6 +1074,7 @@ window.HUB_INDEX = {
         "de-pt": {
           "basic (2).csv": "basic (2)",
           "basic.csv": "basic",
+          "Fragewörter.csv": "Question Words",
           "office (2).csv": "office (2)",
           "office.csv": "office",
           "travel (2).csv": "travel (2)",
@@ -1076,19 +1086,22 @@ window.HUB_INDEX = {
           "Office (2).csv": "Office (2)",
           "Office.csv": "Office",
           "On the road (2).csv": "On the road (2)",
-          "On the road.csv": "On the road"
+          "On the road.csv": "On the road",
+          "Question Words.csv": "Question Words"
         },
         "he-pl": {
           "Biuro (2).csv": "Biuro (2)",
           "Biuro.csv": "Biuro",
           "Podstawy (2).csv": "Podstawy (2)",
           "Podstawy.csv": "Podstawy",
+          "Słowa pytające.csv": "Słowa pytające",
           "W drodze (2).csv": "W drodze (2)",
           "W drodze.csv": "W drodze"
         }
       },
       "wordMatchCounts": {
         "ar-he": {
+          "أَدَوَات السُّؤَال.csv": 20,
           "أَساسِيّات (2).csv": 13,
           "أَساسِيّات.csv": 14,
           "المَكتَب (2).csv": 13,
@@ -1099,6 +1112,7 @@ window.HUB_INDEX = {
         "de-pt": {
           "basic (2).csv": 13,
           "basic.csv": 14,
+          "Fragewörter.csv": 19,
           "office (2).csv": 12,
           "office.csv": 10,
           "travel (2).csv": 8,
@@ -1110,13 +1124,15 @@ window.HUB_INDEX = {
           "Office (2).csv": 13,
           "Office.csv": 11,
           "On the road (2).csv": 9,
-          "On the road.csv": 10
+          "On the road.csv": 10,
+          "Question Words.csv": 19
         },
         "he-pl": {
           "Biuro (2).csv": 13,
           "Biuro.csv": 12,
           "Podstawy (2).csv": 13,
           "Podstawy.csv": 14,
+          "Słowa pytające.csv": 20,
           "W drodze (2).csv": 10,
           "W drodze.csv": 11
         }
